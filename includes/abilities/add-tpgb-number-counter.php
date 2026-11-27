@@ -903,7 +903,7 @@ function tpgb_mcp_add_numcounter_ability( array $input ) {
 	}
 
 	/* ── Title styling ────────────────────────────────────────────────── */
-	if ( ! empty( $input['enableTitleTypo'] ) ) {
+	if ( ! empty( $input['enableTitleTypo'] ) || ! empty( $input['titleTypoSize'] ) ) {
 		$attrs['titleTypo'] = array(
 			'openTypography' => 1,
 			'size'           => array(
@@ -931,7 +931,7 @@ function tpgb_mcp_add_numcounter_ability( array $input ) {
 		); }
 
 	/* ── Digit styling ────────────────────────────────────────────────── */
-	if ( ! empty( $input['enableDigitTypo'] ) ) {
+	if ( ! empty( $input['enableDigitTypo'] ) || ! empty( $input['digitTypoSize'] ) ) {
 		$attrs['digitTypo'] = array(
 			'openTypography' => 1,
 			'size'           => array(

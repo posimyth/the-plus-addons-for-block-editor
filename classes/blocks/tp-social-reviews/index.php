@@ -164,7 +164,7 @@ function tpgb_social_reviews_callback( $attributes, $content ) { // phpcs:ignore
 
 				$reviews .= '</div>';
 		} else {
-			$reviews .= '<div class="error-handal">' . esc_html__( 'All Social Feed', 'the-plus-addons-for-block-editor' ) . '</div>';
+			$reviews .= '<div class="error-handal">' . esc_html__( 'No reviews to display yet. Add a review source and connect an account in the block settings.', 'the-plus-addons-for-block-editor' ) . '</div>';
 		}
 	}
 
@@ -258,10 +258,10 @@ function tpgb_Facebook_Reviews( $r_data, $attr ) { // phpcs:ignore WordPress.Nam
 		$msg        = '';
 		$error_data = array();
 		if ( empty( $token ) ) {
-			$msg .= 'Empty Access Token </br>';
+			$msg .= esc_html__( 'Add a Facebook access token in the block settings to display these reviews.', 'the-plus-addons-for-block-editor' ) . ' ';
 		}
 		if ( empty( $page_id ) ) {
-			$msg .= 'Empty Page ID';
+			$msg .= esc_html__( 'Add a Facebook Page ID in the block settings to display these reviews.', 'the-plus-addons-for-block-editor' ) . ' ';
 		}
 		$error_data['error']['message'] = $msg;
 		$fb_arr[]                       = tpgb_Review_Error_array( $error_data, $key, $fb_icon, $reviews_type, $r_category );
@@ -362,7 +362,7 @@ function tpgb_Review_Error_array( $data, $r_key, $icon, $reviews_type, $r_catego
 	} elseif ( ! empty( $data ) && ! empty( $data['status'] ) ) {   /* new */
 		$message = $data['status'];
 	} else {
-		$message = 'Something Wrong';
+		$message = __( 'Something Wrong', 'the-plus-addons-for-block-editor' );
 	}
 
 	return array(

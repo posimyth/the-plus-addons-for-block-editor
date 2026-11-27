@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 define( 'TPGB_ASSET_PATH', wp_upload_dir()['basedir'] . DIRECTORY_SEPARATOR . 'theplus_gutenberg' );
-define( 'TPGB_ASSET_URL', Tp_Blocks_Helper::tpgb_get_upload_url() . '/theplus_gutenberg' );
+define( 'TPGB_ASSET_URL', Tp_Blocks_Helper::tpgb_get_upload_url() . 'theplus_gutenberg' );
 
 /**
  * Tpgb_Core_Init_Blocks.
@@ -255,8 +255,12 @@ class Tpgb_Core_Init_Blocks {
 		global $pagenow;
 		if ( ! defined( 'TPGBP_VERSION' ) ) {
 			$scripts_dep = array( 'react', 'react-dom', 'wp-block-editor', 'wp-escape-html', 'wp-element', 'wp-wordcount', 'wp-blocks', 'wp-i18n', 'wp-plugins', 'wp-components', 'wp-api-fetch' );
-			if ( 'widgets.php' !== $pagenow && 'customize.php' !== $pagenow ) {
-				$scripts_dep = array_merge( $scripts_dep, array( 'wp-editor', 'wp-edit-post' ) );
+			if ( 'customize.php' !== $pagenow ) {
+				if ( 'widgets.php' === $pagenow ) {
+					$scripts_dep = array_merge( $scripts_dep, array( 'wp-edit-widgets' ) );
+				} else {
+					$scripts_dep = array_merge( $scripts_dep, array( 'wp-editor', 'wp-edit-post' ) );
+				}
 
 				// Core — global init, shared settings. Must load first.
 				wp_enqueue_script( 'tpgb-block-editor-js', TPGB_ASSETS_URL . 'assets/js/admin/blocks.js', $scripts_dep, TPGB_VERSION, false );
@@ -275,6 +279,7 @@ class Tpgb_Core_Init_Blocks {
 					'blocks-builder',
 					'blocks-social',
 					'blocks-listing',
+					'blocks-pro',
 				);
 
 				foreach ( $block_categories as $cat ) {
@@ -299,13 +304,10 @@ class Tpgb_Core_Init_Blocks {
 			$google_map_api = Tp_Blocks_Helper::get_extra_option( 'googlemap_api' );
 		}
 
-		if ( empty( trim( $google_map_api ) ) ) {
-			$google_map_api = 'AIzaSyA_ez85P6duaw7IrvfeK8LmRxLZPdLG7gs';
-		}
-
-		$google_fonts = apply_filters( 'tpgb_google_font_load', true );
-		$global_css   = apply_filters( 'tpgb_global_css_load', true );
-		$dash_icons   = apply_filters( 'tpgb_dashicons_icon_disable', true );
+		$google_fonts    = apply_filters( 'tpgb_google_font_load', true );
+		$global_css      = apply_filters( 'tpgb_global_css_load', true );
+		$dash_icons      = apply_filters( 'tpgb_dashicons_icon_disable', true );
+		$swatches_enable = apply_filters( 'tpgb_woo_swatches_enable', true );
 
 		$google_fonts_list = apply_filters( 'tpgb_custom_fonts_list', array() );
 		if ( empty( $google_fonts_list ) ) {
@@ -355,7 +357,14 @@ class Tpgb_Core_Init_Blocks {
 			}
 		}
 
+		$users = wp_get_current_user();
+
 		$wp_localize_tpgb = array(
+			'userData'               => array(
+				'userName'    => $users ? esc_html( $users->display_name ) : '',
+				'profileLink' => $users ? esc_url( get_avatar_url( $users->ID ) ) : '',
+				'userEmail'   => $users ? get_option( 'admin_email' ) : '',
+			),
 			'activeTheme'            => esc_html( get_template() ),
 			'category'               => TPGB_CATEGORY,
 			'activated_blocks'       => Tp_Blocks_Helper::get_block_enabled( array() ),
@@ -371,6 +380,7 @@ class Tpgb_Core_Init_Blocks {
 			'googlefont_load'        => $google_fonts,
 			'globalcss_load'         => $global_css,
 			'googlefont_list'        => $google_fonts_list,
+			'swatches_enable'        => $swatches_enable,
 			'fontawesome'            => false,
 			'contactform_list'       => Tp_Blocks_Helper::get_contact_form_post(),
 			'everestform_list'       => Tp_Blocks_Helper::get_everest_form_post(),
@@ -388,7 +398,7 @@ class Tpgb_Core_Init_Blocks {
 			'nexter_block_pro'       => defined( 'TPGBP_VERSION' ),
 			'adminEmail'             => current_user_can( 'manage_options' ) ? get_option( 'admin_email' ) : '',
 			'preset_import'          => $preset_import,
-			'qab'                    => apply_filters( 'nxt_qab_enable', true ),
+			'qab'                    => ( 'widgets.php' !== $pagenow ) ? apply_filters( 'nxt_qab_enable', true ) : false,
 			'site_name'              => get_bloginfo( 'name' ),
 			'isNxtAiText'            => ( ! empty( $nxt_ai_settings['geminiEnableText'] ) && ! empty( $nxt_ai_settings['geminiApiKey'] ) ) || ( ! empty( $nxt_ai_settings['chatgptEnableText'] ) && ! empty( $nxt_ai_settings['chatgptApiKey'] ) ) ? '1' : '0',
 			'isNxtAiImage'           => ( ! empty( $nxt_ai_settings['geminiEnableImage'] ) && ! empty( $nxt_ai_settings['geminiApiKey'] ) ) || ( ! empty( $nxt_ai_settings['chatgptEnableImage'] ) && ! empty( $nxt_ai_settings['chatgptApiKey'] ) ) ? '1' : '0',
@@ -429,8 +439,10 @@ class Tpgb_Core_Init_Blocks {
 				array(
 					'methods'             => WP_REST_Server::EDITABLE,
 					'callback'            => array( $this, 'tpgb_update_global_settings' ),
-					'permission_callback' => function ( WP_REST_Request $request ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
-						return current_user_can( 'edit_posts' );
+					'permission_callback' => function () {
+						// Writes site-wide plugin options / global block styles, so it
+						// is restricted to users who can manage the site (not Contributors).
+						return current_user_can( 'manage_options' );
 					},
 					'args'                => array(),
 				),
@@ -461,7 +473,22 @@ class Tpgb_Core_Init_Blocks {
 				array(
 					'methods'             => 'POST',
 					'callback'            => array( $this, 'plus_save_block_css' ),
-					'permission_callback' => function ( WP_REST_Request $request ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
+					'permission_callback' => function ( WP_REST_Request $request ) {
+						// Saving site-wide global CSS is an administrator-level action.
+						// Note: use the same truthiness as the handler ( if ( $params['is_global'] ) )
+						// so a value like the string "false" cannot slip past this gate.
+						if ( ! empty( $request['is_global'] ) ) {
+							return current_user_can( 'manage_options' );
+						}
+
+						// Per-post block CSS: require the ability to edit that specific
+						// post, which also blocks writing/removing CSS for posts the
+						// user is not allowed to edit.
+						$post_id = isset( $request['post_id'] ) ? absint( $request['post_id'] ) : 0;
+						if ( $post_id > 0 ) {
+							return current_user_can( 'edit_post', $post_id );
+						}
+
 						return current_user_can( 'edit_posts' );
 					},
 					'args'                => array(),
@@ -847,9 +874,11 @@ class Tpgb_Core_Init_Blocks {
 
 			$params     = $request->get_params();
 			$is_preview = isset( $params['is_preview'] ) ? $params['is_preview'] : false;
-			$post_id    = (int) sanitize_text_field( $params['post_id'] );
+			// post_id / is_global / is_block / block_css were read bare: a client that omitted one (a broken integration, a
+			// probe) got an "Undefined array key" warning per key on PHP 8.
+			$post_id = isset( $params['post_id'] ) ? (int) sanitize_text_field( $params['post_id'] ) : 0;
 
-			if ( $params['is_global'] ) {
+			if ( ! empty( $params['is_global'] ) ) {
 				$global_css     = ( ! empty( $params['global_css'] ) ) ? $params['global_css'] : '';
 				$globalfilename = 'plus-global.css';
 
@@ -879,10 +908,9 @@ class Tpgb_Core_Init_Blocks {
 					}
 				}
 			}
-			if ( $params['is_block'] ) {
-				$block_css = $params['block_css'];
-				$filename  = "plus-css-{$post_id}.css";
-
+			if ( ! empty( $params['is_block'] ) ) {
+				$block_css  = isset( $params['block_css'] ) ? $params['block_css'] : '';
+				$filename   = "plus-css-{$post_id}.css";
 				$upload_dir = wp_upload_dir();
 				$dir        = trailingslashit( $upload_dir['basedir'] ) . 'theplus_gutenberg/';
 				$import_css = array();
@@ -1200,6 +1228,11 @@ class Tpgb_Core_Init_Blocks {
 			}
 		} elseif ( ! file_exists( $css_path ) ) {
 			$this->make_block_css_by_post_id( $post_id );
+		}
+
+		// Nexter blocks placed in a block widget area, they have no post id.
+		if ( class_exists( 'Tpgb_Widget_Blocks' ) ) {
+			Tpgb_Widget_Blocks::instance()->enqueue_widget_css();
 		}
 
 		// block templates get_block_templates.

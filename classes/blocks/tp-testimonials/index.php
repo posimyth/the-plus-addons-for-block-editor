@@ -66,7 +66,7 @@ function tpgb_tp_testimonials_render_callback( $attributes, $content ) { // phpc
 			$carousel_settings['sliderMode'] = 'horizontal';
 		}
 
-		$data_attr = 'data-splide=\'' . wp_json_encode( $carousel_settings ) . '\'';
+		$data_attr = 'data-splide=\'' . htmlspecialchars( wp_json_encode( $carousel_settings ), ENT_QUOTES, 'UTF-8' ) . '\'';
 	}
 
 	$read_attr = array();
@@ -116,6 +116,7 @@ function tpgb_tp_testimonials_render_callback( $attributes, $content ) { // phpc
 							$item_content .= wp_kses_post( $item['content'] );
 						$item_content     .= '</div>';
 					} else {
+						$excerpt = '';
 						if ( 'words' === $desc_by_limit ) {
 							$total           = explode( ' ', $item['content'] );
 							$limit_words     = explode( ' ', $item['content'], $desc_limit );

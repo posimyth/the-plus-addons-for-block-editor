@@ -67,7 +67,7 @@
 .tpgb-search-bar .tpgb-search-btn {
 	display: flex;
 	align-items: center;
-	background: #ff844a;
+	background: #c2410c;
 	color: #fff;
 	border: 0;
 	border-radius: 4px;
@@ -340,4 +340,18 @@
 }
 .tp-hide{
 	display:none
+}
+.tpgb-search-no-results .tpgb-search-no-results-msg {
+	margin: 0 0 10px;
+}
+.tpgb-search-fallback-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.tpgb-search-fallback-list li {
+	margin: 0 0 6px;
+}
+.tpgb-search-fallback-list a {
+	text-decoration: underline;
 }

@@ -1,10 +1,10 @@
 === Nexter Blocks - Gutenberg Blocks, Page Builder & AI Website Builder ===
-Contributors: posimyththemes, nirmalkavaiya, sagarpatel124, jigar9998
+Contributors: posimyththemes, jigar9998, sagarpatel124
 Donate link: https://nexterwp.com/nexter-blocks/
 Tags: gutenberg blocks, page builder, site builder, block editor, wordpress blocks
 Requires at least: 5.6
-Tested up to: 7.0
-Stable tag: 4.7.12
+Tested up to: 7.1
+Stable tag: 5.0.12
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -56,6 +56,10 @@ A full [wordpress form builder](https://nexterwp.com/nexter-blocks/builder/wordp
 ###Blog Builder, Ajax Search & Navigation
 
 [Blog Builder](https://nexterwp.com/nexter-blocks/builder/wordpress-blog-builder/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) for fully custom blog archive layouts, [Ajax Search Bar](https://nexterwp.com/nexter-blocks/builder/wordpress-ajax-search-bar/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) for real-time live search across posts and WooCommerce, [Navigation Menu](https://nexterwp.com/nexter-blocks/builder/wordpress-navigation-menu/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks), and [Mobile Menu](https://nexterwp.com/nexter-blocks/builder/wordpress-mobile-menu/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) with slide-in, toggle, and dropdown variants.
+
+###WooCommerce Store Builder
+
+Build your entire [WooCommerce store in Gutenberg](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) with 27 dedicated WooCommerce blocks. Design the single product page, cart, mini cart, checkout, thank-you page, and My Account dashboard block by block, with no page builder and no separate plugins for a custom checkout, variation swatches, wishlist, compare, or quick view. Every block inherits your theme colors, typography, and spacing, so your store stays on brand without CSS.
 
 ###Dynamic Post Grid Builder
 
@@ -190,6 +194,16 @@ Build complete post and page templates with these Gutenberg theme builder blocks
 * [WooCommerce Product Grid](https://nexterwp.com/nexter-blocks/listing/wordpress-product-grid/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — fully styled [wordpress woocommerce blocks](https://nexterwp.com/nexter-blocks/listing/wordpress-product-grid/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) with custom layouts beyond the default WooCommerce templates
 * [Product Carousel](https://nexterwp.com/nexter-blocks/listing/wordpress-product-carousel/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Product Masonry](https://nexterwp.com/nexter-blocks/listing/wordpress-product-masonry/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Product Metro](https://nexterwp.com/nexter-blocks/listing/wordpress-product-metro/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Product Listing](https://nexterwp.com/nexter-blocks/listing/wordpress-product-listing/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Taxonomy Category & Tags Listing](https://nexterwp.com/nexter-blocks/builder/wordpress-taxonomy-listing/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
 
+= WooCommerce Store Builder Blocks =
+
+Build the entire store in the block editor: 27 dedicated blocks across the single product page, cart, checkout, order, thank-you page, and account. [See the full WooCommerce Store Builder demo](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks).
+
+* Single Product Page: [Single Product Image](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Single Product Pricing](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Single Product Rating](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Single Product Stock](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Single Product Meta](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Single Product Review](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Single Product Tab](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Product Add to Cart](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+* Cart & Mini Cart: [Cart Table](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Cart Total](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Mini Cart](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Apply Coupon](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Free Shipping Progress Bar](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+* Checkout: [Checkout Login](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Billing Address](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Shipping Address](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Additional Information](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Payment Method](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Order Review](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+* Order, Thank You & My Account: [Order Confirmation](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Order Payment](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Thank You Order Details](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Thank You Address](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [My Account](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+* Catalog & Conversion: [Product Quick View](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Product Compare](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Product Wishlist](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+
 = Team Members =
 
 * [Team Member](https://nexterwp.com/nexter-blocks/listing/wordpress-team-members/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — [wordpress team members plugin](https://nexterwp.com/nexter-blocks/listing/wordpress-team-members/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) block — photos, bio, role, and social profile links
@@ -294,271 +308,120 @@ Via Patchstack Vulnerability Disclosure: https://patchstack.com/database/vdp/the
 
 == External services ==
 
-This plugin relies on external services to provide enhanced features and functionalities. Below is a list of the external services used, along with the details of their usage, the data transmitted, and links to their respective terms of service and privacy policies.
+Nexter Blocks may connect to external services only when the related feature is enabled:
 
-1. Instagram Embedded Content
-Purpose: Embeds Instagram content in the plugin blocks.
-Data Sent: None from the user. The plugin loads the Instagram embedding script (//www.instagram.com/embed.js) to display content.
-Privacy Policy & Terms: Instagram [Privacy Policy](https://privacycenter.instagram.com/policy) | [Terms of Use](https://help.instagram.com/581066165581870)
-2. Facebook SDK and Embedded Content
-Purpose: Integrates Facebook SDK for sharing and embeds Facebook content in plugin blocks.
-Data Sent: None from the user. The plugin requests the Facebook SDK (https://connect.facebook.net/en_US/sdk.js) and embed scripts for sharing or displaying posts.
-Privacy Policy & Terms: Facebook [Privacy Policy](https://www.facebook.com/privacy/policy/) | [Terms of Service](https://www.facebook.com/terms.php)
-3. Google Maps API
-Purpose: Displays Google Maps for various plugin functionalities, such as embedding maps or getting directions.
-Data Sent: Google Maps API key provided by the user during setup.
-Privacy Policy & Terms: Google [Privacy Policy](https://maps.google.com/intl/en-US/policies/privacy/archive/20171002/) | [Google Maps Terms](https://cloud.google.com/maps-platform/terms)
-4. Vimeo Embedded Content
-Purpose: Embeds Vimeo videos in the plugin blocks.
-Data Sent: None from the user. The plugin loads Vimeo's embed script (https://player.vimeo.com/video/{video_id}).
-Privacy Policy & Terms: Vimeo [Privacy Policy](https://vimeo.com/privacy) | [Terms of Service](https://vimeo.com/terms)
-5. ThePlus Addons API
-Purpose: Connects to theplusaddons.com to fetch templates and social review data.
-Data Sent: Minimal anonymous data (e.g., timestamp for caching).
-Privacy Policy & Terms: ThePlus Addons [Privacy Policy](https://store.posimyth.com/privacy-policy/) | [Terms of Service](https://store.posimyth.com/terms-conditions/)
+* **api.posimyth.com** — usage analytics. Off by default; submitting the plugin deactivation feedback form also sends it, even when sharing is off. [Terms](https://store.posimyth.com/terms-conditions/) · [Privacy](https://store.posimyth.com/privacy-policy/) · [what's shared](https://nexterwp.com/docs/data-sharing/)
+* **theplusaddons.com** — fetches templates and social review data. [Terms](https://store.posimyth.com/terms-conditions/) · [Privacy](https://store.posimyth.com/privacy-policy/)
+* **instagram.com** — embeds Instagram content when an Instagram block is used. [Terms](https://help.instagram.com/581066165581870) · [Privacy](https://privacycenter.instagram.com/policy)
+* **connect.facebook.net** — Facebook SDK for sharing and embedding Facebook content when a Facebook block is used. [Terms](https://www.facebook.com/terms.php) · [Privacy](https://www.facebook.com/privacy/policy/)
+* **maps.google.com** — displays maps and directions, using your own Google Maps API key. [Terms](https://cloud.google.com/maps-platform/terms) · [Privacy](https://maps.google.com/intl/en-US/policies/privacy/archive/20171002/)
+* **player.vimeo.com** — embeds Vimeo videos when a Vimeo block is used. [Terms](https://vimeo.com/terms) · [Privacy](https://vimeo.com/privacy)
+* **api.openai.com** — AI content, using your own OpenAI API key. [Terms](https://openai.com/policies/terms-of-use/) · [Privacy](https://openai.com/policies/privacy-policy/)
+* **generativelanguage.googleapis.com** — AI content, using your own Gemini API key. [Terms](https://policies.google.com/terms) · [Privacy](https://policies.google.com/privacy)
 
 
 == Changelog ==
 
-= 4.7.12 = 08 June 2026
-- Fix : Minor Bugs and Improvements.
+### View Complete Changelog at [changelog.nexterwp.com](https://roadmap.nexterwp.com/en/changelogs)
 
-= 4.7.11 = 08 June 2026
-- Dashboard : AI Integration : Google Gemini Key Verification Issue Solved.
+= 5.0.12 = 30 Nov 2026
+- Fix : Form : Fields inserted through AI abilities (MCP) now render on the frontend and validate in the editor.
+- Fix : Tabs & Tours : A link to a tab's Unique ID (for example #testing3) now opens that tab, and the URL hash stays in sync with the open tab.
+- Fix : AI Abilities : Fixed a possible fatal error when Free and Pro both load the typography skill.
+- Improvement : AI Abilities : Added a Process Steps ability and a WooCommerce skill.
+- Improvement : AI Abilities : Updated the image-to-page, performance and typography skill guidance.
+- Improvement : Dashboard : Template count text updated to 1600+, with new WDesignKit install and activate messages.
 
-= 4.7.10 = 21 May 2026
-- Compatibility : Added compatibility with WordPress v7.0
-- Fix : Minor Bugs and Improvements.
+= 5.0.11 = 17 Nov 2026
+- Security: Restricted button-preset create/update/delete abilities to administrators and sanitized preset values written to the generated CSS.
 
-= 4.7.9 = 12 May 2026
-- Fix : Wp Abilities Minor Bug Fix.
+= 5.0.10 = 16 Nov 2026
+- Improvement: Search Bar now shows a styled "no results" message and a fallback list when nothing matches.
+- Improvement: Search Bar results for ACF / custom-field searches now follow the matched order.
+- Improvement: Tabs / Tours can now open the matching tab from a URL anchor (#hash).
+- Improvement: Accordion items now include role="presentation" for better screen-reader output.
+- Improvement: Social Feed error and label text is now translatable.
+- Improvement: Page CSS cache is now cleared when a page or post is saved, on both block and classic themes.
+- Improvement: Smaller RTL stylesheet transitions, matching the LTR styles for smoother rendering.
+- Fix: Per-post CSS files are now deleted when a post is deleted, so they no longer pile up in uploads.
+- Fix: Default image URLs in block settings that showed as broken because of an unresolved asset path.
+- Fix: Typography control in the editor could throw a JavaScript error when no value was set.
+- Fix: Social Feed / Reviews showed an incorrect username fallback when the name was missing.
+- Fix: Template/widget API request could end in a PHP fatal error instead of returning a proper error message.
+- Security: Widget API now validates widget name and ID and rejects empty or path-style values.
+- Fix: AI / MCP abilities no longer break escaped characters (backslashes, JSON) when saving block content, and page inspection results are no longer served from cache.
 
-= 4.7.8 = 11 May 2026
-- Added   : 58 Wp Abilities Added for upcoming AI features.
-- Fix     : hard-coded and non-translatable strings issue.
+= 5.0.9 = 28 Oct 2026
+- Added : Cookie Consent : New GDPR/CCPA cookie banner block with consent categories, a preferences modal, and a privacy policy link — renders through Nexter Extension's consent engine.
+- Fixed : Theme Builder : Theme Builder menu item now opens the Theme Builder screen correctly.
 
-= 4.7.7 = 06 May 2026
-- Fix     : hard-coded and non-translatable strings issue
-- Improve : Enhanced overall code quality.
+= 5.0.8 = 23 Oct 2026
+- Added : Search Bar : No-results fallback — show suggested posts when a search returns nothing.
+- Improvement : Tabs & Tours : Keyboard arrow-key navigation and proper screen-reader roles.
+- Improvement : Accordion : Full keyboard support and screen-reader roles for headers and panels.
+- Improvement : Form : Required and error states are announced to screen readers, and focus moves to the first invalid field.
+- Improvement : Switcher : Toggle supports Enter/Space keyboard interaction and reports its on/off state.
+- Improvement : Stylist List : Item spacing can now be set to 0.
+- Fix : Breadcrumbs : Dynamic Field set on the Home Title now displays its value instead of raw code.
+- Fix : Search Bar : Added nonce protection and throttling to search requests.
+- Fix : Blocks Spacing : A spacing value set to 0 now applies correctly.
+- Fix : Controls : Number and slider fields now stay within their minimum and maximum limits.
+- Fix : Compatibility : Accordion, Tabs & Tours, Switcher, Flipbox, Infobox, and Form fields updated without breaking existing content.
+- Security : Multiple Blocks : Escaped dynamic data attributes to prevent XSS.
+- Improvement : Search Bar : Added nonce refresh and rate limiting for safer search and form requests.
+- Fix : Navigation Builder : Fixed a stored-XSS risk in mega-menu link text.
+- Fix : Countdown : Redirect URL is now sanitized for safe output.
+- Fix : Info Box : Fixed carousel settings not applying due to undefined values.
+- Fix : Social Embed : Twitter profile link now uses correct URL escaping.
+- Fix : Post Comment : Logout text is now safely escaped.
+- Fix : Creative Image, Flipbox, Testimonials, Post Image, Smooth Scroll : Fixed data attributes being output unescaped.
 
-= 4.7.6 = 06 May 2026
-- Fix     : Corrected inconsistent text domain usage in the file. 
-- Improve : Enhanced overall code quality.
+= 5.0.7 = 22 Sep 2026
+- Added : Block Widget Areas : Nexter blocks can now be used in block widget areas (Appearance → Widgets). Blocks placed there have no parent post, so a dedicated handler generates and caches their CSS.
+- Added : Dynamic CSS API : New generate_dynamic_css_blocks() method builds block CSS from parsed block markup instead of requiring a post ID.
+- Improved : Widgets Screen : The widgets screen now loads the wp-edit-widgets editor dependencies, which were previously skipped on that screen entirely.
+- Improved : CSS Caching : Widget-area block assets are merged into the element list before cache files are checked, so widget CSS is no longer missed on first render.
+- Fixed : RTL Slider Arrows : Outer slider arrows collapsed to one side in RTL layouts. Previous and next arrows now keep their intended outside positions.
+- Fixed : Search Bar : Relevance ordering (title matches ranked first) was silently discarded when Generic Filter or ACF-field search was enabled, falling back to default date ordering instead.
 
-= 4.7.5 = 22 April 2026
-- Added : Typo Components : Text Transform Default option Added.
-- Fix   : Image : Image Size Dynamic Bug Fix
-- Fix   : Accordion Inner : Duplicate Richtext Bug fix.
-- Fix   : Block titles and descriptions were not appearing translated.
-- Fix   : Corrected inconsistent text domain usage in file.
+= 5.0.6 = 08 Sep 2026
+- Added : Form Builder : Conditional Logic — any field can watch another field and show or hide itself based on the answer, with six operators (is, is not, contains, doesn't contain, is empty, is not empty) across 12 field types, set from the block sidebar with no code.
 
-= 4.7.4 = 15 April 2026
-- Fix : languages Pot Issue resolved.
+= 5.0.5 = 20 Aug 2026
+- Added : MCP : WordPress 7.1 Abilities API support — every Nexter Blocks ability now sets the unified public exposure flag so abilities stay discoverable to AI/MCP clients on WordPress 7.1 and later.
+- Compatibility : Tested and confirmed compatible with WordPress 7.1.
+- Improvement : MCP : WordPress 7.1 execution-lifecycle support — input presets for faster block building, result caching for read-only abilities, and automatic page verification after inserts.
+- Improvement : Form Builder : Form email recipients, headers and action settings are now validated on the server for safer, more reliable submissions.
+- Improvement : Form Builder : Improved escaping of submitted values in the notification email.
+- Improvement : Performance & Cache : Added capability checks to the cache-clear actions so only authorized users can trigger them.
+- Improvement : Dashboard : Plugin and theme installation now uses the native WordPress API for more reliable installs.
+- Improvement : Search : Custom search result templates now render published content only.
+- Improvement : Core : Introduced a unique per-site key for encoding configuration data and added direct-access protection to plugin files.Fix : Cache : Fixed and optimized the transient cache-clear query.
 
-= 4.7.3 = 13 April 2026
-- Update : languages Pot File Updated.
+= 5.0.4 = 14 Aug 2026
+- Added : MCP : "Get Site Fonts" ability — lists installed fonts and whether each will render on the front end.
+- Added : Global Block Style : Added an Edit option to load a saved style's values into the block so you can view and change them.
+- Added : Global Block Style : Added a Default option to set a style as the default for a block type — new blocks apply it automatically.
+- Improvement : MCP : Typography guide now resolves site/brand fonts via Get Site Fonts before building.
+- Update : Dashboard : Fresh design and new filters, browse ready-made website kits by category or AI Compatible right from the dashboard.
+- Improvement : right-to-left (RTL) support across every block, on both the front end and inside the Gutenberg editor.
+- Improvement : Global Block Style : Redesigned the panel and action buttons for a cleaner, clearer layout.
+- Improvement : Global Block Style : Refined the Sync popup and helper text so the options are easier to understand.
+- Fix : MCP : Installed fonts with no active variants are detected and reported instead of failing silently.
 
-= 4.7.2 = 13 Mar 2026
-- Added : AI Integration support for multiple text models in the AI Settings Dashboard.
-- Added : AI Integration added to Code Snippets Block.
-- Added : AI Integration toolbar editing support across all Gutenberg text blocks.
-- Update : Components background position default set to FocalPointPicker with custom option added.
-- Improvement : Flipbox : Add labels for the options.
-- Improvement : Advanced Heading : Add labels for the options.
-- Improvement : Stylish List : Add labels for the options.
-- Improvement : Infobox : Add labels for the options.
-- Improvement : Number Counter : Add labels for the options.
-- Improvement : Pricing Table : Add labels for the options.
-- Improvement : Progress Bar : Add labels for the options.
-- Improvement : Video : Add labels for the options.
-- Improvement : Breadcrumbs : Add labels for the options.
-- Improvement : Smooth Scroll : Add labels for the options.
-- Improvement : Hover Card : Add labels for the options.
-- Improvement : Container : Add labels for the options.
-- Improvement : Form : Add labels for the options.
-- Improvement : Switcher : Add labels for the options.
-- Improvement : Search Bar : Add labels for the options.
-- Improvement : Navigation Menu : Add labels for the options.
-- Improvement : Google Map : Add labels for the options.
-- Improvement : External Form Styler : Add labels for the options.
-- Improvement : Social Icon : Add labels for the options.
-- Improvement : Code Highlighter : Add labels for the options.
-- Improvement : Dark Mode : Add labels for the options.
-- Improvement : Post Title : Add labels for the options.
-- Improvement : Advanced Image : Add labels for the options.
-- Improvement : Progress Tracker : Add labels for the options.
-- Improvement : Pricing List : Add labels for the options.
-- Improvement : Image : Add labels for the options.
-- Improvement : Site Logo : Add labels for the options.
+= 5.0.3 = 07 Aug 2026
+– Fix : Minor Bugs and Improvements.
 
-= 4.7.1 = 06 Mar 2026
-- Fix: Security : Improved code security and resolved a vulnerability.
+= 5.0.2 = 27 July 2026
+– Security : Fixed Author+ Stored XSS via SVG upload (SVGs now restricted to trusted users and sanitized).
+– Security : Fixed Contributor+ Stored CSS Injection in the global CSS endpoint (now admin-only).
+– Fix : Minor Bugs and Improvements.
 
-= 4.7.0 = 23 Jan 2026
-- Introduced AI-powered text generation for all blocks with OpenAI and Gemini integration.
-- Converted All blocks to ApiVersion 3, ensuring better performance, stability, and alignment with the latest WordPress standards. 
-- Added : Extra Option : Transform & Transition Normal / Hover Option Added.
-- Added : Advance Button : SVG Icon Upload Option added.
-- Added : Advance Heading : Wrap Link Option added.
-- Added : Draw SVG : Wrap Link Option added.
-- Added : Stylish List  : SVG Icon Upload Option added.
-- Added : Spacer Block : Width & Background Option Added.
-- Added : Form : Button Icon SVG Option Added.
-- Added : Testimonial : Hover Border Option Added.
-- Improvement : Accordion : Add labels for the options.
-- Improvement : Data Table : Add labels for the options.
-- Improvement : Post Listing: Add labels for the options.
-- Improvement : Social embed: Add labels for the options.
-- Improvement : Social Feed : Add labels for the options.
-- Improvement : Social Reviews : Add labels for the options.
-- Improvement : Tab Tours : Add labels for the options.
-- Improvement : Team Member : Add labels for the options.
-- Improvement : Testimonial : Add labels for the options.
+= 5.0.1 = 20 July 2026
+– Update : Dashboard : WooCommerce Blocks Demo and Documentation URLs to the Dashboard Block List for easier access.
+– Fix : Minor Bugs and Improvements.
 
-= 4.6.4 = 09 Jan 2026
-- Fix: Security : Improved code security and resolved a vulnerability.
-
-= 4.6.3 = 15 Dec 2025
-- Fixed : Dashboard : Asset Delivery Clear cache Bug Fix.
-- Update : Admin Banner remove.
-
-= 4.6.2 = 04 Dec 2025
-- Fixed : Extra : Equal Column Height Bug Fix.
-- Fixed : Minor Bugs and Improvements.
-
-= 4.6.1 = 02 Dec 2025
-- Fixed : Dashboard : Translation Issue Fix.
-- Fixed : Minor Bugs and Improvements.
-
-= 4.6.0 = 24 Nov 2025
-- Important Release:  Introduced a unified Nexter Settings Panel that combines all options from Nexter Theme, Nexter Blocks, and Nexter Extension into one centralized dashboard.
-- Improvement : Social Reviews :  All Block Attributes Converted to JSON
-- Improvement : Social Feed  :  All Block Attributes Converted to JSON
-- Improvement : Social Embed  :  All Block Attributes Converted to JSON
-- Improvement : Site Logo : All Block Attributes Converted to JSON
-- Improvement : Search Bar : All Block Attributes Converted to JSON
-- Improvement : Post Title : All Block Attributes Converted to JSON
-- Improvement : Post Meta : All Block Attributes Converted to JSON
-- Improvement : Post Image : All Block Attributes Converted to JSON
-- Improvement : Post Content : All Block Attributes Converted to JSON
-- Improvement : Post Comment : All Block Attributes Converted to JSON
-- Improvement : Post Author : All Block Attributes Converted to JSON
-- Improvement : Post Listing : All Block Attributes Converted to JSON
-- Improvement : Navigation Builder : All Block Attributes Converted to JSON
-- Improvement : Hover Card : All Block Attributes Converted to JSON
-- Improvement : External Form Styler : All Block Attributes Converted to JSON
-- Improvement : Data Table : All Block Attributes Converted to JSON
-- Fixed : Minor Bugs and Improvements.
-
-= 4.5.12 = 18 Nov 2025
-- Fix : Dashboard template loading issue
-- Minor bug fixes and performance improvements
-
-= 4.5.11 = 03 Nov 2025
-- Added : Form Block : support for multiple email addresses in the “To” field of the Email.
-- Improvement: Improved the Dynamic Assets loading functionality.
-- Minor bug Fixes & Improvements.
-
-= 4.5.10 = 15 Oct 2025
-- Fix : External Form Style : Enhanced button styling for improved accuracy
-- Minor bug Fixes & Improvements.
-
-= 4.5.9 = 01 Oct 2025
-- Added : Quick Action Bar on editor.
-- Added : Data Table : Button Icon Option added.
-- Added : Info box : SVG Background ,  Border & padding option Added.
-- Update : SVG Animation Stop by Set Duration option.
-- Update : New Google Fonts Updated.
-- Minor bug Fixes & Improvements.
-
-= 4.5.8 = 16 Sep 2025
-- Added : Info box :  Global support for SVG fill and stroke color.
-- Added : Info box :  SVG Icon Border , Background option added.
-- Added : Flip box :  Global support for SVG fill and stroke color.
-- Added : Number Counter :  Global support for SVG fill and stroke color.
-- Added : Pricing Table :  Global support for SVG fill and stroke color.
-- Added : Draw Svg :  Global support for SVG fill and stroke color.
-- Added : Global  Equal Height Option Added.
-- Improve : Container : Margin option now defaults to auto if not set. 
-- Fix : Google Map :  Fixed issue where map was not displaying after Kit import.
-- Minor bug Fixes & Improvements.
-
-= 4.5.7 = 11 Sep 2025
-- Added : Heading Title : Main Title & Sub Title Text Gradient Color Option added.
-- Added : Infobox : Icon Text Option added.
-- Added : Video : Fallback Video & Image Option added For Compatibility to Different OS.
-- Update : Number Counter : Add Support For Decimal number.
-- Minor bug Fixes & Improvements.
-
-= 4.5.6 = 03 Sep 2025
-- Added :  Dashboard : Disable Template import Button Option added.
-- Added : Container : Background Top Layer (Overlay) option. 
-- Improve : Onboarding Block List Layout Improve.
-- Update : Form Block : Minor layout Change in mail body part.
-- Update : Iframe Injection Remove From Live Copy.
-- Fix : Heading Block : Color & Typo issue Solved on editor Side.
-- Minor bug Fixes & Improvements.
-
-= 4.5.5 = 11 Aug 2025
-- Fix : Countdown : Security Patch ( Low Security )
-- Fix : Pricing Table : Security Patch ( Low Security )
-- Fix : Message Box : Security Patch ( Low Security )
-- Fix : Info box : Security Patch ( Low Security )
-- Fix : Form Builder : Security Patch ( Low Security )
-- Fix : Minor Bug Fixes & Performance Improvements.
-
-= 4.5.4 = 04 Aug 2025
-- Improve : Admin Notice Improved.
-- Minor bug Fixes & Improvements.
-
-= 4.5.3 = 31 July 2025
-- Added : Import Preset button in the editor panel.
-- Fix : Resolved CSS issue with the WDesignKit popup.
-- Minor bug Fixes & Improvements.
-
-= 4.5.2 = 28 July 2025
-- Minor bug Fixes & Improvements.
-
-= 4.5.1 = 28 July 2025
-- Readme File Updated.
-- Minor bug Fixes & Improvements.
-
-= 4.5.0 = 28 July 2025
-- New : Revamped Smooth Scroll Block 
-- Added :  Accordion : Add Preset Option for the Ready design.
-- Added :  Advanced Button : Add Preset Option for the Ready design.
-- Added :  Blockquote : Add Preset Option for the Ready design.
-- Added :  Breadcrumbs Bar : Add Preset Option for the Ready design.
-- Added :  Button : Add Preset Option for the Ready design.
-- Added :  Code Highlighter : Add Preset Option for the Ready design.
-- Added :  Countdown : Add Preset Option for the Ready design.
-- Added :  Advanced Image : Add Preset Option for the Ready design.
-- Added :  Data Table : Add Preset Option for the Ready design.
-- Added :  Filp Box : Add Preset Option for the Ready design.
-- Added :  Form : Add Preset Option for the Ready design.
-- Added :  Google Map : Add Preset Option for the Ready design.
-- Added :  Heading Title : Add Preset Option for the Ready design.
-- Added :  Hover Card : Add Preset Option for the Ready design.
-- Added :  Info Box : Add Preset Option for the Ready design.
-- Added :  Interactive Circle Info : Add Preset Option for the Ready design.
-- Added :  Message Box : Add Preset Option for the Ready design.
-- Added :  Navigation Menu : Add Preset Option for the Ready design.
-- Added :  Number Counter : Add Preset Option for the Ready design.
-- Added :  Pricing List : Add Preset Option for the Ready design.
-- Added :  Pricing Table : Add Preset Option for the Ready design.
-- Added :  Progress Bar : Add Preset Option for the Ready design.
-- Added :  Stylish List : Add Preset Option for the Ready design.
-- Added :  Social Icon : Add Preset Option for the Ready design.
-- Added :  Tab Tours : Add Preset Option for the Ready design.
-- Added : Team Member : Add Preset Option for the Ready design.
-- Added :  Testimonials : Add Preset Option for the Ready design.
-- Added :  Video Player : Add Preset Option for the Ready design.
-- Added :  Post Content : Archive Term Description /  Excerpt  Option added.
-- Added :  Form : Alignment Option Added.
-- Added :  Form : Hide Required Icon Option Added.
-- Improve : Google Map : Allows User to setting a pin directly using an address. 
-- Improve: Dashboard : Auto Save Feature Added for Block Toggle on/off.
-- Fix : Form : Submit Button Click Resize Issue Solved.
-- Fix : CSS Not Load in Kadence Elements Bug Fix.
+= 5.0.0 = 13 July 2026
+– Fixed an authenticated (Subscriber+) path traversal vulnerability in the cache-clear handler that could delete arbitrary CSS/JS files.
 
 == Upgrade Notice ==

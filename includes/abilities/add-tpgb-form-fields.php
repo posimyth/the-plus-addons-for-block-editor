@@ -42,6 +42,298 @@ function tpgb_mcp_formfield_permission( ?array $input = null ): bool {
 	return true;
 }
 
+// -------------------------------------------------------------------------
+// SAVED MARKUP (mirrors each child block's JS save()).
+// -------------------------------------------------------------------------
+// Form fields are STATIC blocks: their render callbacks return the saved
+// innerHTML, and block_Wrap_Render() early-returns on empty content. An
+// attributes-only insert therefore renders blank. These helpers rebuild the
+// exact save() output so the field shows on the front end and stays valid
+// in the editor.
+
+/**
+ * Escape a value for an HTML attribute.
+ *
+ * @param mixed $value Raw value.
+ * @return string Escaped value.
+ */
+function tpgb_mcp_ff_attr( $value ): string {
+	if ( is_bool( $value ) ) {
+		return $value ? 'true' : 'false';
+	}
+	return htmlspecialchars( (string) $value, ENT_QUOTES, 'UTF-8' );
+}
+
+/**
+ * Escape a value for an HTML text node.
+ *
+ * @param mixed $value Raw value.
+ * @return string Escaped text.
+ */
+function tpgb_mcp_ff_text( $value ): string {
+	return htmlspecialchars( (string) $value, ENT_NOQUOTES, 'UTF-8' );
+}
+
+/**
+ * Build the outer wrapper class (classnames() semantics: base string kept verbatim).
+ *
+ * @param string $base  Base class string from save().
+ * @param array  $attrs Block attributes.
+ * @return string Class attribute value.
+ */
+function tpgb_mcp_ff_class( string $base, array $attrs ): string {
+	if ( ! empty( $attrs['saveGlobalStyleClass'] ) ) {
+		$base .= ' tpgb-block-' . $attrs['saveGlobalStyleClass'];
+	}
+	return $base;
+}
+
+/**
+ * Conditional-logic data attribute (only when condEnable and condRule.src are set).
+ *
+ * @param array $attrs Block attributes.
+ * @return string Attribute string with leading space, or empty.
+ */
+function tpgb_mcp_ff_cond( array $attrs ): string {
+	if ( ! empty( $attrs['condEnable'] ) && ! empty( $attrs['condRule'] ) && is_array( $attrs['condRule'] ) && ! empty( $attrs['condRule']['src'] ) ) {
+		$json = wp_json_encode( $attrs['condRule'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+		return ' data-nxt-cond="' . tpgb_mcp_ff_attr( $json ) . '"';
+	}
+	return '';
+}
+
+/**
+ * Required-state attributes shared by inputs: data-required + boolean required.
+ *
+ * @param bool $req Required toggle.
+ * @return string Attribute string with leading space.
+ */
+function tpgb_mcp_ff_req( bool $req ): string {
+	return ' data-required="' . ( $req ? 'true' : 'false' ) . '"' . ( $req ? ' required' : '' );
+}
+
+/**
+ * Help text span (rendered at top/bottom when hlpTxt is on).
+ *
+ * @param array  $attrs Block attributes.
+ * @param string $where 'top' or 'bottom'.
+ * @return string Markup or empty.
+ */
+function tpgb_mcp_ff_help( array $attrs, string $where ): string {
+	if ( empty( $attrs['hlpTxt'] ) || ( $attrs['descPoss'] ?? 'top' ) !== $where ) {
+		return '';
+	}
+	return '<span class="nxt-help-text">' . tpgb_mcp_ff_text( $attrs['desctxt'] ?? '' ) . '</span>';
+}
+
+/**
+ * Label rendered via RichText.Content (value is raw HTML).
+ *
+ * @param string $class Base class.
+ * @param array  $attrs Block attributes.
+ * @return string Label markup.
+ */
+function tpgb_mcp_ff_label( string $class, array $attrs ): string {
+	$cls = $class . ' ' . ( ! empty( $attrs['reqTgl'] ) ? 'required' : '' );
+	return '<label class="' . tpgb_mcp_ff_attr( $cls ) . '">' . (string) ( $attrs['labelss'] ?? '' ) . '</label>';
+}
+
+/**
+ * Placeholder icon for text-like inputs.
+ *
+ * @param string $type  Icon type (none|fontAwsome|image).
+ * @param string $icon  Font Awesome class.
+ * @param mixed  $image Image attribute ({url}).
+ * @param bool   $wrap  Wrap each icon in span.nxt-inner-icon-wrap (number field).
+ * @param bool   $need_icon For fontAwsome, require icon class to render the span.
+ * @return string Markup or empty.
+ */
+function tpgb_mcp_ff_icon( string $type, string $icon, $image, bool $wrap, bool $need_icon ): string {
+	$img_url = ( is_array( $image ) && ! empty( $image['url'] ) ) ? (string) $image['url'] : '';
+	$show    = 'none' !== $type && ( ( 'fontAwsome' === $type && ( ! $need_icon || '' !== $icon ) ) || ( 'image' === $type && '' !== $img_url ) );
+	if ( ! $show ) {
+		return '';
+	}
+	$inner = '';
+	if ( 'fontAwsome' === $type && '' !== $icon ) {
+		$inner = '<i class="' . tpgb_mcp_ff_attr( 'nxt-inner-icon ' . $icon ) . '"></i>';
+	} elseif ( 'image' === $type && '' !== $img_url ) {
+		$inner = '<img class="nxt-icon" src="' . tpgb_mcp_ff_attr( $img_url ) . '" alt="icon"/>';
+	}
+	if ( $wrap && '' !== $inner ) {
+		$inner = '<span class="nxt-inner-icon-wrap">' . $inner . '</span>';
+	}
+	return '<span class="nxt-placeholder-icon">' . $inner . '</span>';
+}
+
+/**
+ * Normalise a label/value the way save() does: whitespace runs to "-", lower-cased.
+ *
+ * @param string $value Raw string.
+ * @return string Slug-like string.
+ */
+function tpgb_mcp_ff_slug( string $value ): string {
+	$value = (string) preg_replace( '/\s+/u', '-', $value );
+	return function_exists( 'mb_strtolower' ) ? mb_strtolower( $value, 'UTF-8' ) : strtolower( $value );
+}
+
+/**
+ * Render the saved markup for a form-field block.
+ *
+ * @param string $block_name Block name.
+ * @param array  $attrs      Block attributes as stored.
+ * @return string Saved HTML, or empty string for unknown blocks.
+ */
+function tpgb_mcp_formfield_render_html( string $block_name, array $attrs ): string {
+	// save() receives attributes with block.json defaults applied.
+	$type = WP_Block_Type_Registry::get_instance()->get_registered( $block_name );
+	if ( $type ) {
+		$attrs = $type->prepare_attributes_for_render( $attrs );
+	}
+
+	$id   = (string) ( $attrs['block_id'] ?? '' );
+	$req  = ! empty( $attrs['reqTgl'] );
+	$cond = tpgb_mcp_ff_cond( $attrs );
+	$opts = ( isset( $attrs['fldOptions'] ) && is_array( $attrs['fldOptions'] ) ) ? $attrs['fldOptions'] : array();
+
+	switch ( $block_name ) {
+		case 'tpgb/tp-form-name-field':
+			$html  = '<div class="' . tpgb_mcp_ff_attr( tpgb_mcp_ff_class( 'tp-form-name-field tpgb-block-' . $id, $attrs ) ) . '"' . $cond . '>';
+			$html .= '<div class="nxt-name-input">' . tpgb_mcp_ff_label( 'nxt-name-label', $attrs ) . tpgb_mcp_ff_help( $attrs, 'top' );
+			$html .= '<div class="nxt-input-container">' . tpgb_mcp_ff_icon( (string) ( $attrs['nameIconType'] ?? 'none' ), (string) ( $attrs['nameIcons'] ?? '' ), $attrs['nameImage'] ?? null, false, false );
+			$html .= '<input class="nxt-name-richtext" type="text" placeholder="' . tpgb_mcp_ff_attr( $attrs['placeholder'] ?? '' ) . '" data-required="' . ( $req ? 'true' : 'false' ) . '" autocomplete="' . tpgb_mcp_ff_attr( $attrs['autoComplete'] ?? '' ) . '" name="text-field"';
+			if ( isset( $attrs['maxAlphabets'] ) && ! is_array( $attrs['maxAlphabets'] ) ) {
+				$html .= ' maxlength="' . tpgb_mcp_ff_attr( $attrs['maxAlphabets'] ) . '"';
+			}
+			$html .= ( $req ? ' required' : '' ) . '/></div>';
+			$html .= tpgb_mcp_ff_help( $attrs, 'bottom' );
+			$html .= '<span class="nxt-error-show" data-error-message="' . tpgb_mcp_ff_attr( $attrs['error'] ?? '' ) . '" data-name-validation="' . tpgb_mcp_ff_attr( ! empty( $attrs['valName'] ) ) . '"></span>';
+			return $html . '</div></div>';
+
+		case 'tpgb/tp-form-email-field':
+			$html  = '<div class="' . tpgb_mcp_ff_attr( tpgb_mcp_ff_class( 'tp-form-email-field tpgb-block-' . $id . ' ', $attrs ) ) . '"' . $cond . '>';
+			$html .= '<div class="nxt-email-input">' . tpgb_mcp_ff_label( 'nxt-email-label', $attrs ) . tpgb_mcp_ff_help( $attrs, 'top' );
+			$html .= '<div class="nxt-input-container">' . tpgb_mcp_ff_icon( (string) ( $attrs['iconType'] ?? 'none' ), (string) ( $attrs['icons'] ?? '' ), $attrs['ButtonImage'] ?? null, false, true );
+			$html .= '<input type="email" placeholder="' . tpgb_mcp_ff_attr( $attrs['placeholder'] ?? '' ) . '" class="nxt-email-richtext" data-required="' . ( $req ? 'true' : 'false' ) . '" autocomplete="' . tpgb_mcp_ff_attr( $attrs['autoComplete'] ?? '' ) . '" name="email"' . ( $req ? ' required' : '' ) . '/></div>';
+			$html .= tpgb_mcp_ff_help( $attrs, 'bottom' );
+			$html .= '<span class="nxt-error-email" data-error-message="' . tpgb_mcp_ff_attr( $attrs['error'] ?? '' ) . '"></span>';
+			return $html . '</div></div>';
+
+		case 'tpgb/tp-form-number-field':
+			$html  = '<div class="' . tpgb_mcp_ff_attr( tpgb_mcp_ff_class( 'nxt-number-field tpgb-block-' . $id . ' ', $attrs ) ) . '"' . $cond . '>';
+			$html .= '<div class="nxt-number-input">' . tpgb_mcp_ff_label( 'nxt-number-label', $attrs ) . tpgb_mcp_ff_help( $attrs, 'top' );
+			$html .= '<div class="nxt-input-container">' . tpgb_mcp_ff_icon( (string) ( $attrs['numIconType'] ?? 'none' ), (string) ( $attrs['numIcons'] ?? '' ), $attrs['numImage'] ?? null, true, true );
+			$html .= '<input type="number" placeholder="' . tpgb_mcp_ff_attr( $attrs['placeholder'] ?? '' ) . '" class="nxt-number-richtext"';
+			foreach ( array( 'max' => 'maxNum', 'min' => 'minNum' ) as $html_attr => $key ) {
+				if ( isset( $attrs[ $key ] ) && ! is_array( $attrs[ $key ] ) ) {
+					$html .= ' ' . $html_attr . '="' . tpgb_mcp_ff_attr( $attrs[ $key ] ) . '"';
+				}
+			}
+			$html .= ' name="number" data-required="' . ( $req ? 'true' : 'false' ) . '" oninput="javascript: if (this.value.length &gt; this.maxLength) this.value = this.value.slice(0, this.maxLength);"';
+			if ( isset( $attrs['maxCount'] ) && ! is_array( $attrs['maxCount'] ) ) {
+				$html .= ' maxlength="' . tpgb_mcp_ff_attr( $attrs['maxCount'] ) . '"';
+			}
+			$html .= ( $req ? ' required' : '' ) . '/></div>';
+			$html .= tpgb_mcp_ff_help( $attrs, 'bottom' );
+			$html .= '<span class="nxt-error-number" data-error-message="' . tpgb_mcp_ff_attr( $attrs['error'] ?? '' ) . '"></span>';
+			return $html . '</div></div>';
+
+		case 'tpgb/tp-form-message-field':
+			$placeholder = ! empty( $attrs['placeholder'] ) ? $attrs['placeholder'] : 'Message';
+			$autocomp    = ! empty( $attrs['autoComplete'] ) ? $attrs['autoComplete'] : 'off';
+			$html        = '<div class="' . tpgb_mcp_ff_attr( tpgb_mcp_ff_class( 'tp-form-message-field tpgb-block-' . $id . ' ', $attrs ) ) . '"' . $cond . '>';
+			$html       .= '<div class="nxt-message-input">' . tpgb_mcp_ff_label( 'nxt-message-label', $attrs ) . tpgb_mcp_ff_help( $attrs, 'top' );
+			$html       .= '<textarea placeholder="' . tpgb_mcp_ff_attr( $placeholder ) . '" class="nxt-message-richtext" data-required="' . ( $req ? 'true' : 'false' ) . '" autocomplete="' . tpgb_mcp_ff_attr( $autocomp ) . '"';
+			if ( isset( $attrs['lineNum'] ) && ! is_array( $attrs['lineNum'] ) ) {
+				$html .= ' rows="' . tpgb_mcp_ff_attr( $attrs['lineNum'] ) . '"';
+			}
+			$html .= ' name="message"';
+			if ( isset( $attrs['UniqueId'] ) && ! is_array( $attrs['UniqueId'] ) ) {
+				$html .= ' data-item-id="' . tpgb_mcp_ff_attr( $attrs['UniqueId'] ) . '"';
+			}
+			$html .= ( $req ? ' required' : '' ) . '></textarea>';
+			$html .= tpgb_mcp_ff_help( $attrs, 'bottom' );
+			$html .= '<span class="nxt-message-error" data-error-message="' . tpgb_mcp_ff_attr( $attrs['error'] ?? '' ) . '"></span>';
+			return $html . '</div></div>';
+
+		case 'tpgb/tp-form-option-field':
+			$html = '<div class="' . tpgb_mcp_ff_attr( tpgb_mcp_ff_class( 'nxt-form-option tpgb-block-' . $id . ' ', $attrs ) ) . '"' . $cond . '>';
+			if ( count( $opts ) > 0 ) {
+				$html .= '<div class="nxt-option-container">' . tpgb_mcp_ff_label( 'nxt-option-label', $attrs ) . tpgb_mcp_ff_help( $attrs, 'top' );
+				$html .= '<select class="nxt-option-field"' . tpgb_mcp_ff_req( $req ) . ' name="select">';
+				foreach ( $opts as $opt ) {
+					$html .= '<option value="' . tpgb_mcp_ff_attr( $opt['fldValue'] ?? '' ) . '">' . tpgb_mcp_ff_text( $opt['fldLabel'] ?? '' ) . '</option>';
+				}
+				$html .= '</select>' . tpgb_mcp_ff_help( $attrs, 'bottom' ) . '</div>';
+			}
+			$html .= '<span class="nxt-error-select" data-error-message="' . tpgb_mcp_ff_attr( $attrs['error'] ?? '' ) . '"></span>';
+			return $html . '</div>';
+
+		case 'tpgb/tp-form-checkbox-button':
+		case 'tpgb/tp-form-radio-button':
+			$is_cb  = 'tpgb/tp-form-checkbox-button' === $block_name;
+			$prefix = $is_cb ? 'check' : 'radio';
+			$base   = $is_cb ? 'tp-form-checkbox-button tpgb-block-' . $id : 'tp-form-radio-button tpgb-block-' . $id . ' ';
+			$html   = '<div class="' . tpgb_mcp_ff_attr( tpgb_mcp_ff_class( $base, $attrs ) ) . '"' . $cond . '>';
+			$html  .= tpgb_mcp_ff_label( 'nxt-' . $prefix . '-title-label', $attrs );
+			$html  .= '<div class="' . tpgb_mcp_ff_attr( 'nxt-' . $prefix . '-box ' . ( $attrs['optPos'] ?? '' ) . ' ' . ( $attrs['bRadius'] ?? '' ) ) . '">' . tpgb_mcp_ff_help( $attrs, 'top' );
+			foreach ( array_values( $opts ) as $i => $opt ) {
+				$label = (string) ( $opt['fldLabel'] ?? '' );
+				$value = (string) ( $opt['fldValue'] ?? '' );
+				$fid   = ( $is_cb ? 'checkbox' : 'radio' ) . tpgb_mcp_ff_slug( $label ) . $i . $id;
+				if ( $is_cb ) {
+					$html .= '<div class="nxt-checkbox-list"><input class="nxt-check-richtext" type="checkbox" id="' . tpgb_mcp_ff_attr( $fid ) . '" value="' . tpgb_mcp_ff_attr( tpgb_mcp_ff_slug( $value ) ) . '"' . tpgb_mcp_ff_req( $req ) . ' name="checkbox"/>';
+					$html .= '<label class="nxt-check-label" for="' . tpgb_mcp_ff_attr( $fid ) . '">' . tpgb_mcp_ff_text( $label ) . '</label></div>';
+				} else {
+					$html .= '<div class="nxt-radio-list"><input class="nxt-radio-richtext" type="radio" id="' . tpgb_mcp_ff_attr( $fid ) . '" name="' . tpgb_mcp_ff_attr( 'radio-group' . $id ) . '" value="' . tpgb_mcp_ff_attr( $value ) . '"' . tpgb_mcp_ff_req( $req ) . '/>';
+					$html .= '<label class="nxt-radio-label" for="' . tpgb_mcp_ff_attr( $fid ) . '">' . tpgb_mcp_ff_text( $label ) . '</label></div>';
+				}
+			}
+			$html .= tpgb_mcp_ff_help( $attrs, 'bottom' ) . '</div>';
+			$html .= '<span class="nxt-error-' . ( $is_cb ? 'checkbox' : 'radiobox' ) . '" data-error-message="' . tpgb_mcp_ff_attr( $attrs['error'] ?? '' ) . '"></span>';
+			return $html . '</div>';
+
+		case 'tpgb/tp-form-hidden-field':
+			$html  = '<div class="' . tpgb_mcp_ff_attr( tpgb_mcp_ff_class( 'tp-form-hidden-field tpgb-block-' . $id . ' ', $attrs ) ) . '">';
+			$html .= '<div class="nxt-hidden-input"><input class="hidden-richtext" type="hidden"';
+			if ( isset( $attrs['actualValue'] ) && ! is_array( $attrs['actualValue'] ) ) {
+				$html .= ' value="' . tpgb_mcp_ff_attr( $attrs['actualValue'] ) . '"';
+			}
+			return $html . '/></div></div>';
+
+		case 'tpgb/tp-form-submit-button':
+			$btype   = (string) ( $attrs['ButtonType'] ?? 'none' );
+			$bicon   = (string) ( $attrs['ButtonIcon'] ?? '' );
+			$bimg    = ( isset( $attrs['ButtonImage'] ) && is_array( $attrs['ButtonImage'] ) && ! empty( $attrs['ButtonImage']['url'] ) ) ? (string) $attrs['ButtonImage']['url'] : '';
+			$bsvg    = ( isset( $attrs['svgIcon'] ) && is_array( $attrs['svgIcon'] ) && ! empty( $attrs['svgIcon']['url'] ) ) ? (string) $attrs['svgIcon']['url'] : '';
+			$layout  = ! empty( $attrs['isInline'] ) ? 'nxt-btn-inline' : 'nxt-btn-block';
+			$form_id = ! empty( $attrs['parentFormId'] ) ? ' id="' . tpgb_mcp_ff_attr( $attrs['parentFormId'] ) . '"' : '';
+			$html    = '<div class="' . tpgb_mcp_ff_attr( tpgb_mcp_ff_class( 'nxt-submit-button tpgb-block-' . $id . ' ' . $layout, $attrs ) ) . '">';
+			$html   .= '<button type="submit" class="nxt-submit"' . $form_id . '>';
+			if ( 'none' !== $btype && ( ( 'fontAwsome' === $btype && '' !== $bicon ) || ( 'image' === $btype && '' !== $bimg ) || ( 'svg' === $btype && '' !== $bsvg ) ) ) {
+				$html .= '<span class="nxt-button-svg ">';
+				if ( 'fontAwsome' === $btype ) {
+					$html .= '<i class="' . tpgb_mcp_ff_attr( 'nxt-btn-symbol ' . $bicon ) . '"></i>';
+				} elseif ( 'image' === $btype ) {
+					$html .= '<img class="nxt-btn-symbol" src="' . tpgb_mcp_ff_attr( $bimg ) . '" alt="Button Icon"/>';
+				} else {
+					$html .= '<div class="tpgb-draw-svg" data-id="' . tpgb_mcp_ff_attr( 'service-svg-' . $id ) . '" data-type="delayed" data-duration="1"';
+					foreach ( array( 'data-stroke' => 'headSvgColor', 'data-fillcolor' => 'headSvgfill', 'data-strokecolorhover' => 'svgstroHov', 'data-fillcolorhover' => 'svgfillHov' ) as $html_attr => $key ) {
+						if ( isset( $attrs[ $key ] ) && ! is_array( $attrs[ $key ] ) ) {
+							$html .= ' ' . $html_attr . '="' . tpgb_mcp_ff_attr( $attrs[ $key ] ) . '"';
+						}
+					}
+					$html .= ' data-fillenable="yes"><object id="' . tpgb_mcp_ff_attr( 'service-svg-' . $id ) . '" type="image/svg+xml" data="' . tpgb_mcp_ff_attr( $bsvg ) . '" aria-label="icon"></object></div>';
+				}
+				$html .= '</span>';
+			}
+			$html .= '<span class="nxt-btn-text">' . tpgb_mcp_ff_text( $attrs['labelss'] ?? '' ) . '</span><span class="nxt-loader"></span></button>';
+			return $html . '</div>';
+	}
+
+	return '';
+}
+
 /**
  * Insert a form-field block into the page or parent container.
  * To place inside a tp-form-block container, pass parent_block_id.
@@ -82,6 +374,13 @@ function tpgb_mcp_insert_formfield( array $input, string $block_name, array $att
 		return array( 'error' => $blocks ); }
 
 	$block = tpgb_mcp_build_block( $block_name, $attrs );
+
+	// Static blocks: store the save() markup so the field renders (and validates in the editor).
+	$html = tpgb_mcp_formfield_render_html( $block_name, $attrs );
+	if ( '' !== $html ) {
+		$block['innerHTML']    = $html;
+		$block['innerContent'] = array( $html );
+	}
 
 	$parent_id = ! empty( $input['parent_block_id'] ) ? sanitize_text_field( $input['parent_block_id'] ) : '';
 	if ( '' !== $parent_id ) {
@@ -257,7 +556,7 @@ function tpgb_mcp_add_form_name_field( array $input ) {
 
 	$icon_type = sanitize_key( $input['iconType'] ?? 'none' );
 	if ( 'none' !== $icon_type ) {
-		$attrs['nameIconType'] = $icon_type;
+		$attrs['nameIconType'] = 'icon' === $icon_type ? 'fontAwsome' : $icon_type;
 		if ( 'icon' === $icon_type && ! empty( $input['icon'] ) ) {
 			$attrs['nameIcons'] = sanitize_text_field( $input['icon'] ); }
 		if ( 'image' === $icon_type && ! empty( $input['iconImageUrl'] ) ) {
@@ -402,7 +701,7 @@ function tpgb_mcp_add_form_email_field( array $input ) {
 
 	$icon_type = sanitize_key( $input['iconType'] ?? 'none' );
 	if ( 'none' !== $icon_type ) {
-		$attrs['iconType'] = $icon_type;
+		$attrs['iconType'] = 'icon' === $icon_type ? 'fontAwsome' : $icon_type;
 		if ( 'icon' === $icon_type && ! empty( $input['icon'] ) ) {
 			$attrs['icons'] = sanitize_text_field( $input['icon'] ); }
 		if ( 'image' === $icon_type && ! empty( $input['iconImageUrl'] ) ) {
@@ -567,7 +866,7 @@ function tpgb_mcp_add_form_number_field( array $input ) {
 
 	$icon_type = sanitize_key( $input['iconType'] ?? 'none' );
 	if ( 'none' !== $icon_type ) {
-		$attrs['numIconType'] = $icon_type;
+		$attrs['numIconType'] = 'icon' === $icon_type ? 'fontAwsome' : $icon_type;
 		if ( 'icon' === $icon_type && ! empty( $input['icon'] ) ) {
 			$attrs['numIcons'] = sanitize_text_field( $input['icon'] ); }
 		if ( 'image' === $icon_type && ! empty( $input['iconImageUrl'] ) ) {
@@ -801,10 +1100,12 @@ function tpgb_mcp_add_form_option_field( array $input ) {
 
 	if ( ! empty( $input['options'] ) && is_array( $input['options'] ) ) {
 		$opts = array();
-		foreach ( $input['options'] as $i => $o ) {
-			$opts[] = array(
-				'_key'     => (string) $i,
-				'optValue' => sanitize_text_field( (string) $o ),
+		foreach ( $input['options'] as $o ) {
+			// Shape must match the block's fldOptions items ({fldLabel, fldValue}); save() reads both.
+			$opt_text = sanitize_text_field( (string) $o );
+			$opts[]   = array(
+				'fldLabel' => $opt_text,
+				'fldValue' => $opt_text,
 			);
 		}
 		$attrs['fldOptions'] = $opts;
@@ -931,10 +1232,12 @@ function tpgb_mcp_add_form_checkbox_button( array $input ) {
 
 	if ( ! empty( $input['options'] ) && is_array( $input['options'] ) ) {
 		$opts = array();
-		foreach ( $input['options'] as $i => $o ) {
-			$opts[] = array(
-				'_key'     => (string) $i,
-				'optValue' => sanitize_text_field( (string) $o ),
+		foreach ( $input['options'] as $o ) {
+			// Shape must match the block's fldOptions items ({fldLabel, fldValue}); save() reads both.
+			$opt_text = sanitize_text_field( (string) $o );
+			$opts[]   = array(
+				'fldLabel' => $opt_text,
+				'fldValue' => $opt_text,
 			);
 		}
 		$attrs['fldOptions'] = $opts;
@@ -1062,10 +1365,12 @@ function tpgb_mcp_add_form_radio_button( array $input ) {
 
 	if ( ! empty( $input['options'] ) && is_array( $input['options'] ) ) {
 		$opts = array();
-		foreach ( $input['options'] as $i => $o ) {
-			$opts[] = array(
-				'_key'     => (string) $i,
-				'optValue' => sanitize_text_field( (string) $o ),
+		foreach ( $input['options'] as $o ) {
+			// Shape must match the block's fldOptions items ({fldLabel, fldValue}); save() reads both.
+			$opt_text = sanitize_text_field( (string) $o );
+			$opts[]   = array(
+				'fldLabel' => $opt_text,
+				'fldValue' => $opt_text,
 			);
 		}
 		$attrs['fldOptions'] = $opts;
@@ -1273,7 +1578,7 @@ function tpgb_mcp_add_form_submit_button( array $input ) {
 
 	$icon_type = sanitize_key( $input['iconType'] ?? 'none' );
 	if ( 'none' !== $icon_type ) {
-		$attrs['ButtonType'] = $icon_type;
+		$attrs['ButtonType'] = 'icon' === $icon_type ? 'fontAwsome' : $icon_type;
 		if ( 'icon' === $icon_type && ! empty( $input['icon'] ) ) {
 			$attrs['ButtonIcon'] = sanitize_text_field( $input['icon'] ); }
 		if ( 'image' === $icon_type && ! empty( $input['iconImageUrl'] ) ) {

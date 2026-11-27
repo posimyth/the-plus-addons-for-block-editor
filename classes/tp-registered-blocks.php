@@ -603,6 +603,7 @@ function tpgb_registered_blocks() {
 		),
 		TPGB_CATEGORY . '/tp-form-block'              => array(
 			'css' => array(
+				$tpgb_free . 'assets/js/main/general/tpgb-ajax-load.min.js',
 				$tpgb_free . 'classes/blocks/tp-form-block/style.css',
 			),
 			'js'  => array(
@@ -942,6 +943,7 @@ function tpgb_registered_blocks() {
 				$tpgb_free . 'classes/blocks/tp-search-bar/style.css',
 			),
 			'js'  => array(
+				$tpgb_free . 'assets/js/main/general/tpgb-ajax-load.min.js',
 				$tpgb_free . 'assets/js/main/common-created/tpgb-slidetoggle-block.min.js',
 				$tpgb_free . 'assets/js/main/search-bar/tpgb-search-bar.min.js',
 			),
@@ -1138,6 +1140,11 @@ function tpgb_registered_blocks() {
 		'equal-height'                                => array(
 			'js' => array(
 				$tpgb_free . 'assets/js/main/plus-extras/plus-equal-height.min.js',
+			),
+		),
+		TPGB_CATEGORY . '/tp-cookie-consent'          => array(
+			'css' => array(
+				$tpgb_free . 'classes/blocks/tp-cookie-consent/style.css',
 			),
 		),
 	);
@@ -1424,6 +1431,7 @@ class Tpgb_Library {
 			TPGB_CATEGORY . '/tp-switch-inner'            => TPGB_CATEGORY . '/tp-switch-inner',
 			TPGB_CATEGORY . '/tp-container'               => TPGB_CATEGORY . '/tp-container',
 			TPGB_CATEGORY . '/tp-container-inner'         => TPGB_CATEGORY . '/tp-container-inner',
+			TPGB_CATEGORY . '/tp-cookie-consent'          => TPGB_CATEGORY . '/tp-cookie-consent',
 		);
 
 		if ( has_filter( 'tpgb_blocks_register_render' ) ) {
@@ -1731,7 +1739,7 @@ class Tpgb_Library {
 			$new_post_id = apply_filters( 'wpml_object_id', $post_id, get_post_type( $post_id ), true );
 			$new_post_id = ( $new_post_id ) ? $new_post_id : $post_id;
 			$block_post  = get_post( $new_post_id );
-			if ( ! is_wp_error( $block_post ) ) {
+			if ( $block_post && ! is_wp_error( $block_post ) && 'publish' === get_post_status( $block_post ) ) {
 				$this->plus_template_blocks[] = $new_post_id;
 				$content                      = ( isset( $block_post->post_content ) ) ? $block_post->post_content : '';
 				if ( isset( $content ) ) {
@@ -2286,8 +2294,9 @@ class Tpgb_Library {
 			$load_localize,
 			'tpgb_config',
 			array(
-				'ajax_url'   => esc_url( admin_url( 'admin-ajax.php' ) ),
-				'tpgb_nonce' => wp_create_nonce( 'tpgb-addons' ),
+				'ajax_url'        => esc_url( admin_url( 'admin-ajax.php' ) ),
+				'tpgb_nonce'      => wp_create_nonce( 'tpgb-addons' ),
+				'tpgb_action_sig' => is_callable( array( 'Tp_Blocks_Helper', 'tpgb_readonly_sig' ) ) ? Tp_Blocks_Helper::tpgb_readonly_sig() : '',
 			)
 		);
 	}
@@ -2468,6 +2477,11 @@ class Tpgb_Library {
 			// First time load footer css and js.
 			$this->enqueue_css_js( $elements, true );
 
+			// Load FontAwesome only when this page actually renders a Nexter block.
+			if ( ! empty( $elements ) ) {
+				$this->maybe_enqueue_fontawesome();
+			}
+
 			$this->update_posts_metadata( self::$tpgb_post_id, '_block_css', 'blocks', $elements );
 			$this->update_posts_metadata( self::$tpgb_post_id, '_block_css', 'version', time(), true );
 		}
@@ -2570,6 +2584,19 @@ class Tpgb_Library {
 				$elements = array();
 				if ( ! $this->requires_update ) {
 					$elements = $this->get_posts_metadata( self::$tpgb_post_id, '_block_css', 'blocks', $this->plus_uid . '_blocks' );
+
+					// Blocks living in a block widget area are not part of any post's
+					// content, so merge them in before the cache files are checked.
+					if ( class_exists( 'Tpgb_Widget_Blocks' ) ) {
+						$widget_blocks = Tpgb_Widget_Blocks::instance();
+						$widget_assets = $widget_blocks->get_assets();
+						if ( ! empty( $widget_assets['elements'] ) ) {
+							$elements = array_values( array_unique( array_merge( (array) $elements, $widget_assets['elements'] ) ) );
+							sort( $elements );
+						}
+						$widget_blocks->enqueue_widget_css();
+					}
+
 					if ( $this->get_caching_option() === 'separate' ) { // separate file.
 						$this->remove_files_unlink( self::$tpgb_post_type, self::$tpgb_post_id );
 					} elseif ( $this->get_caching_option() === false ) { // combine.
@@ -2587,7 +2614,7 @@ class Tpgb_Library {
 				}
 
 				if ( ( ! $this->requires_update && $this->get_caching_option() === 'separate' ) || $this->get_caching_option() === false ) {
-					$this->enqueue_global_css();
+					$this->enqueue_global_css( ! $this->requires_update );
 				}
 
 				if ( is_admin_bar_showing() && $this->get_caching_option() === false ) {
@@ -2609,19 +2636,58 @@ class Tpgb_Library {
 	}
 
 	/**
+	 * Enqueue FontAwesome icon css on frontend.
+	 *
+	 * Respects the existing fontawesome_load / fontawesome_pro_kit opt-out & opt-in
+	 * settings. Callers gate this on the page actually rendering a Nexter block so
+	 * the 57KB file is not loaded site-wide on pages with no icons.
+	 *
+	 * @since 10.0.0
+	 */
+	public function maybe_enqueue_fontawesome() {
+		$fontawesome_load = Tp_Blocks_Helper::get_extra_option( 'fontawesome_load' );
+		$fontawesome_pro  = Tp_Blocks_Helper::get_extra_option( 'fontawesome_pro_kit' );
+
+		if ( ( empty( $fontawesome_load ) || 'enable' === $fontawesome_load || empty( $fontawesome_pro ) || ! defined( 'TPGBP_VERSION' ) ) && 'disable' !== $fontawesome_load ) {
+			wp_enqueue_style( 'tpgb-fontawesome', TPGB_URL . 'assets/css/extra/fontawesome.min.css', array(), TPGB_VERSION );
+		}
+	}
+
+	/**
 	 * Enqueue Global Css
 	 *
+	 * @param bool $load_fa Whether to load FontAwesome icons.
 	 * @since 2.0.0
 	 */
-	public function enqueue_global_css() {
+	public function enqueue_global_css( $load_fa = true ) {
 		$plus_version = $this->get_enqueue_version( self::$tpgb_post_id );
+
+		// fontawesome icon load frontend (only when the page renders Nexter blocks).
+		if ( $load_fa ) {
+			$this->maybe_enqueue_fontawesome();
+		}
+
+		$global_block_style = Tp_Blocks_Helper::get_extra_opt_enabled();
+
+		$check_gfontandcss_load = get_option( 'tpgb_connection_data' );
+
+		/* Disable Global CSS Here */
+		if ( ! empty( $check_gfontandcss_load ) && isset( $check_gfontandcss_load['gbl_css'] ) && 'disable' === $check_gfontandcss_load['gbl_css'] && ! empty( $global_block_style ) && ! in_array( 'tp-global-block-style', $global_block_style, true ) ) {
+			return;
+		}
 
 		// fontawesome icon load frontend.
 		$fontawesome_load   = Tp_Blocks_Helper::get_extra_option( 'fontawesome_load' );
 		$fontawesome_pro    = Tp_Blocks_Helper::get_extra_option( 'fontawesome_pro_kit' );
 		$global_block_style = Tp_Blocks_Helper::get_extra_opt_enabled();
 		if ( ( empty( $fontawesome_load ) || 'enable' === $fontawesome_load || empty( $fontawesome_pro ) || ! defined( 'TPGBP_VERSION' ) ) && 'disable' !== $fontawesome_load ) {
-			wp_enqueue_style( 'tpgb-fontawesome', TPGB_URL . 'assets/css/extra/fontawesome.min.css', array(), TPGB_VERSION );
+			// Core (solid + regular) always loads -- narrowing that set isn't safe, see
+			// Tp_Blocks_Helper::tpgb_needs_fontawesome_brands(). Only the separate brands
+			// family is gated on whether this page actually uses a brand icon.
+			wp_enqueue_style( 'tpgb-fontawesome', TPGB_URL . 'assets/css/extra/fontawesome-core.min.css', array(), TPGB_VERSION );
+			if ( Tp_Blocks_Helper::tpgb_needs_fontawesome_brands( self::$tpgb_post_id ) ) {
+				wp_enqueue_style( 'tpgb-fontawesome-brands', TPGB_URL . 'assets/css/extra/fontawesome-brands.min.css', array( 'tpgb-fontawesome' ), TPGB_VERSION );
+			}
 		}
 
 		$check_gfontandcss_load = get_option( 'tpgb_connection_data' );
@@ -2815,6 +2881,12 @@ class Tpgb_Library {
 	public function tpgb_smart_perf_clear_cache() {
 		check_ajax_referer( 'nexter_admin_nonce', 'security' );
 
+		// Capability check: the nonce is localized to every block-editor page (Contributor+), so without
+		// this guard any such user could trigger a site-wide cache wipe (SECURITY finding #2).
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( esc_html__( 'You do not have permission to perform this action.', 'the-plus-addons-for-block-editor' ), 403 );
+		}
+
 		// clear cache files.
 		$this->remove_dir_files( TPGB_ASSET_PATH );
 
@@ -2828,6 +2900,11 @@ class Tpgb_Library {
 	 */
 	public function tpgb_dynamic_style_cache() {
 		check_ajax_referer( 'nexter_admin_nonce', 'security' );
+
+		// Capability check (same reasoning as tpgb_smart_perf_clear_cache above) -- SECURITY finding #2.
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( esc_html__( 'You do not have permission to perform this action.', 'the-plus-addons-for-block-editor' ), 403 );
+		}
 
 		// clear cache files.
 		$this->remove_dir_dynamic_style_files( TPGB_ASSET_PATH );
@@ -2843,6 +2920,13 @@ class Tpgb_Library {
 	public function tpgb_backend_clear_cache() {
 		check_ajax_referer( 'tpgb-addons', 'security' );
 
+		// Capability check: `tpgb-addons` is localized to every front-end page, so any logged-in user
+		// (Subscriber+) could otherwise wipe the backend cache. Same guard as the sibling cache actions
+		// (SECURITY finding #2).
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( esc_html__( 'You do not have permission to perform this action.', 'the-plus-addons-for-block-editor' ), 403 );
+		}
+
 		// clear cache files.
 		$this->remove_backend_dir_files();
 
@@ -2857,10 +2941,19 @@ class Tpgb_Library {
 	public function tpgb_current_page_clear_cache() {
 		check_ajax_referer( 'tpgb-addons', 'security' );
 
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( esc_html__( 'You do not have permission to perform this action.', 'the-plus-addons-for-block-editor' ), 403 );
+		}
+
 		$plus_name = '';
 		if ( isset( $_POST['plus_name'] ) && ! empty( $_POST['plus_name'] ) ) {
 			$plus_name = sanitize_text_field( wp_unslash( $_POST['plus_name'] ) );
 		}
+
+		if ( '' !== $plus_name && ! preg_match( '/^[A-Za-z0-9_-]+$/', $plus_name ) ) {
+			wp_send_json_error( esc_html__( 'Invalid cache identifier.', 'the-plus-addons-for-block-editor' ), 400 );
+		}
+
 		if ( 'gutenberg-all' === $plus_name ) {
 			// All clear cache files.
 			$this->remove_dir_files( TPGB_ASSET_PATH );
@@ -3141,6 +3234,85 @@ class Tpgb_Library {
 			}
 
 			$options = ( ! empty( $block['attrs'] ) ) ? $block['attrs'] : '';
+			// Add GSAP Animation class if gsapAnim attribute exists.
+			if ( ! empty( $options ) && isset( $options['gsapAnim'] ) && ! empty( $options['gsapAnim'] ) && isset( $options['plus_gsap_animation_type'] ) && 'tp_global' === $options['plus_gsap_animation_type'] ) {
+				// Get global animations — resolve from active preset (new per-preset structure)
+				// with fallback to legacy flat top-level animRep.
+				$options_raw  = get_option( 'tpgb_global_options', '{}' );
+				$options_data = is_string( $options_raw )
+					? json_decode( $options_raw, true )
+					: ( is_array( $options_raw ) ? $options_raw : array() );
+
+				$anim_rep      = array();
+				$active_preset = isset( $options_data['active'] ) ? $options_data['active'] : '';
+
+				if ( $active_preset && isset( $options_data['presets'][ $active_preset ]['animRep'] ) && is_array( $options_data['presets'][ $active_preset ]['animRep'] ) ) {
+					$anim_rep = $options_data['presets'][ $active_preset ]['animRep'];
+				} elseif ( isset( $options_data['animRep'] ) && is_array( $options_data['animRep'] ) ) {
+					// Legacy fallback: flat top-level animRep (pre-migration data).
+					$anim_rep = $options_data['animRep'];
+				}
+
+				// Extract animation name.
+				$gsap_anim = $options['gsapAnim'];
+				$anim_name = is_array( $gsap_anim ) && isset( $gsap_anim['animName'] ) ? $gsap_anim['animName'] : $gsap_anim;
+
+				// Find matching animation.
+				$anim_settings = null;
+				foreach ( $anim_rep as $anim ) {
+					if ( ! empty( $anim['animName'] ) && $anim['animName'] === $anim_name ) {
+						$anim_settings = $anim;
+						break;
+					}
+				}
+
+				if ( $anim_settings ) {
+					$final_anim_settings = $anim_settings;
+
+					// Stagger: container (unwrap single inner row), listing grids (.grid-item), or other repeater blocks (scope-specific selectors in JS).
+					$gsap_stagger_scope_by_block = array(
+						'tpgb/tp-container'       => '',
+						'tpgb/tp-post-listing'    => 'listing',
+						'tpgb/tp-team-listing'    => 'listing',
+						'tpgb/tp-testimonials'    => 'listing',
+						'tpgb/tp-product-listing' => 'listing',
+						'tpgb/tp-accordion'       => 'accordion',
+						'tpgb/tp-tabs-tours'      => 'tabs',
+						'tpgb/tp-stylist-list'    => 'stylist',
+						'tpgb/tp-social-icons'    => 'social',
+					);
+
+					if ( isset( $gsap_stagger_scope_by_block[ $block['blockName'] ] ) && ! empty( $options['gsapAnimStagger'] ) && true === $options['gsapAnimStagger'] ) {
+						$final_anim_settings['animStagger'] = true;
+						$stagger_scope                      = $gsap_stagger_scope_by_block[ $block['blockName'] ];
+
+						if ( '' !== $stagger_scope ) {
+							$final_anim_settings['animStaggerScope'] = $stagger_scope;
+						}
+					}
+
+					// Encode final settings.
+					$gsap_json = wp_json_encode( $final_anim_settings );
+
+					if ( 'tpgb/tp-container' === $block['blockName'] ) {
+						$block_content = preg_replace(
+							'/(<div\b[^>]*class="[^"]*tpgb-container-row[^"]*")/i',
+							'$1 data-nxt-gsap-scroll="' . esc_attr( $gsap_json ) . '"',
+							$block_content,
+							1
+						);
+					} else {
+						$block_content = preg_replace(
+							'/(<[a-z][a-z0-9]*\b[^>]*class="[^"]*tpgb-block-[^"]*")/i',
+							'$1 data-nxt-gsap-scroll="' . esc_attr( $gsap_json ) . '"',
+							$block_content,
+							1
+						);
+					}
+				}
+			}
+
+			$options = ( ! empty( $block['attrs'] ) ) ? $block['attrs'] : '';
 			if ( ! empty( $options ) && class_exists( 'Tpgb_Get_Blocks' ) && $this->check_generate_script() === true ) {
 				if ( isset( $options['block_id'] ) && ! in_array( $options['block_id'], $this->block_ids, true ) ) {
 					$new_blocks             = Tpgb_Get_Blocks::get_instance()->plus_blocks_options( $options, $block['blockName'] );
@@ -3281,19 +3453,17 @@ class Tpgb_Library {
 			}
 		}
 
-		if ( wp_is_block_theme() ) {
-			if ( 'wp_template_part' === $current_post_type || 'wp_template' === $current_post_type || 'wp_block' === $current_post_type || 'page' === $current_post_type ) {
-				$css_path_url = $this->secure_path_url( TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . 'plus-css-' . $post_id . '.css' );
+		if ( 'wp_template_part' === $current_post_type || 'wp_template' === $current_post_type || 'wp_block' === $current_post_type || 'page' === $current_post_type || 'post' === $current_post_type ) {
+			$css_path_url = $this->secure_path_url( TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . 'plus-css-' . $post_id . '.css' );
 
-				if ( file_exists( $css_path_url ) ) {
-					wp_delete_file( $css_path_url );
-				}
+			if ( file_exists( $css_path_url ) ) {
+				wp_delete_file( $css_path_url );
+			}
 
-				// WP Super Cache.
-				if ( function_exists( 'wp_cache_clean_cache' ) ) {
-					global $file_prefix;
-					wp_cache_clean_cache( $file_prefix, true );
-				}
+			// WP Super Cache.
+			if ( function_exists( 'wp_cache_clean_cache' ) ) {
+				global $file_prefix;
+				wp_cache_clean_cache( $file_prefix, true );
 			}
 		}
 	}
@@ -3423,6 +3593,32 @@ class Tpgb_Library {
 	}
 
 	/**
+	 * Clean up a post's generated per-post CSS files when it's permanently deleted.
+	 *
+	 * Docs/PERF-FIX-PLAN.md finding #6 (lab-confirmed 2026-09-14): unlike
+	 * plus_post_save_transient() above, which only deletes stale CSS for
+	 * wp_template_part/wp_template/wp_block/page on a block theme when a post is SAVED,
+	 * nothing anywhere cleaned up a post's generated CSS when the post itself was
+	 * DELETED -- for any post type, on any theme. Deliberately unconditional (all post
+	 * types, both themes) and deliberately separate from plus_post_save_transient()'s
+	 * existing, more complex save-time logic: this only ever runs once, at permanent
+	 * deletion, and only removes files that are otherwise guaranteed orphaned (the post
+	 * they were generated for no longer exists), so it carries none of that function's
+	 * "which theme / which post type is this cache-bust safe for" complexity.
+	 *
+	 * @since 10.0.1
+	 * @param int $post_id The post being permanently deleted.
+	 */
+	public function plus_delete_post_css_cache( $post_id ) {
+		foreach ( array( 'plus-css-', 'plus-preview-' ) as $prefix ) {
+			$css_path_url = $this->secure_path_url( TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . $prefix . $post_id . '.css' );
+			if ( file_exists( $css_path_url ) ) {
+				wp_delete_file( $css_path_url );
+			}
+		}
+	}
+
+	/**
 	 * Constructor
 	 */
 	public function __construct() {
@@ -3434,6 +3630,7 @@ class Tpgb_Library {
 		add_action( 'wp_footer', array( $this, 'generate_scripts_frontend' ) ); // wp_print_footer_scripts.
 
 		add_action( 'save_post', array( $this, 'plus_post_save_transient' ), 10, 3 );
+		add_action( 'delete_post', array( $this, 'plus_delete_post_css_cache' ) );
 		if ( ! is_admin() ) {
 			add_action( 'wp', array( $this, 'init_post_request_data' ) );
 		}
@@ -3466,6 +3663,11 @@ class Tpgb_Library {
 		if ( defined( 'WPV_VERSION' ) ) {
 			require_once TPGB_PATH . 'classes/extras/compatibility/class-tpgb-toolset.php';
 		}
+
+		// Disable WP 6.7 auto-sizes. It prepends sizes="auto" to lazy images,
+		// which triggers the browser's contain:size + a large contain-intrinsic-size
+		// that breaks card/grid layouts. WP core added this filter to opt out.
+		add_filter( 'wp_img_tag_add_auto_sizes', '__return_false' );
 	}
 }
 

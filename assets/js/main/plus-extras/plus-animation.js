@@ -63,7 +63,11 @@ var Animations = function(ele, splideEnable = false) {
             }
             var $this = obj,
                 settings = obj.getAttribute('data-animationsetting');
-                settings = JSON.parse(settings);
+                // Skip an element whose data-animationsetting is missing or invalid instead of throwing,
+                // so one bad element (e.g. a popup canvas) cannot stop the whole sweep.
+                if(!settings){ return; }
+                try{ settings = JSON.parse(settings); }catch(e){ return; }
+                if(!settings || typeof settings !== 'object'){ return; }
             var innWidth = window.innerWidth;
             var AnimWidth = 0,AnimTWidth = 0;
             if((settings.anime && settings.anime.sm!=undefined && settings.anime.sm!='') || (settings.anime && settings.anime.xs!=undefined && settings.anime.xs!='') || (settings.animeOut && settings.animeOut.sm!=undefined && settings.animeOut.sm!='') || (settings.animeOut && settings.animeOut.xs!=undefined && settings.animeOut.xs!='')){

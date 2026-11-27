@@ -836,7 +836,11 @@ function tpgb_mcp_add_heading_title_ability( array $input ) {
 	if ( ! empty( $input['subTitle'] ) && 'It\'s Sub Heading' !== $input['subTitle'] ) {
 		$attrs['subTitle'] = tpgb_mcp_clean_text( $input['subTitle'] ); }
 	if ( ! empty( $input['extraTitle'] ) && 'I am Extra' !== $input['extraTitle'] ) {
-		$attrs['extraTitle'] = tpgb_mcp_clean_text( $input['extraTitle'] ); }
+		$attrs['extraTitle'] = tpgb_mcp_clean_text( $input['extraTitle'] );
+	} elseif ( isset( $input['extraTitle'] ) && '' === trim( (string) $input['extraTitle'] ) ) {
+		// Explicitly empty: save '' so the block.json default ("I am Extra") is not shown.
+		$attrs['extraTitle'] = '';
+	}
 
 	if ( ! empty( $input['extraTitlePosition'] ) && 'afterTitle' !== $input['extraTitlePosition'] ) {
 		$attrs['ETPosition'] = sanitize_text_field( $input['extraTitlePosition'] );

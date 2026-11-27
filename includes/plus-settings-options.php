@@ -117,10 +117,10 @@ class Tpgb_Gutenberg_Settings_Options {
 		if ( defined( 'TPGBP_VERSION' ) ) {
 			$options            = get_option( 'tpgb_white_label' );
 			$this->setting_name = ( isset( $options['brand_name'] ) && ! empty( $options['brand_name'] ) ) ? $options['brand_name'] : ( ! empty( $options['tpgb_plugin_name'] ) ? $options['tpgb_plugin_name'] : __( 'Nexter', 'the-plus-addons-for-block-editor' ) );
-			$this->setting_logo = ( isset( $options['theme_logo'] ) && ! empty( $options['theme_logo'] ) ) ? $options['theme_logo'] : ( isset( $options['tpgb_plus_logo'] ) && ! empty( $options['tpgb_plus_logo'] ) ? $options['tpgb_plus_logo'] : esc_url( TPGB_URL . 'dashboard/assets/svg/nexter-logo.svg' ) );
+			$this->setting_logo = ( isset( $options['theme_logo'] ) && ! empty( $options['theme_logo'] ) ) ? $options['theme_logo'] : ( isset( $options['tpgb_plus_logo'] ) && ! empty( $options['tpgb_plus_logo'] ) ? $options['tpgb_plus_logo'] : esc_url( TPGB_URL . 'dashboard/assets/svg/navbox/nexter-logo.svg' ) );
 		} else {
 			$this->setting_name = esc_html__( 'Nexter', 'the-plus-addons-for-block-editor' );
-			$this->setting_logo = esc_url( TPGB_URL . 'dashboard/assets/svg/nexter-logo.svg' );
+			$this->setting_logo = esc_url( TPGB_URL . 'dashboard/assets/svg/navbox/nexter-logo.svg' );
 		}
 
 		$this->block_listout();
@@ -184,7 +184,7 @@ class Tpgb_Gutenberg_Settings_Options {
 					'docUrl'     => '',
 					'videoUrl'   => '',
 					'tag'        => 'pro' === $block['free_pro'] ? 'pro' : 'free',
-					'block_cate' => esc_html__( 'WDesignKit', 'nexter-extension' ),
+					'block_cate' => esc_html__( 'WDesignKit', 'the-plus-addons-for-block-editor' ),
 					'keyword'    => array(),
 					'w_unique'   => $block['id'],
 					'uniqueId'   => $block['w_unique'],
@@ -241,6 +241,7 @@ class Tpgb_Gutenberg_Settings_Options {
 		$data['dashData']['nxt_wdkit_url']   = 'https://wdesignkit.com/';
 		$data['dashData']['extensionPro']    = defined( 'NXT_PRO_EXT_VER' );
 		$data['dashData']['tpgbRollbackUrl'] = wp_nonce_url( admin_url( 'admin-post.php?action=tpgb_rollback&version=TPGB_VERSION' ), 'tpgb_rollback' );
+		$data['dashData']['settingData']     = $this->tpgb_get_blocks_settings_data();
 		return $data;
 	}
 
@@ -333,7 +334,7 @@ class Tpgb_Gutenberg_Settings_Options {
 			__( 'Theme Builder', 'the-plus-addons-for-block-editor' ),
 			__( 'Theme Builder', 'the-plus-addons-for-block-editor' ),
 			'manage_options',
-			'nxt_builder',
+			'nexter_welcome#',
 			array( $this, 'nexter_blocks_builder_display' )
 		);
 		add_submenu_page(
@@ -341,8 +342,8 @@ class Tpgb_Gutenberg_Settings_Options {
 			__( 'Code Snippets', 'the-plus-addons-for-block-editor' ),
 			__( 'Code Snippets', 'the-plus-addons-for-block-editor' ),
 			'manage_options',
-			'nxt_code_snippets',
-			array( $this, 'nexter_code_snippet_display' ),
+			'nexter_welcome#/code_snippets',
+			array( $this, 'nexter_ext_dashboard' ),
 		);
 		add_submenu_page(
 			'nexter_welcome',
@@ -378,8 +379,8 @@ class Tpgb_Gutenberg_Settings_Options {
 		if ( ! defined( 'TPGBP_VERSION' ) ) {
 			add_submenu_page(
 				'nexter_welcome',
-				esc_html__( 'Get Pro Nexter', 'the-plus-addons-for-block-editor' ),
-				esc_html__( 'Get Pro Nexter', 'the-plus-addons-for-block-editor' ),
+				esc_html__( 'Get Nexter Pro', 'the-plus-addons-for-block-editor' ),
+				esc_html__( 'Get Nexter Pro', 'the-plus-addons-for-block-editor' ),
 				'manage_options',
 				esc_url( 'https://nexterwp.com/pricing/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings' )
 			);
@@ -503,7 +504,7 @@ class Tpgb_Gutenberg_Settings_Options {
 
 			wp_enqueue_style( 'nxt-code-snippet-style', TPGB_URL . 'dashboard/code-snippets/index.css', array(), TPGB_VERSION, 'all' );
 
-			wp_enqueue_script( 'nxt-code-snippet', TPGB_URL . 'dashboard/code-snippets/index.js', array(), TPGB_VERSION, true );
+			wp_enqueue_script( 'nxt-code-snippet', TPGB_URL . 'dashboard/code-snippets/index.js', array( 'react', 'react-dom', 'react-jsx-runtime', 'wp-i18n', 'wp-dom-ready' ), TPGB_VERSION, true );
 
 			// Attach JavaScript translations.
 			wp_set_script_translations(
@@ -524,12 +525,55 @@ class Tpgb_Gutenberg_Settings_Options {
 	}
 
 	/**
+	 * The white-label name in force for each product, for the dashboard's lists and menu.
+	 * White label is a Pro feature, so a product's name is only sent while its Pro plugin is
+	 * active; the Pro name wins, then the Free one, and empty means "use the stock name".
+	 */
+	public function nxt_wl_product_names() {
+		$names = array(
+			'blocks'    => '',
+			'extension' => '',
+		);
+
+		$blk = get_option( 'tpgb_white_label' );
+		if ( defined( 'TPGBP_VERSION' ) && is_array( $blk ) ) {
+			$name            = ! empty( $blk['tpgb_plugin_name'] ) ? $blk['tpgb_plugin_name'] : ( ! empty( $blk['tpgb_free_plugin_name'] ) ? $blk['tpgb_free_plugin_name'] : '' );
+			$names['blocks'] = sanitize_text_field( $name );
+		}
+
+		$ext = get_option( 'nexter_white_label' );
+		if ( defined( 'NXT_PRO_EXT' ) && is_array( $ext ) ) {
+			$name               = ! empty( $ext['nxt_pro_plugin_name'] ) ? $ext['nxt_pro_plugin_name'] : ( ! empty( $ext['nxt_free_plugin_name'] ) ? $ext['nxt_free_plugin_name'] : '' );
+			$names['extension'] = sanitize_text_field( $name );
+		}
+
+		return $names;
+	}
+
+	/**
+	 * The build's own content hash is the asset version, so a rebuilt bundle is fetched even when
+	 * the plugin version has not changed; the plugin version is the fallback.
+	 *
+	 * @since 2.0.0
+	 */
+	public function tpgb_dash_asset_version() {
+		$ver_file = TPGB_PATH . 'dashboard/build/index.asset.php';
+		if ( file_exists( $ver_file ) ) {
+			$ver_asset = include $ver_file;
+			if ( is_array( $ver_asset ) && ! empty( $ver_asset['version'] ) ) {
+				return $ver_asset['version'];
+			}
+		}
+		return TPGB_VERSION;
+	}
+
+	/**
 	 * Enqueue Styles admin area.
 	 *
 	 * @since 2.0.0
 	 */
 	public function tpgb_dash_enqueue_style() {
-		wp_enqueue_style( 'tpgb-dash-style', TPGB_URL . 'dashboard/build/index.css', array(), TPGB_VERSION, 'all' );
+		wp_enqueue_style( 'tpgb-dash-style', TPGB_URL . 'dashboard/build/index.css', array(), $this->tpgb_dash_asset_version(), 'all' );
 	}
 
 	/**
@@ -586,6 +630,17 @@ class Tpgb_Gutenberg_Settings_Options {
 				$uichemy = true;
 			} else {
 				$uichemyactive = true;
+			}
+		}
+
+		// Sticky Header Effects for Elementor, listed under More Products and on Home.
+		$she_addon = false;
+		$sheactive = false;
+		if ( isset( $pluginslist['sticky-header-effects-for-elementor/sticky-header-effects-for-elementor.php'] ) ) {
+			if ( is_plugin_active( 'sticky-header-effects-for-elementor/sticky-header-effects-for-elementor.php' ) ) {
+				$she_addon = true;
+			} else {
+				$sheactive = true;
 			}
 		}
 
@@ -665,63 +720,86 @@ class Tpgb_Gutenberg_Settings_Options {
 			}
 
 			$dash_data = array(
-				'userData'          => array(
+				'userData'                     => array(
 					'userName'    => esc_html( $user->display_name ),
 					'profileLink' => esc_url( get_avatar_url( $user->ID ) ),
 					'userEmail'   => get_option( 'admin_email' ),
 					'siteUrl'     => get_option( 'siteurl' ),
 				),
-				'whiteLabelData'    => array(
+				'whiteLabelData'               => array(
 					'brandname' => $this->setting_name,
 					'brandlogo' => $this->setting_logo,
 				),
-				'blockList'         => array_merge( $this->block_extra, $this->block_lists, (array) $nxt_format_widget ),
-				'avtiveBlock'       => ( isset( $default_load['enable_normal_blocks'] ) && is_array( $default_load['enable_normal_blocks'] ) ) ? count(
+				'blockList'                    => array_merge( $this->block_extra, $this->block_lists, (array) $nxt_format_widget ),
+				'avtiveBlock'                  => ( isset( $default_load['enable_normal_blocks'] ) && is_array( $default_load['enable_normal_blocks'] ) ) ? count(
 					array_filter(
 						$default_load['enable_normal_blocks'],
 						function ( $block ) {
-							return strpos( $block, 'tp-' ) === 0; }
+							return strpos( $block, 'tp-' ) === 0;
+						}
 					)
 				) : 0,
-				'enableBlock'       => array_merge( is_array( $default_load['enable_normal_blocks'] ) ? $default_load['enable_normal_blocks'] : array(), isset( $default_load['tp_extra_option'] ) && is_array( $default_load['tp_extra_option'] ) ? $default_load['tp_extra_option'] : array() ),
-				'extOption'         => $ext_option,
-				'cacheData'         => array( get_option( 'tpgb_performance_cache' ), get_option( 'tpgb_delay_css_js' ), get_option( 'tpgb_defer_css_js' ) ),
-				'customCode'        => get_option( 'tpgb_custom_css_js' ),
-				'rollbacVer'        => Tpgb_Rollback::get_rollback_versions(),
-				'tpgbRollbackUrl'   => $rollback_url,
-				'wdadded'           => $wdadded,
-				'nexterBlock'       => $nxt_plugin,
-				'tpgbinstall'       => $nxt_plugin,
-				'nexterThemeActive' => ( defined( 'NXT_VERSION' ) ) ? true : false,
-				'wdTemplates'       => array(),
-				'nexterext'         => $nxtextension,
-				'extensioninstall'  => $nxtextension,
-				'extensionPro'      => defined( 'NXT_PRO_EXT_VER' ),
-				'wpVersion'         => get_bloginfo( 'version' ),
-				'pluginVer'         => TPGB_VERSION,
-				'uichemy'           => $uichemy,
-				'nextheme'          => $nxtheme,
-				'nexterThemeIntall' => $nxtheme,
-				'nexterCustLink'    => admin_url( 'customize.php' ),
-				'whiteLabel'        => get_option( 'tpgb_white_label' ),
-				'keyActmsg'         => class_exists( 'Tpgb_Pro_Library' ) ? Tpgb_Pro_Library::tpgb_pro_activate_msg() : '',
-				'nxtactivateKey'    => $licence_key,
-				'activePlan'        => ( class_exists( 'Tpgb_Pro_Library' ) && method_exists( 'Tpgb_Pro_Library', 'tpgb_get_activate_plan' ) ) ? Tpgb_Pro_Library::tpgb_get_activate_plan() : '',
-				'showSidebar'       => $this->nxt_notice_should_show(),
-				'nxt_onboarding'    => get_option( 'nxt_onboarding_done' ),
-				'tpaeAddon'         => $plus_addons,
-				'nxtThemeSetting'   => (array) get_option( 'nexter_settings_opts', array() ),
-				'nxt_wdkit_url'     => 'https://wdesignkit.com/',
-				'extensionactivate' => $extensionactivate,
-				'tpgbactivate'      => $tpgbactivate,
-				'tpaeactive'        => $tpaeactive,
-				'wdkactive'         => $wdkactive,
-				'uichemyactive'     => $uichemyactive,
-				'nexterThemeDet'    => admin_url( 'themes.php' ) . '?theme=nexter',
+				'enableBlock'                  => array_merge(
+					is_array( $default_load['enable_normal_blocks'] ) ? $default_load['enable_normal_blocks'] : array(),
+					isset( $default_load['tp_extra_option'] ) && is_array( $default_load['tp_extra_option'] ) ? $default_load['tp_extra_option'] : array()
+				),
+				'extOption'                    => $ext_option,
+				'cacheData'                    => array( get_option( 'tpgb_performance_cache' ), get_option( 'tpgb_delay_css_js' ), get_option( 'tpgb_defer_css_js' ) ),
+				'customCode'                   => get_option( 'tpgb_custom_css_js' ),
+				'rollbacVer'                   => Tpgb_Rollback::get_rollback_versions(),
+				'tpgbRollbackUrl'              => $rollback_url,
+				'wdadded'                      => $wdadded,
+				'nexterBlock'                  => $nxt_plugin,
+				'tpgbinstall'                  => $nxt_plugin,
+				'nexterThemeActive'            => ( defined( 'NXT_VERSION' ) ) ? true : false,
+				'wdTemplates'                  => array(),
+				'nexterext'                    => $nxtextension,
+				'extensioninstall'             => $nxtextension,
+				'extensionPro'                 => defined( 'NXT_PRO_EXT_VER' ),
+				'wpVersion'                    => get_bloginfo( 'version' ),
+				'pluginVer'                    => TPGB_VERSION,
+				'uichemy'                      => $uichemy,
+				'nextheme'                     => $nxtheme,
+				'wlProductNames'               => $this->nxt_wl_product_names(),
+				'nexterThemeIntall'            => $nxtheme,
+				'nexterCustLink'               => admin_url( 'customize.php' ),
+				'whiteLabel'                   => get_option( 'tpgb_white_label' ),
+				'keyActmsg'                    => class_exists( 'Tpgb_Pro_Library' ) ? Tpgb_Pro_Library::tpgb_pro_activate_msg() : '',
+				'nxtactivateKey'               => $licence_key,
+				'activePlan'                   => ( class_exists( 'Tpgb_Pro_Library' ) && method_exists( 'Tpgb_Pro_Library', 'tpgb_get_activate_plan' ) ) ? Tpgb_Pro_Library::tpgb_get_activate_plan() : '',
+				'showSidebar'                  => $this->nxt_notice_should_show(),
+				'nxt_onboarding'               => get_option( 'nxt_onboarding_done' ),
+				'tpaeAddon'                    => $plus_addons,
+				'nxtThemeSetting'              => (array) get_option( 'nexter_settings_opts', array() ),
+				'nxt_wdkit_url'                => 'https://wdesignkit.com/',
+				'extensionactivate'            => $extensionactivate,
+				'tpgbactivate'                 => $tpgbactivate,
+				'tpaeactive'                   => $tpaeactive,
+				'wdkactive'                    => $wdkactive,
+				'uichemyactive'                => $uichemyactive,
+				'nexterThemeDet'               => admin_url( 'themes.php' ) . '?theme=nexter',
+				'settingData'                  => $this->tpgb_get_blocks_settings_data(),
+				'shareAnalytics'               => (int) get_site_option( 'posimyth_nexter_share_analytics', 0 ),
+				'shareAnalyticsDocs'           => 'https://nexterwp.com/docs/data-sharing/?utm_source=wpbackend&utm_medium=admin&utm_campaign=datasharingsettings',
+				'shareAnalyticsDocsOnboarding' => 'https://nexterwp.com/docs/data-sharing/?utm_source=wpbackend&utm_medium=admin&utm_campaign=datasharingonboarding',
+				'sheAddon'                     => $she_addon,
+				'sheactive'                    => $sheactive,
 			);
 		}
 
-		wp_enqueue_script( 'nexter-dashscript', TPGB_URL . 'dashboard/build/index.js', array( 'react', 'react-dom', 'wp-i18n', 'wp-dom-ready', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-editor' ), TPGB_VERSION, true );
+		/*
+		 * The build lists what it imports (lodash, the JSX runtime) in index.asset.php; merge it in so
+		 * the bundle never loads before a dependency it needs.
+		 */
+		$dash_deps  = array( 'react', 'react-dom', 'wp-i18n', 'wp-dom-ready', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-editor' );
+		$dash_asset = TPGB_PATH . 'dashboard/build/index.asset.php';
+		if ( file_exists( $dash_asset ) ) {
+			$asset = include $dash_asset;
+			if ( is_array( $asset ) && ! empty( $asset['dependencies'] ) ) {
+				$dash_deps = array_values( array_unique( array_merge( $dash_deps, $asset['dependencies'] ) ) );
+			}
+		}
+		wp_enqueue_script( 'nexter-dashscript', TPGB_URL . 'dashboard/build/index.js', $dash_deps, $this->tpgb_dash_asset_version(), true );
 
 		wp_localize_script(
 			'nexter-dashscript',
@@ -767,27 +845,21 @@ class Tpgb_Gutenberg_Settings_Options {
 		include_once ABSPATH . 'wp-admin/includes/class-automatic-upgrader-skin.php';
 		include_once ABSPATH . 'wp-admin/includes/class-plugin-upgrader.php';
 
-		$result   = array();
-		$response = wp_remote_post(
-			'http://api.wordpress.org/plugins/info/1.0/',
+		$result = array();
+
+		require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+
+		$plugin_info = plugins_api(
+			'plugin_information',
 			array(
-				'body' => array(
-					'action'  => 'plugin_information',
-					'request' => serialize( // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode,WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode, WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
-						(object) array(
-							'slug'   => $plu_slug,
-							'fields' => array(
-								'version' => false,
-							),
-						)
-					),
+				'slug'   => $plu_slug,
+				'fields' => array(
+					'version' => false,
 				),
 			)
 		);
 
-		$plugin_info = unserialize( wp_remote_retrieve_body( $response ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode,WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode, WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize
-
-		if ( ! $plugin_info ) {
+		if ( is_wp_error( $plugin_info ) ) {
 			wp_send_json_error( array( 'content' => __( 'Failed to retrieve plugin information.', 'the-plus-addons-for-block-editor' ) ) );
 		}
 
@@ -848,55 +920,35 @@ class Tpgb_Gutenberg_Settings_Options {
 			wp_send_json_error( __( 'You are not allowed to do this action', 'the-plus-addons-for-block-editor' ) );
 		}
 
-		$theme_slug    = ( ! empty( $_POST['slug'] ) ) ? sanitize_key( wp_unslash( $_POST['slug'] ) ) : 'nexter';
-		$theme_api_url = 'https://api.wordpress.org/themes/info/1.0/';
+		$theme_slug = ( ! empty( $_POST['slug'] ) ) ? sanitize_key( wp_unslash( $_POST['slug'] ) ) : 'nexter';
+		// Use the core themes_api() helper. It performs the api.wordpress.org
+		// request through WordPress' controlled path and returns a sanitized
+		// object, so the response body is never passed to unserialize() (which
+		// would allow PHP object injection on a tampered/MITM'd response).
+		if ( ! function_exists( 'themes_api' ) ) {
+			require_once wp_normalize_path( ABSPATH . 'wp-admin/includes/theme.php' );
+		}
 
-		// Parameters for the request.
-
-		$args = array(
-			'body' => array(
-				'action'  => 'theme_information',
-				'request' => serialize( // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode,WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode, WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
-					(object) array(
-						'slug'   => 'nexter',
-						'fields' => array(
-							'description'     => false,
-							'sections'        => false,
-							'rating'          => true,
-							'ratings'         => false,
-							'downloaded'      => true,
-							'download_link'   => true,
-							'last_updated'    => true,
-							'homepage'        => true,
-							'tags'            => true,
-							'template'        => true,
-							'active_installs' => false,
-							'parent'          => false,
-							'versions'        => false,
-							'screenshot_url'  => true,
-							'active_installs' => false, // phpcs:ignore Universal.Arrays.DuplicateArrayKey.Found
-						),
-
-					)
+		$theme_info = themes_api(
+			'theme_information',
+			array(
+				'slug'   => $theme_slug,
+				'fields' => array(
+					'download_link' => true,
 				),
-			),
+			)
 		);
 
-		// Make the request.
-		$response = wp_remote_post( $theme_api_url, $args );
-
 		// Check for errors.
-		if ( is_wp_error( $response ) ) {
-			$error_message = $response->get_error_message();
+		if ( is_wp_error( $theme_info ) || empty( $theme_info->download_link ) ) {
 			wp_send_json( array( 'Sucees' => false ) );
 		} else {
-			$theme_info    = unserialize( $response['body'] ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode,WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode, WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize
-			$theme_name    = $theme_info->name;
+			$theme_name    = ! empty( $theme_info->name ) ? $theme_info->name : $theme_slug;
 			$theme_zip_url = $theme_info->download_link;
 			global $wp_filesystem;
 
 			// Install the theme.
-			$theme = wp_remote_get( $theme_zip_url );
+			$theme = wp_remote_get( $theme_zip_url, array( 'timeout' => 60 ) );
 			if ( ! function_exists( 'WP_Filesystem' ) ) {
 				require_once wp_normalize_path( ABSPATH . '/wp-admin/includes/file.php' );
 			}
@@ -955,6 +1007,9 @@ class Tpgb_Gutenberg_Settings_Options {
 	public function tpgb_performance_opt_cache_save_action() {
 		check_ajax_referer( 'nexter_admin_nonce', 'security' );
 
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
 		if ( ( isset( $_POST['perf_caching'] ) && ! empty( $_POST['perf_caching'] ) ) || isset( $_POST['delay_js'] ) || isset( $_POST['defer_js'] ) ) {
 			$action_page  = 'tpgb_performance_cache';
 			$perf_caching = sanitize_text_field( wp_unslash( $_POST['perf_caching'] ) );
@@ -990,11 +1045,13 @@ class Tpgb_Gutenberg_Settings_Options {
 		$action_page = 'tpgb_normal_blocks_opts';
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_safe_redirect( esc_url( admin_url( 'admin.php?page=nexter_welcome' ) ) );
+			exit;
 		}
 		if ( isset( $_POST['submit-key'] ) && ! empty( $_POST['submit-key'] ) && 'Save' === $_POST['submit-key'] ) {
 
 			if ( ! isset( $_POST['nonce_tpgb_normal_blocks_opts'] ) || ! wp_verify_nonce( sanitize_key( $_POST['nonce_tpgb_normal_blocks_opts'] ), 'nexter_admin_nonce' ) ) { // nonce_tpgb_normal_blocks_action.
 				wp_safe_redirect( esc_url( admin_url( 'admin.php?page=nexter_welcome' ) ) );
+				exit;
 			} else {
 				Tpgb_Library()->remove_backend_dir_files();
 				if ( false === get_option( $action_page ) ) {
@@ -1057,6 +1114,7 @@ class Tpgb_Gutenberg_Settings_Options {
 		$action_page = 'tpgb_connection_data';
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_safe_redirect( esc_url( admin_url( 'admin.php?page=nexter_welcome' ) ) );
+			exit;
 		}
 		if ( isset( $_POST['submit-key'] ) && ! empty( $_POST['submit-key'] ) && 'Save' === $_POST['submit-key'] ) {
 			// Verify nonce.
@@ -1330,6 +1388,15 @@ class Tpgb_Gutenberg_Settings_Options {
 				'tag'        => 'free',
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'container', 'flexbox container', 'grid container', 'full-width container', 'boxed container', 'responsive container', 'sticky container', 'clickable container', 'parallax container', 'video container', 'animated container', 'multi-column container', 'nested container' ),
+			),
+			'tp-cookie-consent'          => array(
+				'label'      => esc_html__( 'Cookie Consent', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://nexterwp.com/nexter-extensions/cookie-consent-for-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/help/nexter-extension/cookie-consent/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'free',
+				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'cookie consent', 'GDPR cookie banner', ' CCPA cookie banner', 'privacy policy banner', 'data protection banner' ),
 			),
 			'tp-coupon-code'             => array(
 				'label'      => esc_html__( 'Coupon Code', 'the-plus-addons-for-block-editor' ),
@@ -1772,15 +1839,6 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Listing', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'repeater field', 'dynamic repeater', 'custom field listing', 'ACF repeater', 'JetEngine repeater', 'SCF repeater', 'repeater block' ),
 			),
-			// 'tp-row' => [ // phpcs:ignore Squiz.PHP.CommentedOutCode.Found
-			// 'label' => esc_html__('Row','the-plus-addons-for-block-editor'),
-			// 'demoUrl' => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-container/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
-			// 'docUrl' => '',
-			// 'videoUrl' => '',
-			// 'tag' => 'free',
-			// 'block_cate' => esc_html__('Essential', 'the-plus-addons-for-block-editor'),
-			// 'keyword' => ['Row', 'layout'],
-			// ],
 			'tp-site-logo'               => array(
 				'label'      => esc_html__( 'Site Logo', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/builder/wordpress-site-logo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1961,6 +2019,249 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'video embed', 'video player', 'YouTube embed', 'Vimeo video', 'self-hosted video', 'video popup', 'responsive video player', 'video embedding' ),
 			),
+			'tp-search-filter'           => array(
+				'label'      => esc_html__( 'Search Filter', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/shop-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => '',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'search', 'filter', 'wp filter', 'wp' ),
+			),
+			'tp-single-product-pricing'  => array(
+				'label'      => esc_html__( 'Single Product Pricing', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/product/air-jordan-1-high-og/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-product-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'product price', ' regular price', 'sale price' ),
+			),
+			'tp-single-product-meta'     => array(
+				'label'      => esc_html__( 'Single Product Meta', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/product/air-jordan-1-high-og/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-product-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'product attribute', 'product meta', ' product category', 'product tag' ),
+			),
+			'tp-single-product-stock'    => array(
+				'label'      => esc_html__( 'Single Product Stock', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/product/air-jordan-12-cream-gs/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-product-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'product stock', 'inventory status', 'stock status' ),
+			),
+			'tp-single-product-image'    => array(
+				'label'      => esc_html__( 'Single Product Image', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/product/air-jordan-12-cream-gs/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-product-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'product image', 'product image gallery', ' woocommerce image', 'product photo gallery', 'product photo' ),
+			),
+			'tp-single-product-rating'   => array(
+				'label'      => esc_html__( 'Single Product Rating', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/product/air-jordan-1-high-og/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-product-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'product rating', 'star rating', 'customer rating', 'rating badge' ),
+			),
+			'tp-product-add-to-cart'     => array(
+				'label'      => esc_html__( 'Product Add to Cart', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/product/air-jordan-1-high-og/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-product-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'add to cart', 'add to cart button', ' buy now button', 'add to basket', 'add item to cart', ' add product' ),
+			),
+			'tp-single-product-review'   => array(
+				'label'      => esc_html__( 'Single Product Review', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/product/air-jordan-1-high-og/#product-reviews?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-product-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'single product review', 'product review' ),
+			),
+			'tp-single-product-tab'      => array(
+				'label'      => esc_html__( 'Single Product tab', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/product/air-slide-1/#product-tabs?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-product-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'product tabs', 'description tab', 'reviews tab', 'additional information tab', 'single product tabs', ' product information tabs', ' woocommerce tabs' ),
+			),
+			'tp-cart-table'              => array(
+				'label'      => esc_html__( 'Cart Table', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/cart-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-cart-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'cart table', 'shopping cart table', 'cart items list', 'cart summary table' ),
+			),
+			'tp-cart-total'              => array(
+				'label'      => esc_html__( 'Cart Total', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/cart-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-cart-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'cart total', 'cart subtotal', 'order total' ),
+			),
+			'tp-checkout-login'          => array(
+				'label'      => esc_html__( 'Checkout Login', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/checkout-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-checkout-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'checkout login form', 'login at checkout', 'returning customer login' ),
+			),
+			'tp-billing-address'         => array(
+				'label'      => esc_html__( 'Billing Address', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/checkout-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-checkout-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'billing address', ' billing address form', 'billing info' ),
+			),
+			'tp-shipping-address'        => array(
+				'label'      => esc_html__( 'Shipping Address', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/checkout-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-checkout-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'shipping address', 'delivery address', 'shipping address form', 'shipping info' ),
+			),
+			'tp-additional-information'  => array(
+				'label'      => esc_html__( 'Additional Information', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/checkout-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-checkout-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'additional information field', 'order notes field, checkout extra notes', 'special instructions field' ),
+			),
+			'tp-apply-coupon'            => array(
+				'label'      => esc_html__( 'Apply Coupon', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/checkout-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-checkout-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'apply coupon', 'coupon code field', 'enter discount code', 'coupon discount apply', 'coupon code input' ),
+			),
+			'tp-payment-method'          => array(
+				'label'      => esc_html__( 'Payment Method', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/checkout-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-checkout-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'payment method', 'payment options', 'select payment option', 'checkout payment choice' ),
+			),
+			'tp-order-review'            => array(
+				'label'      => esc_html__( 'Order Review', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/checkout-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-checkout-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'order review', 'order summary', 'order details', 'checkout order overview', 'purchase summary' ),
+			),
+			'tp-thank-you-address'       => array(
+				'label'      => esc_html__( 'Thank You Address', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/thank-you-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-thank-you-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'address details', 'shipping details', 'billing details', 'shipping summary', 'billing summary' ),
+			),
+			'tp-order-confirmation'      => array(
+				'label'      => esc_html__( 'Order Confirmation', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/thank-you-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-thank-you-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'order confirmation', 'purchase summary', ' order details' ),
+			),
+			'tp-order-payment'           => array(
+				'label'      => esc_html__( 'Order Payment', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/thank-you-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-thank-you-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'order payment', 'payment confirmation' ),
+			),
+			'tp-thank-you-order-details' => array(
+				'label'      => esc_html__( 'Thank You Order Details', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/thank-you-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-thank-you-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'order details', 'order summary', ' purchase details', 'order received details' ),
+			),
+			'tp-my-account'              => array(
+				'label'      => esc_html__( 'My Account', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/my-account-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/add-a-woocommerce-my-account-block-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'my account', 'account dashboard', 'Woo my account', 'woocommerce my account', 'customer profile', 'customer account' ),
+			),
+			'tp-product-compare'         => array(
+				'label'      => esc_html__( 'Product Compare', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/shop-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/add-a-woocommerce-product-compare-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'product compare', 'compare products', 'product comparison', 'product compare list' ),
+			),
+			'tp-product-quick-view'      => array(
+				'label'      => esc_html__( 'Product Quick View', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/shop-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/add-woocommerce-product-quick-view-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'product quick view', 'quick view modal', 'product quick view modal' ),
+			),
+			'tp-product-wishlist'        => array(
+				'label'      => esc_html__( 'Product Wishlist', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/shop-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/add-a-woocommerce-product-wishlist-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'product wishlist', 'wishlist list', 'product wishlist list' ),
+			),
+			'tp-mini-cart'               => array(
+				'label'      => esc_html__( 'Mini Cart', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/shop-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/add-a-woocommerce-mini-cart-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'mini cart', 'cart icon', 'cart button', 'cart modal' ),
+			),
 		);
 
 		$this->block_extra = array(
@@ -2043,6 +2344,13 @@ class Tpgb_Gutenberg_Settings_Options {
 				'tag'        => 'pro',
 				'block_cate' => esc_html__( 'Extras', 'the-plus-addons-for-block-editor' ),
 			),
+			'tp-gsap-animation'         => array(
+				'label'      => esc_html__( 'GSAP Animation', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/extras/wordpress-gsap-animation/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'Extras', 'the-plus-addons-for-block-editor' ),
+			),
 		);
 	}
 
@@ -2054,69 +2362,6 @@ class Tpgb_Gutenberg_Settings_Options {
 	public function nexter_ext_dashboard() {
 		echo '<div id="nexter-dash"></div>';
 		do_action( 'nxt_new_update_notice' );
-	}
-
-	/**
-	 * Code Snippet Render html
-	 *
-	 * @since  1.0.0
-	 */
-	public function nexter_code_snippet_display() {
-		$features = array(
-			__( 'Replace multiple small plugins with a single, unified snippet manager', 'the-plus-addons-for-block-editor' ),
-			__( 'Add PHP, HTML, CSS safely without editing theme or core files', 'the-plus-addons-for-block-editor' ),
-			__( 'Apply snippets site-wide or on specific pages, posts, or conditions', 'the-plus-addons-for-block-editor' ),
-			__( 'Stay protected with built-in validation, version control & rollback', 'the-plus-addons-for-block-editor' ),
-			__( 'Keep your site fast, only active snippets are loaded', 'the-plus-addons-for-block-editor' ),
-			__( 'Import or Organise snippets from our 1000+ Cloud Snippets Library', 'the-plus-addons-for-block-editor' ),
-			__( 'Preview, test, and toggle snippets without affecting live visitors', 'the-plus-addons-for-block-editor' ),
-		);
-
-		include_once ABSPATH . 'wp-admin/includes/plugin.php';
-		$pluginslist = get_plugins();
-
-		$extensioninstall  = false;
-		$extensionactivate = false;
-		if ( isset( $pluginslist['nexter-extension/nexter-extension.php'] ) && ! empty( $pluginslist['nexter-extension/nexter-extension.php'] ) ) {
-			if ( is_plugin_active( 'nexter-extension/nexter-extension.php' ) ) {
-				$extensioninstall = true;
-			} else {
-				$extensionactivate = true;
-			}
-		}
-
-		echo '<div id="nexter-code-snippets">
-            <div class="nxt-code-heading-title">' . esc_html__( 'Code Snippets', 'the-plus-addons-for-block-editor' ) . '</div>
-            <section class="nxt-install-ext-sec">
-                <div class="nxt-ins-ext-cover">
-                    <div class="nxt-ins-ext-inner">
-                        <span class="badge">' . esc_html__( 'Code Snippets', 'the-plus-addons-for-block-editor' ) . '</span>
-                        <h1 class="nxt-ins-heading">' . esc_html__( 'Add Custom PHP, HTML, CSS & JS Code to WordPress - No Child Theme or Extra Plugins Needed', 'the-plus-addons-for-block-editor' ) . '</h1>
-                        <p class="nxt-ins-desc">' . esc_html__( 'Skip the pain of editing core files or juggling dozens of mini plugins. Nexter Code Snippets lets you safely add and manage custom PHP, HTML, CSS right inside your dashboard, no child theme required. Build smarter, cleaner sites with total control and zero risk to performance.', 'the-plus-addons-for-block-editor' ) . '</p>
-                        <div class="nxt-ins-btns">
-                            <button class="nxt-inst-ext-btn ins-btn-primary">' . ( ! empty( $extensionactivate ) ? esc_html__( 'Activate Nexter Extensions', 'the-plus-addons-for-block-editor' ) : esc_html__( 'Install Nexter Extensions', 'the-plus-addons-for-block-editor' ) ) . '</button>
-                            <a href="https://nexterwp.com/nexter-extension/features/#code%20snippets?utm_source=wpbackend&utm_medium=dashboard&utm_campaign=nextersettings" rel="noopener noreferrer" target="_blank" class="ins-btn-outline">' . esc_html__( 'Explore All Features', 'the-plus-addons-for-block-editor' ) . '</a>
-                        </div>
-                        <ul class="nxt-feature-list">';
-
-		foreach ( $features as $feature ) {
-			echo '<li>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="15" fill="none" viewBox="0 0 14 15">
-                                    <path fill="#1717cc" d="M6.373.505a7.13 7.13 0 0 0-3.7 1.474c-.535.41-1.228 1.183-1.628 1.813a9.6 9.6 0 0 0-.63 1.29c-.135.367-.28.931-.351 1.367-.085.534-.085 1.547 0 2.081a6.9 6.9 0 0 0 .65 2.04c.361.738.736 1.26 1.34 1.866a6.5 6.5 0 0 0 1.866 1.34 7 7 0 0 0 2.042.649c.534.084 1.548.084 2.083 0a7 7 0 0 0 2.041-.65 6.5 6.5 0 0 0 1.867-1.339 6.5 6.5 0 0 0 1.34-1.865c.241-.49.362-.81.493-1.304C13.96 8.61 14 8.251 14 7.49c0-.762-.041-1.12-.214-1.778a6.3 6.3 0 0 0-.493-1.304 6.5 6.5 0 0 0-1.34-1.865 6.5 6.5 0 0 0-1.867-1.34A6.8 6.8 0 0 0 8.058.56C7.655.497 6.756.467 6.373.505"/>
-                                    <path fill="#fff" d="M10.673 4.482c.137.044.348.249.406.4a.76.76 0 0 1-.017.561c-.088.178-4.599 4.654-4.802 4.766a.66.66 0 0 1-.624-.003c-.116-.06-2.193-1.92-2.547-2.279a.68.68 0 0 1-.205-.506c.005-.414.31-.693.72-.666.1.008.22.033.267.06.074.036 1.458 1.282 1.907 1.712l.129.126 2.05-2.046c1.126-1.123 2.086-2.062 2.135-2.087a.7.7 0 0 1 .58-.038"/>
-                                </svg>
-                                ' . esc_html( $feature ) . '
-                            </li>';
-		}
-
-				echo '</ul>
-                    </div>
-                    <div class="nxt-ins-ext-img">
-                        <img src="' . esc_url( TPGB_URL . 'dashboard/assets/images/install-nexter-extension.png' ) . '" alt="' . esc_attr__( 'Nexter Extension', 'the-plus-addons-for-block-editor' ) . '" />
-                    </div>
-                </div>
-            </section>
-        </div>';
 	}
 
 	/**
@@ -2152,7 +2397,8 @@ class Tpgb_Gutenberg_Settings_Options {
 		if ( defined( 'DOING_AJAX' ) && DOING_AJAX &&
 			isset( $_POST['nonce'] ) &&
 			! empty( $_POST['nonce'] ) &&
-			wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'nexter_admin_nonce' )
+			wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'nexter_admin_nonce' ) &&
+			current_user_can( 'manage_options' )
 		) {
 			global $wpdb;
 			$block_scan = array();
@@ -2208,7 +2454,7 @@ class Tpgb_Gutenberg_Settings_Options {
 	 * @since 1.4.4
 	 */
 	public function tpgb_disable_unsed_block_fun() {
-		if ( defined( 'DOING_AJAX' ) && DOING_AJAX && isset( $_POST['nonce'] ) && ! empty( $_POST['nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'nexter_admin_nonce' ) ) {
+		if ( defined( 'DOING_AJAX' ) && DOING_AJAX && isset( $_POST['nonce'] ) && ! empty( $_POST['nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'nexter_admin_nonce' ) && current_user_can( 'manage_options' ) ) {
 
 			if ( ! isset( $_POST['blocks'] ) || empty( $_POST['blocks'] ) ) {
 				echo 0;
@@ -2309,6 +2555,7 @@ class Tpgb_Gutenberg_Settings_Options {
 			$all_block   = get_option( $action_page );
 
 			if ( is_array( $block_scan ) ) {
+				$update_block = array();
 				foreach ( $block_scan as $key => $val ) {
 					if ( 1 === $val ) {
 						$update_block[] = $key;
@@ -2329,6 +2576,17 @@ class Tpgb_Gutenberg_Settings_Options {
 	 * @since 4.0.7
 	 */
 	public function nxt_wdk_widget_ajax_callback() { // phpcs:ignore Squiz.Commenting.FunctionComment
+
+		// The capability used to be enforced only inside the `nxt_wdk_widget_ajax_call` filter callback (Nexter's own,
+		// tp_nxt_wdkit_widget_ajax_call(); another plugin can hook the same filter). Check it here too so this
+		// admin-ajax entry point never depends on who answers the filter (docs/ROUND2-SECURITY.md).
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'content' => __( 'Insufficient permissions.', 'the-plus-addons-for-block-editor' ) ), 403 );
+		}
+
+		if ( ! class_exists( 'nxt_Wdk_Widget_Api' ) ) {
+			require_once TPGB_PATH . 'classes/extras/tpgb-wdk-widgets-api.php'; // Adjust this path/constant to match where this file actually lives in your plugin.
+		}
 
 		$response = apply_filters( 'nxt_wdk_widget_ajax_call', 'wdk_update_widget' );
 
@@ -2398,95 +2656,54 @@ class Tpgb_Gutenberg_Settings_Options {
 
 		check_ajax_referer( 'nexter_admin_nonce', 'security' );
 
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+			exit;
+		}
+
 		$tponb_data = ( isset( $_POST['boardingData'] ) && ! empty( $_POST['boardingData'] ) ) ? json_decode( sanitize_text_field( wp_unslash( $_POST['boardingData'] ) ), true ) : array();
 
-		$user_data = array();
 		if ( isset( $tponb_data ) && ! empty( $tponb_data ) ) {
 
 			// $tpoUpdate = update_option('tpgb_onboarding_data' , $tponb_data); // phpcs:ignore Squiz.PHP.CommentedOutCode.Found
-			if ( isset( $tponb_data['tpgb_onboarding'] ) && true === $tponb_data['tpgb_onboarding'] ) {
 
-				$user_data['web_server'] = isset( $_SERVER['SERVER_SOFTWARE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) ) : '';
+			/*
+			 * Onboarding's diagnostics checkbox now records consent through the shared SDK.
+			 *
+			 * This used to assemble an untracked payload — server software, memory limit, max execution
+			 * time, PHP and WP versions, active theme, the full active-plugin list via get_plugins(), the
+			 * enabled-blocks list, the site URL, the site language and the raw admin_email — and POST it to
+			 * api.posimyth.com/wp-json/tpgb/v2/tpgb_store_user_data. That ran outside the shared consent
+			 * model entirely: no opt-in surface, no white-label suppression, no capability check beyond the
+			 * nonce, and it sent the administrator's email address, which the consent copy explicitly
+			 * promises is never sent.
+			 *
+			 * It was also the ONLY consumer of this checkbox: Nexter Blocks never registered the
+			 * nxt_set_share_analytics action that the shared dashboard bundle posts to, so ticking the box
+			 * did nothing else. That action is registered in the main plugin file now, and the SDK owns the
+			 * rest — one suite-wide opt-in, a payload with no personal data, and a first ping the moment
+			 * consent is given. Recording the answer either way also stops the consent notice re-asking on
+			 * the very next admin page load.
+			 *
+			 * add_option( 'nxt_onboarding_done' ) used to sit INSIDE the remote call's success branch, so a
+			 * failed or non-200 response left onboarding permanently unfinished — and a 200 without a
+			 * success flag returned no JSON at all and hung the wizard. It is unconditional now.
+			 */
+			$tpgb_consent = ! empty( $tponb_data['tpgb_onboarding'] );
 
-				// Memory Limit.
-				$user_data['memory_limit'] = ini_get( 'memory_limit' );
+			// Site option + autoloaded, matching the SDK's has_consent() and the notice's own writes.
+			update_site_option( 'posimyth_nexter_share_analytics', $tpgb_consent ? 1 : 0 );
 
-				// Memory Limit.
-				$user_data['max_execution_time'] = ini_get( 'max_execution_time' );
-
-				// Php Version.
-				$user_data['php_version'] = phpversion();
-
-				// WordPress Version.
-				$user_data['wp_version'] = get_bloginfo( 'version' );
-
-				// Active Theme.
-				$acthemeobj = wp_get_theme();
-				if ( $acthemeobj->get( 'Name' ) !== null && ! empty( $acthemeobj->get( 'Name' ) ) ) {
-					$user_data['theme'] = $acthemeobj->get( 'Name' );
-				}
-
-				// Active Plugin Name.
-				$act_plugin = array();
-				$actplu     = get_option( 'active_plugins' );
-				if ( ! function_exists( 'get_plugins' ) ) {
-					require_once ABSPATH . 'wp-admin/includes/plugin.php';
-				}
-
-				$plugins = get_plugins();
-				foreach ( $actplu as $p ) {
-					if ( isset( $plugins[ $p ] ) ) {
-						$act_plugin[] = $plugins[ $p ]['Name'];
-					}
-				}
-
-				$user_data['plugin'] = wp_json_encode( $act_plugin );
-
-				// No Of TPAG Block Used.
-				$get_blocks_list = get_option( 'tpgb_normal_blocks_opts' );
-
-				if ( isset( $get_blocks_list ) && ! empty( $get_blocks_list ) && isset( $get_blocks_list['enable_normal_blocks'] ) && ! empty( $get_blocks_list['enable_normal_blocks'] ) ) {
-					$user_data['no_block']    = count( $get_blocks_list['enable_normal_blocks'] );
-					$user_data['used_blocks'] = wp_json_encode( $get_blocks_list['enable_normal_blocks'] );
-				}
-
-				// User Email.
-				$user_data['email'] = get_option( 'admin_email' );
-
-				// Site Url.
-				$user_data['site_url'] = get_option( 'siteurl' );
-
-				// Site Url.
-				$user_data['site_language'] = get_bloginfo( 'language' );
-
-				// Nexter Block Version.
-				$user_data['nexter_block_version'] = TPGB_VERSION;
-
-				$response = wp_remote_post(
-					'https://api.posimyth.com/wp-json/tpgb/v2/tpgb_store_user_data',
-					array(
-						'method' => 'POST',
-						'body'   => wp_json_encode( $user_data ),
-					)
-				);
-
-				if ( is_wp_error( $response ) ) {
-					wp_send_json( array( 'onBoarding' => false ) );
-				} else {
-					$status_one = wp_remote_retrieve_response_code( $response );
-					if ( 200 === $status_one ) {
-						$get_data_one = wp_remote_retrieve_body( $response );
-						$get_data_one = (array) json_decode( json_decode( $get_data_one, true ) );
-						if ( isset( $get_data_one['success'] ) && ! empty( $get_data_one['success'] ) ) {
-							add_option( 'nxt_onboarding_done', true );
-							wp_send_json( array( 'onBoarding' => true ) );
-						}
-					}
-				}
-			} else {
-				add_option( 'nxt_onboarding_done', true );
-				wp_send_json( array( 'onBoarding' => true ) );
+			if ( class_exists( 'Posimyth_Consent_Notice' ) ) {
+				update_site_option( 'posi_consent_dismissed_nexter_suite', 1 );
 			}
+
+			if ( $tpgb_consent && class_exists( 'Posimyth_Tracker_TPGB' ) ) {
+				Posimyth_Tracker_TPGB::send_first_ping();
+			}
+
+			add_option( 'nxt_onboarding_done', true );
+			wp_send_json( array( 'onBoarding' => true ) );
 		}
 		exit;
 	}
@@ -2618,6 +2835,30 @@ class Tpgb_Gutenberg_Settings_Options {
 
 		$body = isset( $_POST['url_body'] ) ? json_decode( sanitize_text_field( wp_unslash( $_POST['url_body'] ) ), true ) : array();
 
+		/**
+		 * Optional response cache, opt-in per request via `cache_ttl` (seconds).
+		 * Mirrors the same block in Nexter Extension's copy of this proxy —
+		 * both plugins register `wp_ajax_nexter_temp_api_call`, and whichever
+		 * runs first answers, so the cache has to exist in both to be reliable.
+		 */
+		$cache_ttl = isset( $_POST['cache_ttl'] ) ? absint( wp_unslash( $_POST['cache_ttl'] ) ) : 0;
+		$cache_ttl = min( $cache_ttl, DAY_IN_SECONDS );
+		$cache_key = '';
+		if ( $cache_ttl > 0 ) {
+			$cache_key  = 'nxt_api_' . md5( $api_url . '|' . $method . '|' . wp_json_encode( $body ) );
+			$cache_bust = isset( $_POST['cache_bust'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['cache_bust'] ) );
+			if ( $cache_bust ) {
+				delete_transient( $cache_key );
+			} else {
+				$cached = get_transient( $cache_key );
+				if ( false !== $cached && is_array( $cached ) ) {
+					$cached['NXT_CACHED'] = true;
+					wp_send_json( $cached );
+					exit;
+				}
+			}
+		}
+
 		$args = array(
 			'method'  => $method,
 			'timeout' => 10, // Reduced from 30 to limit slow-loris exposure.
@@ -2661,8 +2902,39 @@ class Tpgb_Gutenberg_Settings_Options {
 			$final = array_merge( $statuscode_array, array( 'data' => $response_data ) );
 		}
 
+		// Only cache successful responses, so a transient can't pin an error.
+		if ( $cache_ttl > 0 && ! empty( $cache_key ) && 200 === (int) $statuscode && ! empty( $response_data ) ) {
+			$this->nexter_purge_expired_api_transients();
+			set_transient( $cache_key, $final, $cache_ttl );
+		}
+
 		wp_send_json( $final );
 		exit;
+	}
+
+	/**
+	 * Delete expired `nxt_api_*` response transients.
+	 *
+	 * WordPress only clears an expired transient when it's next requested, so
+	 * keys never asked for again would linger in wp_options. Runs only on a
+	 * cache miss, just before a new entry is written.
+	 */
+	private function nexter_purge_expired_api_transients() {
+		global $wpdb;
+		$expired = $wpdb->get_col( //phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+			$wpdb->prepare(
+				"SELECT option_name FROM {$wpdb->options}
+				WHERE option_name LIKE %s AND option_value < %d LIMIT 100",
+				$wpdb->esc_like( '_transient_timeout_nxt_api_' ) . '%',
+				time()
+			)
+		);
+		if ( empty( $expired ) ) {
+			return;
+		}
+		foreach ( $expired as $timeout_name ) {
+			delete_transient( substr( $timeout_name, strlen( '_transient_timeout_' ) ) );
+		}
 	}
 
 	/**
@@ -2682,6 +2954,144 @@ class Tpgb_Gutenberg_Settings_Options {
 				echo '</div>';
 			}
 		}
+	}
+
+	/**
+	 * Get Blocks Settings Data.
+	 *
+	 * @since 4.6.0
+	 * @return array Sequential array of setting definitions for the dashboard.
+	 */
+	public function tpgb_get_blocks_settings_data() {
+
+		$is_pro = defined( 'TPGBP_VERSION' );
+
+		$setting_data = array(
+			array(
+				'key'       => 'gmap_api_switch',
+				'name'      => esc_html__( 'Connect Google Maps API Key', 'the-plus-addons-for-block-editor' ),
+				'desc'      => esc_html__( 'To integrate Google Maps with your Maps Block, please enable the API, paste your Google Maps API key by clicking on the settings gear, and then save the changes.', 'the-plus-addons-for-block-editor' ),
+				'popDesc'   => __( 'Paste your <a href = "https://developers.google.com/maps/documentation/embed/get-api-key" target="_blank" rel="noopener noreferrer"> Google Maps API Key </a>', 'the-plus-addons-for-block-editor' ),
+				'formField' => array( 'googlemap_api' => esc_html__( 'Enter API Key', 'the-plus-addons-for-block-editor' ) ),
+				'docLink'   => 'https://nexterwp.com/help/nexter-blocks/wordpress-google-maps/?utm_source=nexter-addons&utm_medium=dashboard&utm_campaign=settings',
+			),
+			array(
+				'key'  => 'gfont_load',
+				'name' => esc_html__( 'Enable Google Fonts', 'the-plus-addons-for-block-editor' ),
+				'desc' => esc_html__( 'To disable Google Fonts, toggle this off. It will prevent any Google Fonts from loading and instead use the system font. If you want to avoid any Google Font requests, simply disable this option.', 'the-plus-addons-for-block-editor' ),
+			),
+			array(
+				'key'  => 'gbl_css',
+				'name' => esc_html__( 'Enable Nexter Global CSS', 'the-plus-addons-for-block-editor' ),
+				'desc' => esc_html__( 'If you do not plan to use Global CSS from Nexter Blocks and prefer to load it from your theme, you can disable it. It reduces extra CSS & JS loading on your site, ensuring faster performance and complete control over design.', 'the-plus-addons-for-block-editor' ),
+			),
+			array(
+				'key'  => 'assets_performance',
+				'name' => esc_html__( 'Show Nexter Performance in Admin Bar', 'the-plus-addons-for-block-editor' ),
+				'desc' => esc_html__( 'This option adds the Nexter Performance menu to the WordPress top admin bar, allowing you to purge assets for individual pages or all pages directly from any screen.', 'the-plus-addons-for-block-editor' ),
+			),
+		);
+
+		// Font Awesome — gains pro fields (kit ID + docs) only when pro is active.
+		$fontawesome = array(
+			'key'  => 'fontawesome_load',
+			'name' => esc_html__( 'Load Font Awesome PRO Icons', 'the-plus-addons-for-block-editor' ),
+			'desc' => esc_html__( 'Connect Font Awesome PRO icons by adding your Font awesome API key in the settings for access to more premium icons for your website.', 'the-plus-addons-for-block-editor' ),
+		);
+
+		if ( $is_pro ) {
+			$fontawesome['popDesc']   = __( "Paste your Font Awesome PRO Kit ID below <a href = 'https://fontawesome.com/license' target='_blank' rel='noopener noreferrer'> Get ID </a>", 'the-plus-addons-for-block-editor' );
+			$fontawesome['formField'] = array( 'fontawesome_pro_kit' => esc_html__( 'FontAwesome Pro Kit', 'the-plus-addons-for-block-editor' ) );
+			$fontawesome['docLink']   = '#';
+		}
+
+		$setting_data[] = $fontawesome;
+
+		$setting_data[] = array(
+			'key'     => 'tpgb_template_load',
+			'name'    => esc_html__( ' Enable Ajax Templates', 'the-plus-addons-for-block-editor' ),
+			'desc'    => esc_html__( 'Load templates using Ajax mode for optimal performance. This file will load after the page finishes loading and will dynamically request content as you scroll.', 'the-plus-addons-for-block-editor' ),
+			'docLink' => 'https://www.nexterwp.com/docs/enable-ajax-loading-for-wordpress-patterns-in-nexter-blocks/',
+		);
+		$setting_data[] = array(
+			'key'     => 'tpgb_lazy_render',
+			'name'    => esc_html__( 'Lazy Rendering (SEO Friendly)', 'the-plus-addons-for-block-editor' ),
+			'desc'    => __( 'If enabled, you can start using the class <b>nxt-lazy-load</b> in places where you want to lazy load content in an SEO-friendly way.', 'the-plus-addons-for-block-editor' ),
+			'docLink' => 'https://www.nexterwp.com/docs/add-seo-friendly-lazy-loading-in-wordpress/',
+		);
+		$setting_data[] = array(
+			'key'  => 'tpgb_dashicons_icon',
+			'name' => esc_html__( 'Disable Dashicons', 'the-plus-addons-for-block-editor' ),
+			'desc' => esc_html__( "If you don't need Dashicons from Nexter Blocks, you can disable them to reduce unnecessary CSS loading and improve your site's performance.", 'the-plus-addons-for-block-editor' ),
+		);
+		$setting_data[] = array(
+			'key'  => 'tpgb_preset_import',
+			'name' => esc_html__( 'Disable Template Button', 'the-plus-addons-for-block-editor' ),
+			'desc' => esc_html__( 'Turn off the template import option in the Gutenberg Editor if you’re not planning to use it.', 'the-plus-addons-for-block-editor' ),
+		);
+		$setting_data[] = array(
+			'key'  => 'nxt_qab_enable',
+			'name' => esc_html__( 'Disable Quick Action Bar', 'the-plus-addons-for-block-editor' ),
+			'desc' => esc_html__( 'Turn off the Quick Action Bar in the Gutenberg editor if you don’t plan to use it.', 'the-plus-addons-for-block-editor' ),
+		);
+		$setting_data[] = array(
+			'key'  => 'nxt_enable_mcp_abilities',
+			'name' => esc_html__( 'Enable MCP Abilities', 'the-plus-addons-for-block-editor' ),
+			'desc' => esc_html__( 'If enabled, you can utilize MCP capabilities to enhance automation, streamline workflows, and enable smarter interactions across supported features.', 'the-plus-addons-for-block-editor' ),
+		);
+
+		// Pro-only connectors.
+		if ( $is_pro ) {
+			$setting_data[] = array(
+				'key'       => 'mailchmp',
+				'name'      => esc_html__( 'Connect Mailchimp CRM', 'the-plus-addons-for-block-editor' ),
+				'desc'      => esc_html__( ' Add your Mailchimp API key to connect with our Mailchimp form block and send emails directly to your CRM.', 'the-plus-addons-for-block-editor' ),
+				'popDesc'   => __( 'Paste your your <a href = "https://mailchimp.com/help/about-api-keys/" target="_blank" rel="noopener noreferrer"> Mailchimp API Key </a> & <a href = "https://mailchimp.com/help/find-audience-id/" target="_blank" rel="noopener noreferrer">  List ID </a>', 'the-plus-addons-for-block-editor' ),
+				'formField' => array(
+					'mailchimp_api' => esc_html__( 'Enter API Key', 'the-plus-addons-for-block-editor' ),
+					'mailchimp_id'  => esc_html__( 'Enter Audience / List ID', 'the-plus-addons-for-block-editor' ),
+				),
+			);
+			$setting_data[] = array(
+				'key'       => 'recaptcha',
+				'name'      => esc_html__( 'Connect Google reCAPTCHA', 'the-plus-addons-for-block-editor' ),
+				'desc'      => esc_html__( ' Add your Google reCAPTCHA Site Key and Secret Key to enable spam protection with our form blocks and secure your site.', 'the-plus-addons-for-block-editor' ),
+				'popDesc'   => __( 'Place your <a href = "https://www.google.com/recaptcha/about/" target="_blank" rel="noopener noreferrer"> Google reCAPTCHA </a> Site Key & Secret Key', 'the-plus-addons-for-block-editor' ),
+				'formField' => array(
+					'tpgb_site_key_recaptcha'   => esc_html__( 'Site Key reCAPTCHA v3', 'the-plus-addons-for-block-editor' ),
+					'tpgb_secret_key_recaptcha' => esc_html__( 'Secret Key reCAPTCHA v3', 'the-plus-addons-for-block-editor' ),
+				),
+			);
+			$setting_data[] = array(
+				'key'       => 'tpgb_event_tracking',
+				'name'      => esc_html__( ' Add Event Tracking ID', 'the-plus-addons-for-block-editor' ),
+				'desc'      => esc_html__( 'Add your Facebook Pixel ID and GA4 ID here to enable event tracking for your clicks. This will allow you to track events directly from WordPress for your ads and GA4 analytics.', 'the-plus-addons-for-block-editor' ),
+				'popDesc'   => __( 'Paste your your <a href = "https://support.google.com/analytics/answer/12270356" target="_blank" rel="noopener noreferrer">  GA4 Measurement ID </a> & <a href = "https://www.facebook.com/business/help/952192354843755?id=1205376682832142" target="_blank" rel="noopener noreferrer">  Facebook Pixel </a>', 'the-plus-addons-for-block-editor' ),
+				'formField' => array(
+					'event_track_google'   => esc_html__( 'GA4 ID', 'the-plus-addons-for-block-editor' ),
+					'event_track_facebook' => esc_html__( 'Facebook Pixel ID', 'the-plus-addons-for-block-editor' ),
+				),
+				'docLink'   => 'https://www.nexterwp.com/help/nexter-extras/event-tracking-for-wordpress/',
+			);
+			$setting_data[] = array(
+				'key'  => 'nxt_form_submission_Disable',
+				'name' => esc_html__( 'Enable Form Submission Menu', 'the-plus-addons-for-block-editor' ),
+				'desc' => esc_html__( 'Keep the Form Submission menu visible in the WordPress admin to view, manage, and export entries collected from Nexter form blocks.', 'the-plus-addons-for-block-editor' ),
+			);
+			$setting_data[] = array(
+				'key'  => 'tpgb_swatches_enable',
+				'name' => esc_html__( 'Enable WooCommerce Swatches', 'the-plus-addons-for-block-editor' ),
+				'desc' => esc_html__( 'If you need WooCommerce Swatches from Nexter Blocks, you can enable them to add swatches to your WooCommerce products.', 'the-plus-addons-for-block-editor' ),
+			);
+		}
+
+		/**
+		 * Filter the dashboard Blocks Settings list.
+		 *
+		 * @since 4.6.0
+		 * @param array $setting_data Sequential array of setting definitions.
+		 */
+		return apply_filters( 'tpgb_blocks_settings_data', $setting_data );
 	}
 }
 // Get it started.

@@ -38,6 +38,10 @@
                         "type": "string",
                         "default": "Facebook"
                     },
+                    "FieldName": {
+                        "type": "string",
+                        "default": ""
+                    },
                     "FbTokenGen": {
                         "type": "string",
                         "default": "manually"

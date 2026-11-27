@@ -68,7 +68,7 @@ function tpgb_tp_accordion_render_callback( $attributes, $content ) {
 				$active = 'active';
 			}
 
-			$loop_content     .= '<div class="tpgb-accor-item tpgb-relative-block ' . esc_attr( $active ) . '">';
+			$loop_content     .= '<div class="tpgb-accor-item tpgb-relative-block ' . esc_attr( $active ) . '" role="presentation">';
 				$loop_content .= '<div id="' . ( ! empty( $item['UniqueId'] ) ? esc_attr( $item['UniqueId'] ) : 'tpag-tab-title-' . esc_attr( $block_id ) . esc_attr( $i ) ) . '" class="tpgb-accordion-header tpgb-trans-linear-before ' . esc_attr( $title_align ) . ' ' . esc_attr( $active ) . '" role="tab" data-tab="' . esc_attr( $i ) . '" aria-controls="' . ( ! empty( $item['UniqueId'] ) ? esc_attr( $item['UniqueId'] ) : 'tpag-tab-title-' . esc_attr( $block_id ) . esc_attr( $i ) ) . '">';
 			if ( 'start' === $icon_align ) {
 				$loop_content .= $tgicon;

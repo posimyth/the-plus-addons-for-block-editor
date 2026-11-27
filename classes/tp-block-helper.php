@@ -1,14 +1,9 @@
-<?php
+<?php // phpcs:ignore WordPress.Files.FileName.InvalidClassFileName
 /**
  * TPGB Core Plugin.
  *
  * @package TPGB
  */
-
-// phpcs:disable Squiz.PHP.DisallowMultipleAssignments.Found
-// phpcs:disable Squiz.PHP.DisallowMultipleAssignments.FoundInControlStructure
-// phpcs:disable WordPress.Files.FileName
-// phpcs:disable Squiz.PHP.CommentedOutCode.Found
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
@@ -57,7 +52,12 @@ class Tp_Blocks_Helper {
 	public function __construct() {
 		add_action( 'plugins_loaded', array( $this, 'init_blocks_load' ) );
 		add_action( 'wp_head', array( $this, 'custom_css_js_load' ) );
+
 		add_filter( 'upload_mimes', array( $this, 'tpgb_mime_types' ) );
+
+		// Sanitize SVG uploads so they cannot carry executable content (stored XSS).
+		add_filter( 'wp_handle_upload_prefilter', array( $this, 'tpgb_pre_upload_sanitize_svg' ) );
+		add_action( 'add_attachment', array( $this, 'tpgb_sanitize_attached_svg' ) );
 
 		// Ajax For Template Content.
 		add_action( 'wp_ajax_tpgb_get_template_content', array( $this, 'tpgb_get_template_content' ) );
@@ -69,7 +69,7 @@ class Tp_Blocks_Helper {
 	}
 
 	/**
-	Load Custom Css and Js
+	 * Load Custom Css and Js
 	 *
 	 * @since 1.0.0
 	 */
@@ -110,8 +110,84 @@ class Tp_Blocks_Helper {
 	 * @param mixed $mimes The mimes.
 	 */
 	public function tpgb_mime_types( $mimes ) {
-		$mimes['svg'] = 'image/svg+xml';
+		/**
+		 * SVG is markup that can carry executable content, so it is only added to
+		 * allowed uploads for users trusted to post unfiltered HTML (admins/editors
+		 * on single site, super admins on multisite). Removes the Author+/unauth
+		 * upload surface reported by WPScan. Uploaded SVGs are additionally scrubbed.
+		 *
+		 * @since 5.0.2
+		 */
+		$capability = apply_filters( 'tpgb_svg_upload_capability', 'unfiltered_html' );
+
+		if ( ! empty( $capability ) && current_user_can( $capability ) ) {
+			$mimes['svg'] = 'image/svg+xml';
+		}
+
 		return $mimes;
+	}
+
+	/**
+	 * Sanitize an SVG at upload time (wp_handle_upload / media-library path).
+	 * Rejects any file that cannot be parsed as safe SVG before it is stored.
+	 *
+	 * @since 5.0.2
+	 * @param array $file Upload data ( name, type, tmp_name, error, size ).
+	 * @return array
+	 */
+	public function tpgb_pre_upload_sanitize_svg( $file ) {
+		if ( empty( $file['tmp_name'] ) || ! empty( $file['error'] ) ) {
+			return $file;
+		}
+
+		$ext  = strtolower( pathinfo( isset( $file['name'] ) ? $file['name'] : '', PATHINFO_EXTENSION ) );
+		$type = isset( $file['type'] ) ? strtolower( $file['type'] ) : '';
+
+		if ( 'svg' !== $ext && 'image/svg+xml' !== $type ) {
+			return $file;
+		}
+
+		require_once TPGB_PATH . 'classes/extras/tp-svg-sanitizer.php';
+
+		$raw   = file_get_contents( $file['tmp_name'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Temp upload file.
+		$clean = ( false !== $raw ) ? Tpgb_Svg_Sanitizer::sanitize( $raw ) : false;
+
+		if ( false === $clean ) {
+			$file['error'] = esc_html__( 'Sorry, this SVG could not be verified as safe and was not uploaded.', 'the-plus-addons-for-block-editor' );
+			return $file;
+		}
+
+		if ( $clean !== $raw ) {
+			file_put_contents( $file['tmp_name'], $clean ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Temp upload file.
+		}
+
+		return $file;
+	}
+
+	/**
+	 * Catch-all SVG sanitization for any newly created attachment — covers paths
+	 * that bypass wp_handle_upload_prefilter (e.g. wp_upload_bits used by media
+	 * import / form submissions). Neutralizes to an empty SVG if it can't be cleaned.
+	 *
+	 * @since 5.0.2
+	 * @param int $attachment_id Attachment post ID.
+	 * @return void
+	 */
+	public function tpgb_sanitize_attached_svg( $attachment_id ) {
+		if ( 'image/svg+xml' !== get_post_mime_type( $attachment_id ) ) {
+			return;
+		}
+
+		$path = get_attached_file( $attachment_id );
+		if ( empty( $path ) || ! file_exists( $path ) ) {
+			return;
+		}
+
+		require_once TPGB_PATH . 'classes/extras/tp-svg-sanitizer.php';
+
+		if ( ! Tpgb_Svg_Sanitizer::sanitize_file( $path ) ) {
+			file_put_contents( $path, '<svg xmlns="http://www.w3.org/2000/svg"></svg>' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Local uploaded file.
+		}
 	}
 
 	/**
@@ -127,6 +203,51 @@ class Tp_Blocks_Helper {
 			$values = $options[ $field ];
 		}
 		return $values;
+	}
+
+	/**
+	 * Whether a post plausibly renders a Font Awesome BRAND icon (facebook, twitter,
+	 * etc.), used to decide whether assets/css/extra/fontawesome-brands.min.css needs
+	 * to be enqueued on top of the always-loaded fontawesome-core.min.css.
+	 *
+	 * @param int|string $post_id Post ID.
+	 * @return bool True if fontawesome-brands.min.css should be enqueued.
+	 */
+	public static function tpgb_needs_fontawesome_brands( $post_id ) {
+		if ( empty( $post_id ) ) {
+			return true;
+		}
+
+		if ( has_block( 'tpgb/tp-social-icons', $post_id ) || has_block( 'tpgb/tp-navigation-builder', $post_id ) ) {
+			return true;
+		}
+
+		if ( has_block( 'core/block', $post_id ) || has_block( 'core/template-part', $post_id ) || has_block( 'core/pattern', $post_id ) ) {
+			return true;
+		}
+
+		$content = get_post_field( 'post_content', $post_id );
+		if ( empty( $content ) ) {
+			return true;
+		}
+
+		if ( preg_match( '/\bfab\b/', $content ) ) {
+			return true;
+		}
+
+		static $brand_pattern = null;
+		if ( null === $brand_pattern ) {
+			$brand_names   = TPGB_PATH . 'classes/generated/fontawesome-brand-icons.php';
+			$brand_names   = file_exists( $brand_names ) ? include $brand_names : array();
+			$brand_pattern = ! empty( $brand_names ) && is_array( $brand_names )
+				? '/\bfa-(?:' . implode( '|', array_map( 'preg_quote', $brand_names, array_fill( 0, count( $brand_names ), '/' ) ) ) . ')\b/'
+				: false;
+		}
+		if ( false === $brand_pattern ) {
+			return true;
+		}
+
+		return (bool) preg_match( $brand_pattern, $content );
 	}
 
 	/**
@@ -148,6 +269,7 @@ class Tp_Blocks_Helper {
 			'tp-button'                  => TPGB_CATEGORY . '/tp-button',
 			'tp-button-core'             => TPGB_CATEGORY . '/tp-button-core',
 			'tp-container'               => TPGB_CATEGORY . '/tp-container',
+			'tp-cookie-consent'          => TPGB_CATEGORY . '/tp-cookie-consent',
 			'tp-code-highlighter'        => TPGB_CATEGORY . '/tp-code-highlighter',
 			'tp-countdown'               => TPGB_CATEGORY . '/tp-countdown',
 			'tp-creative-image'          => TPGB_CATEGORY . '/tp-creative-image',
@@ -204,6 +326,21 @@ class Tp_Blocks_Helper {
 
 		$enable_normal_blocks = $this->tpgb_get_option( 'tpgb_normal_blocks_opts', 'enable_normal_blocks' );
 
+		$filter_types = array(
+			'tp-checkbox-filter',
+			'tp-radio-filter',
+			'tp-dropdown-filter',
+			'tp-input-filter',
+			'tp-range-filter',
+			'tp-color-filter',
+			'tp-button-filter',
+			'tp-image-filter',
+			'tp-alphabet-filter',
+			'tp-tabbing-filter',
+			'tp-rating-filter',
+			'tp-date-filter',
+		);
+
 		if ( ! empty( $enable_normal_blocks ) ) {
 			self::$get_load_block   = $enable_normal_blocks;
 			self::$get_load_block[] = 'tpgb-settings';
@@ -230,6 +367,9 @@ class Tp_Blocks_Helper {
 					}
 
 					if ( ! empty( $block_id ) && 'tp-form-block' === $block_id ) {
+						// Enable/require list: include_block() requires
+						// classes/blocks/<entry>/index.php, so each entry MUST be the
+						// child's directory PATH, not its flat registered block name.
 						$form_child = array(
 							'tp-form-block/child-blocks/nxt-name-field',
 							'tp-form-block/child-blocks/nxt-number-field',
@@ -245,7 +385,17 @@ class Tp_Blocks_Helper {
 							'tp-form-block/child-blocks/nxt-time-field',
 							'tp-form-block/child-blocks/nxt-date-field',
 							'tp-form-block/child-blocks/nxt-phone-field',
+							'tp-form-block/child-blocks/nxt-form-step',
 						);
+
+						// FB-5 / Pro #55: these two shipped but were never in the require
+						// list, so they never registered. include_block() resolves Pro-or-Free
+						// and returns false when neither edition has the directory. Filter-gated
+						// so an operator can restore the pre-fix unregistered state.
+						if ( apply_filters( 'tpgb_wire_security_hidden_form_fields', true ) ) {
+							$form_child[] = 'tp-form-block/child-blocks/nxt-security-field';
+							$form_child[] = 'tp-form-block/child-blocks/nxt-hidden-field';
+						}
 
 						foreach ( $form_child as $block ) {
 							self::$get_load_block[] = $block;
@@ -269,6 +419,14 @@ class Tp_Blocks_Helper {
 
 							self::$get_load_block[] = 'tp-dynamic-heading';
 							$this->include_block( 'tp-repeater-block/child-block/tp-dynamic-heading' );
+						}
+
+						if ( ! empty( $block_id ) && 'tp-search-filter' === $block_id ) {
+							foreach ( $filter_types as $filter_type ) {
+								$filter_path            = "tp-search-filter/{$filter_type}";
+								self::$get_load_block[] = $filter_path;
+								$this->include_block( $filter_path );
+							}
 						}
 					}
 				}
@@ -294,21 +452,30 @@ class Tp_Blocks_Helper {
 			}
 			if ( ! in_array( 'tp-form-block', $enable_normal_blocks, true ) ) {
 				$form_child = array(
-					'tp-form-block/child-blocks/nxt-name-field',
-					'tp-form-block/child-blocks/nxt-number-field',
-					'tp-form-block/child-blocks/nxt-email-field',
-					'tp-form-block/child-blocks/nxt-message-field',
-					'tp-form-block/child-blocks/nxt-submit-button',
-					'tp-form-block/child-blocks/nxt-option-field',
-					'tp-form-block/child-blocks/nxt-radio-button',
-					'tp-form-block/child-blocks/nxt-checkbox-button',
+					'tp-form-name-field',
+					'tp-form-number-field',
+					'tp-form-email-field',
+					'tp-form-message-field',
+					'tp-form-submit-button',
+					'tp-form-option-field',
+					'tp-form-radio-button',
+					'tp-form-checkbox-button',
 
-					'tp-form-block/child-blocks/nxt-url-field',
-					'tp-form-block/child-blocks/nxt-acceptance-button',
-					'tp-form-block/child-blocks/nxt-time-field',
-					'tp-form-block/child-blocks/nxt-date-field',
-					'tp-form-block/child-blocks/nxt-phone-field',
+					'tp-form-url-field',
+					'tp-form-acceptance-button',
+					'tp-form-time-field',
+					'tp-form-date-field',
+					'tp-form-phone-field',
+					'tp-form-step',
 				);
+
+				// Disable list feeds blocks.deactivate.js via getBlockType( category + '/' + entry ),
+				// so these must be the flat registered block names, not directory paths.
+				if ( apply_filters( 'tpgb_wire_security_hidden_form_fields', true ) ) {
+					$form_child[] = 'tp-security-field';
+					$form_child[] = 'tp-form-hidden-field';
+				}
+
 				foreach ( $form_child as $block ) {
 					$deactivate_block[] = $block;
 				}
@@ -323,6 +490,9 @@ class Tp_Blocks_Helper {
 				if ( ! in_array( 'tp-repeater-block', $enable_normal_blocks, true ) ) {
 					$deactivate_block[] = 'tp-repeater-layout';
 					$deactivate_block[] = 'tp-dynamic-heading';
+				}
+				if ( ! in_array( 'tp-search-filter', $enable_normal_blocks, true ) ) {
+					$deactivate_block = array_merge( $deactivate_block, $filter_types );
 				}
 			}
 			self::$get_block_deactivate = $deactivate_block;
@@ -380,6 +550,13 @@ class Tp_Blocks_Helper {
 
 						self::$get_load_block[] = 'tp-dynamic-heading';
 						$this->include_block( 'tp-dynamic-heading' );
+					}
+					if ( ! empty( $block_id ) && 'tp-search-filter' === $block_id ) {
+						foreach ( $filter_types as $filter ) {
+							$block_name             = "tp-search-filter/{$filter}";
+							self::$get_load_block[] = $block_name;
+							$this->include_block( $block_name );
+						}
 					}
 				}
 			}
@@ -604,7 +781,6 @@ class Tp_Blocks_Helper {
 			if ( ! empty( $contact_forms ) && ! is_wp_error( $contact_forms ) ) {
 				$options[0] = array( '', esc_html__( 'Select Ninja Form', 'the-plus-addons-for-block-editor' ) );
 				foreach ( $contact_forms as $form ) {
-					// $options[ $form->get_id() ] = $form->get_setting( 'title' ); // phpcs:ignore Squiz.PHP.CommentedOutCode.Found
 					$options[] = array( $form->get_id(), $form->get_setting( 'title' ) );
 				}
 			}
@@ -632,7 +808,6 @@ class Tp_Blocks_Helper {
 			if ( ! empty( $contact_forms ) && ! is_wp_error( $contact_forms ) ) {
 				$options[0] = array( '', esc_html__( 'Select a WPForm', 'the-plus-addons-for-block-editor' ) );
 				foreach ( $contact_forms as $post ) {
-					// $options[ $post->ID ] = $post->post_title; // phpcs:ignore Squiz.PHP.CommentedOutCode.Found
 					$options[] = array( $post->ID, $post->post_title );
 				}
 			}
@@ -738,7 +913,28 @@ class Tp_Blocks_Helper {
 
 		$icons_sep_content = '';
 		if ( 'sep_icon' === $sep_icon_type && '' !== $sep_icons ) {
-			$icons_sep_content = '<i class=" ' . esc_attr( $sep_icons ) . ' bread-sep-icon" aria-hidden="true"></i>';
+			$sep_class = $sep_icons;
+			if ( is_rtl() ) {
+				// Mirror directional separator icons for RTL reading order.
+				$sep_class = strtr(
+					$sep_class,
+					array(
+						'angle-double-right'     => 'angle-double-left',
+						'angle-right'            => 'angle-left',
+						'chevron-circle-right'   => 'chevron-circle-left',
+						'chevron-right'          => 'chevron-left',
+						'caret-square-right'     => 'caret-square-left',
+						'caret-right'            => 'caret-left',
+						'arrow-alt-circle-right' => 'arrow-alt-circle-left',
+						'arrow-circle-right'     => 'arrow-circle-left',
+						'long-arrow-alt-right'   => 'long-arrow-alt-left',
+						'arrow-right'            => 'arrow-left',
+						'hand-point-right'       => 'hand-point-left',
+						'greater-than'           => 'less-than',
+					)
+				);
+			}
+			$icons_sep_content = '<i class=" ' . esc_attr( $sep_class ) . ' bread-sep-icon" aria-hidden="true"></i>';
 		}
 		if ( 'sep_image' === $sep_icon_type && '' !== $sep_icons ) {
 			$icons_sep_content = '<img class="bread-sep-icon" alt="' . esc_attr__( 'separator', 'the-plus-addons-for-block-editor' ) . '" src="' . esc_url( $sep_icons ) . '" />';
@@ -1324,17 +1520,18 @@ class Tp_Blocks_Helper {
 		return $crumbs_output;
 	}
 
-	/*
-	Get Taxonomie  Slug
+	/**
+	 * Get Taxonomies Slug
+	 *
 	 * @since 1.1.0
 	 */
-	public static function tpgb_get_post_taxonomies() { // phpcs:ignore Squiz.Commenting.FunctionComment
+	public static function tpgb_get_post_taxonomies() {
 		$args       = array(
 			'public'  => true,
 			'show_ui' => true,
 		);
 		$output     = 'objects'; // or objects.
-		$operator   = 'and'; // 'and' or 'or' // phpcs:ignore Squiz.PHP.CommentedOutCode.Found
+		$operator   = 'and'; // Operator: 'and' or 'or'.
 		$cat_list   = array();
 		$cat_list[] = array( '', 'None' );
 		$taxonomies = get_taxonomies( $args, $output, $operator );
@@ -1468,6 +1665,16 @@ class Tp_Blocks_Helper {
 		}
 
 		if ( isset( $attr['sliderMode'] ) && 'vertical' === $attr['sliderMode'] ) {
+			$unit                                      = $attr['slideHeight']['unit'] ?? 'px';
+			$settings['height']                        = ! empty( $attr['slideHeight']['md'] ) ? $attr['slideHeight']['md'] . $unit : '';
+			$settings['heightRatio']                   = ( isset( $attr['slideheightRatio'] ) && ! empty( $attr['slideheightRatio'] ) ) ? $attr['slideheightRatio'] : 0.5;
+			$settings['breakpoints']['1024']['height'] = ! isset( $attr['slideHeight']['sm'] )
+				? $settings['height']
+				: ( ! empty( $attr['slideHeight']['sm'] ) ? $attr['slideHeight']['sm'] . $unit : $settings['height'] );
+			$settings['breakpoints']['767']['height']  = ! isset( $attr['slideHeight']['xs'] )
+				? $settings['breakpoints']['1024']['height']
+				: ( ! empty( $attr['slideHeight']['xs'] ) ? $attr['slideHeight']['xs'] . $unit : $settings['breakpoints']['1024']['height'] );
+
 			$settings['heightRatio'] = ( isset( $attr['slideheightRatio'] ) && ! empty( $attr['slideheightRatio'] ) ) ? $attr['slideheightRatio'] : 0.5;
 
 			if ( isset( $attr['tabslideRatio'] ) && ! empty( $attr['tabslideRatio'] ) ) {
@@ -1487,6 +1694,7 @@ class Tp_Blocks_Helper {
 				$settings['autoScroll']['speed'] = 1;
 			}
 			$settings['lazyLoad']                   = 'nearby';
+			$settings['rewind']                     = true;
 			$settings['autoScroll']['pauseOnHover'] = isset( $attr['slideHoverPause'] ) ? $attr['slideHoverPause'] : false;
 		}
 
@@ -1576,22 +1784,22 @@ class Tp_Blocks_Helper {
 		$slide_hover_arrows = ( ! empty( $attr['slideHoverArrows'] ) ) ? $attr['slideHoverArrows'] : false;
 		$slide_hover_dots   = ( ! empty( $attr['slideHoverDots'] ) ) ? $attr['slideHoverDots'] : false;
 
-		$sliderclass = '';
+		$slider_class = '';
 
 		if ( true === $slide_hover_dots && ( ( isset( $show_dots['md'] ) && ! empty( $show_dots['md'] ) ) || ( isset( $show_dots['sm'] ) && ! empty( $show_dots['sm'] ) ) || ( isset( $show_dots['xs'] ) && ! empty( $show_dots['xs'] ) ) ) ) {
-			$sliderclass .= ' hover-slider-dots';
+			$slider_class .= ' hover-slider-dots';
 		}
 		if ( true === $outer_arrows && ( ( isset( $show_arrows['md'] ) && ! empty( $show_arrows['md'] ) ) || ( isset( $show_arrows['sm'] ) && ! empty( $show_arrows['sm'] ) ) || ( isset( $show_arrows['xs'] ) && ! empty( $show_arrows['xs'] ) ) ) ) {
-			$sliderclass .= ' outer-slider-arrow';
+			$slider_class .= ' outer-slider-arrow';
 		}
 		if ( true === $slide_hover_arrows && ( ( isset( $show_arrows['md'] ) && ! empty( $show_arrows['md'] ) ) || ( isset( $show_arrows['sm'] ) && ! empty( $show_arrows['sm'] ) ) || ( isset( $show_arrows['xs'] ) && ! empty( $show_arrows['xs'] ) ) ) ) {
-			$sliderclass .= ' hover-slider-arrow';
+			$slider_class .= ' hover-slider-arrow';
 		}
 		if ( ( isset( $show_dots['md'] ) && ! empty( $show_dots['md'] ) ) || ( isset( $show_dots['sm'] ) && ! empty( $show_dots['sm'] ) ) || ( isset( $show_dots['xs'] ) && ! empty( $show_dots['xs'] ) ) ) {
-			$sliderclass .= ' dots-' . esc_attr( $dots_style );
+			$slider_class .= ' dots-' . esc_attr( $dots_style );
 		}
 
-		return $sliderclass;
+		return $slider_class;
 	}
 
 	/**
@@ -1699,11 +1907,13 @@ class Tp_Blocks_Helper {
 		return false;
 	}
 
-	/*
+	/**
 	 * Check Html Tag
+	 *
 	 * @since 1.2.1
+	 * @return array The allowed HTML tags.
 	 */
-	public static function tpgb_html_tag_check() { // phpcs:ignore Squiz.Commenting.FunctionComment
+	public static function tpgb_html_tag_check() {
 		return array(
 			'div',
 			'h1',
@@ -1738,11 +1948,13 @@ class Tp_Blocks_Helper {
 		return in_array( strtolower( $check_tag ), self::tpgb_html_tag_check(), true ) ? $check_tag : 'div';
 	}
 
-	/** // phpcs:ignore Squiz.Commenting.FunctionComment, Generic.Commenting.DocComment.ShortNotCapital,Generic.Commenting.DocComment.LongNotCapital,Generic.Commenting.DocComment.MissingShort
+	/**
 	 * Add Link Custom Attribute
 	 *
 	 * @since 1.3.1
-	 * @param array $fieldname The fieldname.
+	 * @param array  $fieldname The fieldname.
+	 * @param string $separator The separator.
+	 * @return string The HTML attributes string.
 	 */
 	public static function add_link_attributes( $fieldname = array(), $separator = ',' ) {
 		if ( ! empty( $fieldname ) && is_array( $fieldname ) && isset( $fieldname['attr'] ) && ! empty( $fieldname['attr'] ) ) {
@@ -1809,41 +2021,84 @@ class Tp_Blocks_Helper {
 	 *
 	 * @since 1.2.1
 	 * @param mixed $key The key.
+	 * @param mixed $allow_legacy The allow legacy.
 	 */
-	public static function tpgb_check_decrypt_key( $key ) {
-		$decrypted = self::tpgb_simple_decrypt( $key, 'dy' );
+	public static function tpgb_check_decrypt_key( $key, $allow_legacy = true ) {
+		$decrypted = self::tpgb_simple_decrypt( $key, 'dy', $allow_legacy );
 		return $decrypted;
 	}
 
 	/**
-	 * ENCRYPT
+	 * Per-site secret used to encrypt/sign config blobs. Generated once and
+	 * stored so it is identical for the free and pro plugins on the same site,
+	 * and unknown to any remote attacker (replaces the old shared hard-coded key).
+	 *
+	 * @since 5.0.5
+	 * @return string
+	 */
+	public static function tpgb_secret_key() {
+		$secret = get_option( 'tpgb_secret_key' );
+		if ( empty( $secret ) || ! is_string( $secret ) ) {
+			// This can run at plugin-load time, before pluggable functions such as
+			// wp_generate_password() are defined — so use PHP-native randomness.
+			try {
+				$secret = bin2hex( random_bytes( 32 ) );
+			} catch ( \Exception $e ) {
+				$secret = hash( 'sha256', uniqid( 'tpgb', true ) . microtime( true ) );
+			}
+			// add_option() is a single INSERT that no-ops if the row already
+			// exists, which also avoids a first-run race between concurrent requests.
+			if ( ! add_option( 'tpgb_secret_key', $secret, '', true ) ) {
+				$stored = get_option( 'tpgb_secret_key' );
+				if ( ! empty( $stored ) && is_string( $stored ) ) {
+					$secret = $stored;
+				}
+			}
+		}
+		return $secret;
+	}
+
+
+	/**
+	 * ENCRYPT / DECRYPT config blobs with the per-site key.
+	 *
+	 * Security: trust-boundary callers (e.g. form submission) MUST pass
+	 * $allow_legacy = false so a blob forged with the old public key is rejected.
+	 * At-rest data (stored API keys) keeps the default true so values written
+	 * before the key change remain readable.
 	 *
 	 * @since 1.2.1
-	 * @param mixed $string The string.
-	 * @param mixed $action The action.
+	 * @param mixed  $string       The string.
+	 * @param string $action       'ey' to encrypt, 'dy' to decrypt.
+	 * @param bool   $allow_legacy Allow decrypting data written with the old key.
 	 */
-	public static function tpgb_simple_decrypt( $string, $action = 'dy' ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.stringFound,Universal.NamingConventions.NoReservedKeywordParameterNames.arrayFound
-		$tppk         = get_option( 'tpgb_activate' );
-		$pro_key      = ( isset( $tppk['tpgb_activate_key'] ) && ! empty( $tppk['tpgb_activate_key'] ) ) ? $tppk['tpgb_activate_key'] : null;
-		$fallback_key = 'PO$_key';
-		$secret_key   = null !== $pro_key ? $pro_key : $fallback_key;
-		$secret_iv    = 'PO$_iv';
-
-		$output         = false;
+	public static function tpgb_simple_decrypt( $string, $action = 'dy', $allow_legacy = true ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.stringFound,Universal.NamingConventions.NoReservedKeywordParameterNames.arrayFound
 		$encrypt_method = 'AES-128-CBC';
+		$secret_key     = self::tpgb_secret_key();
 		$key            = hash( 'sha256', $secret_key );
-		$iv             = substr( hash( 'sha256', $secret_iv ), 0, 16 );
+		$iv             = substr( hash( 'sha256', $secret_key . '|tpgb_iv' ), 0, 16 );
 
 		if ( 'ey' === $action ) {
-			$output = base64_encode( openssl_encrypt( $string, $encrypt_method, $key, 0, $iv ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode,WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode
-		} elseif ( 'dy' === $action ) {
-			$output = openssl_decrypt( base64_decode( $string ), $encrypt_method, $key, 0, $iv ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode,WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode
+			return base64_encode( openssl_encrypt( $string, $encrypt_method, $key, 0, $iv ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode,WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode
+		}
 
-			// If decryption failed and we used the Pro key, retry with the fallback.
-			// This handles data that was encrypted before the Pro key was activated.
-			if ( ( false === $output || '' === $output ) && null !== $pro_key ) {
-				$fallback_hash = hash( 'sha256', $fallback_key );
-				$output        = openssl_decrypt( base64_decode( $string ), $encrypt_method, $fallback_hash, 0, $iv ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode,WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode
+		$output = openssl_decrypt( base64_decode( $string ), $encrypt_method, $key, 0, $iv ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode,WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode
+
+		// Backward compatibility for data encrypted with the pre-5.0.5 shared key.
+		// Only for at-rest values; forgeable callers pass $allow_legacy = false.
+		if ( false === $output && $allow_legacy ) {
+			$tppk       = get_option( 'tpgb_activate' );
+			$legacy_iv  = substr( hash( 'sha256', 'PO$_iv' ), 0, 16 );
+			$legacy_set = array( 'PO$_key' );
+			if ( ! empty( $tppk['tpgb_activate_key'] ) ) {
+				array_unshift( $legacy_set, $tppk['tpgb_activate_key'] );
+			}
+			foreach ( $legacy_set as $legacy_key ) {
+				$try = openssl_decrypt( base64_decode( $string ), $encrypt_method, hash( 'sha256', $legacy_key ), 0, $legacy_iv ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode,WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode
+				if ( false !== $try && '' !== $try ) {
+					$output = $try;
+					break;
+				}
 			}
 		}
 
@@ -1914,12 +2169,70 @@ class Tp_Blocks_Helper {
 	}
 
 	/**
+	 * Lifetime, in whole UTC days, of the generic read-only-AJAX signature
+	 * (tpgb_readonly_sig()). Long on purpose (Nexter-Blocks #123): it is printed into the same
+	 * cacheable HTML as the nonce, but exists precisely so a cached page older than the
+	 * nonce's ~12-24h life can still authorize a read-only call. It is not the only backstop --
+	 * `tpgbAjax()`'s retry-on-403 covers a cache older than even this -- but a longer signature
+	 * TTL means most stale-cache hits never need the extra round trip at all.
+	 *
+	 * @since 10.0.2
+	 * @return int Days, at least 1.
+	 */
+	private static function tpgb_readonly_sig_ttl_days() {
+		return max( 1, (int) apply_filters( 'tpgb_readonly_sig_ttl_days', 14 ) );
+	}
+
+	/**
+	 * Per-IP throttle for the public form-submit endpoints.
+	 *
+	 * @param string $bucket Bucket name.
+	 * @param int    $max    Max submissions per window.
+	 * @param int    $window Window length in seconds.
+	 * @return bool True when the request is within the limit.
+	 */
+	public function tpgb_form_within_rate_limit( $bucket = 'form', $max = 30, $window = 600 ) {
+		/**
+		 * Filters the form submission rate limit.
+		 *
+		 * Return an array( max, window_seconds ). Set max to 0 to disable.
+		 *
+		 * @param array  $limit  array( $max, $window ).
+		 * @param string $bucket Bucket name.
+		 */
+		list( $max, $window ) = (array) apply_filters( 'tpgb_form_rate_limit', array( $max, $window ), $bucket );
+
+		$max = (int) $max;
+		if ( $max < 1 ) {
+			return true;
+		}
+
+		$ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
+		$key   = 'tpgb_frl_' . $bucket . '_' . md5( $ip );
+		$count = (int) get_transient( $key );
+
+		if ( $count >= $max ) {
+			return false;
+		}
+
+		set_transient( $key, $count + 1, (int) $window );
+		return true;
+	}
+
+	/**
 	 * Form Action Ajax
 	 *
 	 *  @Array
 	 */
 	public function nxt_form_action_callback() {
 		check_ajax_referer( 'tpgb-addons', 'nonce' );
+
+		// SB-2: throttle this public endpoint so a replayed nonce cannot be used
+		// to loop submissions and mail the site owner repeatedly.
+		if ( ! $this->tpgb_form_within_rate_limit( 'form_free' ) ) {
+			wp_send_json_error( __( 'Too many submissions. Please try again later.', 'the-plus-addons-for-block-editor' ) );
+		}
+
 		$response          = array(
 			'success' => true,
 			'data'    => '',
@@ -1929,7 +2242,7 @@ class Tp_Blocks_Helper {
 		);
 		$errors            = '';
 		$action_option_raw = isset( $_POST['actionOption'] ) ? sanitize_text_field( wp_unslash( $_POST['actionOption'] ) ) : '[]';
-		$action_option     = $this->tpgb_simple_decrypt( $action_option_raw, 'dy' );
+		$action_option     = $this->tpgb_simple_decrypt( $action_option_raw, 'dy', false );
 		$action_option     = json_decode( $action_option, true );
 
 		$form_id = $action_option['formId'] ?? '';
@@ -2016,7 +2329,7 @@ class Tp_Blocks_Helper {
 					if ( is_array( $value ) ) {
 						$value = implode( ', ', $value );
 					}
-					$full_message .= '<p>' . ucfirst( $key ) . ": $value\n</p>";
+					$full_message .= '<p>' . esc_html( ucfirst( $key ) ) . ": $value\n</p>";
 				}
 
 				$full_message .= "<hr style='border: 1px dashed #ccc; margin: 20px 0;'>";
@@ -2037,23 +2350,21 @@ class Tp_Blocks_Helper {
 									$value = gmdate( 'H:i:s' );
 									break;
 								case 'metaRemoteIp':
-									$value = $_SERVER['REMOTE_ADDR'] ?? 'Unknown IP'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
+									$value = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'Unknown IP';
 									break;
 								case 'metaUserAgent':
-									$value = $_SERVER['HTTP_USER_AGENT'] ?? 'Unknown User Agent'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
+									$value = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : 'Unknown User Agent';
 									break;
 								case 'metaPageUrl':
-									$value = $_SERVER['HTTP_REFERER'] ?? 'Unknown Page URL'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
+									$value = isset( $_SERVER['HTTP_REFERER'] ) ? esc_url_raw( wp_unslash( $_SERVER['HTTP_REFERER'] ) ) : 'Unknown Page URL';
 									break;
 								default:
 									$value = 'Unknown Value';
 							}
 						}
 
-						$full_message .= "$label: $value<br>";
+						$full_message .= esc_html( $label ) . ': ' . esc_html( $value ) . '<br>';
 					}
-
-					// $full_message .= "</ul>"; // phpcs:ignore Squiz.PHP.CommentedOutCode.Found
 				} else {
 					$full_message .= '<p><em>No metadata options provided.</em></p>';
 				}
@@ -2172,6 +2483,51 @@ class Tp_Blocks_Helper {
 		}
 
 		return trailingslashit( $upload_dir['baseurl'] );
+	}
+
+
+	/**
+	 * GSAP Attributes Function (Pro feature - use tpgb_global_gsap_attributes filter)
+	 *
+	 * @since 4.5.10
+	 * @param mixed $attr The attr.
+	 */
+	public static function global_gsap_attributes( $attr ) {
+		if ( has_filter( 'tpgb_global_gsap_attributes' ) ) {
+			return apply_filters( 'tpgb_global_gsap_attributes', '', $attr );
+		}
+	}
+
+	/**
+	 * HMAC (first 32 hex chars) for the generic read-only-AJAX capability, bound to this site
+	 * and an expiry day only -- not to a specific action or resource. It authorizes "this
+	 * request came from our own printed page HTML", the same trust a same-origin nonce would
+	 * carry; the action-specific rate limiters (tpgb_template_content_rate_limit() and its
+	 * siblings) remain the abuse control, unchanged. Keyed with wp_salt( 'nonce' ), the same
+	 * key family as tpgb_embed_mac() -- a different message prefix, so the two can never be
+	 * replayed for each other.
+	 *
+	 * @since 10.0.2
+	 * @param int $exp_day UTC day number the signature expires at the end of.
+	 * @return string 32 lowercase hex characters.
+	 */
+	private static function tpgb_readonly_mac( $exp_day ) {
+		$message = 'tpgb-readonly-ajax|v1|' . get_current_blog_id() . '|' . (int) $exp_day;
+		return substr( hash_hmac( 'sha256', $message, wp_salt( 'nonce' ) ), 0, 32 );
+	}
+
+	/**
+	 * Mint the generic read-only-AJAX signature printed into `tpgb_config.tpgb_action_sig`
+	 * (Nexter-Blocks #123, design proposal item 1). A pure function of (site, UTC day):
+	 * nothing is stored, and every render inside one UTC day emits an identical value, so page
+	 * caches stay byte-stable.
+	 *
+	 * @since 10.0.2
+	 * @return string "{expDay}-{mac}".
+	 */
+	public static function tpgb_readonly_sig() {
+		$exp_day = (int) floor( time() / DAY_IN_SECONDS ) + self::tpgb_readonly_sig_ttl_days();
+		return $exp_day . '-' . self::tpgb_readonly_mac( $exp_day );
 	}
 }
 

@@ -124,12 +124,11 @@ if ( ! class_exists( 'Tpgb_Gutenberg_Loader' ) ) {
 
 				// Dashboard Options.
 				require TPGB_PATH . 'includes/plus-settings-options.php';
-
-				// Plugin Deactive Popup.
-				require_once TPGB_PATH . 'classes/extras/tpag-deactive.php';
 			}
 
 			require_once TPGB_PATH . 'classes/tp-block-helper.php';
+
+			require_once TPGB_PATH . 'includes/tpgb-rtl-styles.php';
 
 			// Load AI API registration file only on admin OR during REST API requests to our namespace (tpgb/v1).
 			$values = '';
@@ -190,6 +189,7 @@ if ( ! class_exists( 'Tpgb_Gutenberg_Loader' ) ) {
 
 			require_once TPGB_PATH . 'classes/tp-get-blocks.php';
 			require_once TPGB_PATH . 'classes/tp-core-init-blocks.php';
+			require_once TPGB_PATH . 'classes/extras/class-tpgb-widget-blocks.php';
 
 			if ( defined( 'AGNI_PLUGIN_URL' ) || class_exists( 'AgniBuilder' ) ) {
 				require_once TPGB_PATH . 'classes/extras/compatibility/class-tpag-cartify.php';

@@ -264,7 +264,7 @@ wp_register_ability(
 		),
 
 		'execute_callback'    => 'tpgb_mcp_btnpreset_create_ability',
-		'permission_callback' => 'tpgb_mcp_btnpreset_permission',
+		'permission_callback' => 'tpgb_mcp_btnpreset_write_permission',
 		'meta'                => array(
 			'show_in_rest' => true,
 			'mcp'          => array(
@@ -314,7 +314,7 @@ wp_register_ability(
 		),
 
 		'execute_callback'    => 'tpgb_mcp_btnpreset_update_ability',
-		'permission_callback' => 'tpgb_mcp_btnpreset_permission',
+		'permission_callback' => 'tpgb_mcp_btnpreset_write_permission',
 		'meta'                => array(
 			'show_in_rest' => true,
 			'mcp'          => array(
@@ -356,7 +356,7 @@ wp_register_ability(
 		),
 
 		'execute_callback'    => 'tpgb_mcp_btnpreset_delete_ability',
-		'permission_callback' => 'tpgb_mcp_btnpreset_permission',
+		'permission_callback' => 'tpgb_mcp_btnpreset_write_permission',
 		'meta'                => array(
 			'show_in_rest' => true,
 			'mcp'          => array(
@@ -372,17 +372,29 @@ wp_register_ability(
 // -------------------------------------------------------------------------
 
 /**
- * Mirrors the permission used by the existing
- * `/wp-json/tpgb/v1/theplus_global_settings` REST route that the JS picker
- * writes to (`edit_posts`). Keeping CRUD permissions aligned with the UI
- * means an MCP client can do whatever the editor UI can do — no more, no
- * less.
+ * Read-only abilities (list / get): presets are non-sensitive design tokens,
+ * so editors may read them.
  *
  * @param array|null $input Ability input arguments (unused).
  * @return bool True when the current user may edit posts.
  */
 function tpgb_mcp_btnpreset_permission( ?array $input = null ): bool {
 	return current_user_can( 'edit_posts' );
+}
+
+/**
+ * Write abilities (create / update / delete).
+ *
+ * These modify the site-wide `tpgb_global_options` option and regenerate the
+ * frontend `plus-button-presets.css`. The matching REST route
+ * (`/tpgb/v1/theplus_global_settings`) requires `manage_options`, so the
+ * ability must too — otherwise a Contributor could change global settings.
+ *
+ * @param array|null $input Ability input arguments (unused).
+ * @return bool True when the current user may manage options.
+ */
+function tpgb_mcp_btnpreset_write_permission( ?array $input = null ): bool {
+	return current_user_can( 'manage_options' );
 }
 
 // -------------------------------------------------------------------------

@@ -78,7 +78,7 @@ table.csv-html-table th,tbody tr .tpgb-table-col,tbody tr th.tpgb-table-col,thea
 	background-color: #eaeaea
 }
 
-tbody tr:nth-child(even) {
+.tpgb-table-wrapper tbody tr:nth-child(even) {
 	background-color: #fff
 }
 
@@ -231,6 +231,9 @@ span.sort-style {
 	display: flex;
 	align-items: center;
 	justify-content: center;
+}
+.pt_tpgb_button .button-link-wrap i {
+    margin-left: 5px;
 }
 .pt_tpgb_button .button-link-wrap:has(i) {
 	display: flex;
