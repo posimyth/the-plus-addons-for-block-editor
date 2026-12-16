@@ -89,9 +89,11 @@ function tpgb_tp_creative_image_callback( $settings, $content ) { // phpcs:ignor
 	}
 
 	if ( ! empty( $settings['link']['url'] ) ) {
-		$link_attr    = Tp_Blocks_Helper::add_link_attributes( $settings['link'] );
-		$aria_label_t = ( ! empty( $settings['ariaLabel'] ) ) ? esc_attr( $settings['ariaLabel'] ) : esc_attr__( 'Creative Image', 'the-plus-addons-for-block-editor' );
-		$html         = '<a href="' . esc_url( $href ) . '" ' . $target . ' ' . $rel . ' class="' . esc_attr( $wrapper_class ) . '" ' . $link_attr . ' aria-label="' . $aria_label_t . '">' . $content_image . '</a>';
+		$link_attr = Tp_Blocks_Helper::add_link_attributes( $settings['link'] );
+		// Only add aria-label when one is set. A fixed fallback replaced the image alt
+		// text as the link's accessible name, so screen readers heard "Creative Image".
+		$aria_label_t = ( ! empty( $settings['ariaLabel'] ) ) ? ' aria-label="' . esc_attr( $settings['ariaLabel'] ) . '"' : '';
+		$html         = '<a href="' . esc_url( $href ) . '" ' . $target . ' ' . $rel . ' class="' . esc_attr( $wrapper_class ) . '" ' . $link_attr . $aria_label_t . '>' . $content_image . '</a>';
 	} else {
 		$tag        = ! empty( $fancy_box ) && empty( $settings['ScrollParallax'] ) ? 'a' : 'div';
 		$fancy_attr = ! empty( $fancy_box ) ? 'href= "' . esc_url( $fancy_img ) . '" data-fancybox="fancyImg-' . esc_attr( $block_id ) . '"' : '';

@@ -268,34 +268,42 @@ function tpgb_social_embed_render_callback( $attributes, $content ) { // phpcs:i
 		$yt_rel            = ( in_array( 'rel', $yt_select, true ) ) ? 1 : 0;
 		$iframe_title      = ( ! empty( $attributes['iframeTitle'] ) ) ? esc_attr( $attributes['iframeTitle'] ) : esc_attr__( 'Social Youtube', 'the-plus-addons-for-block-editor' );
 
-		$yt_parameters = 'autoplay=' . esc_attr( $yt_autoplay ) . '&mute=' . esc_attr( $yt_muted ) . '&controls=' . esc_attr( $yt_controls ) . '&disablekb=' . esc_attr( $yt_disablekb ) . '&fs=' . esc_attr( $yt_fs ) . '&modestbranding=' . esc_attr( $yt_modestbranding ) . '&loop=' . esc_attr( $yt_loop ) . '&rel=' . esc_attr( $yt_rel ) . '&playsinline=' . esc_attr( $yt_playsinline ) . '&start=' . esc_attr( $yt_s_time ) . '&end=' . esc_attr( $yt_e_time ) . '&hl=' . esc_attr( $ytlanguage );
+		$yt_parameters = 'autoplay=' . (int) $yt_autoplay . '&mute=' . (int) $yt_muted . '&controls=' . (int) $yt_controls . '&disablekb=' . (int) $yt_disablekb . '&fs=' . (int) $yt_fs . '&modestbranding=' . (int) $yt_modestbranding . '&loop=' . (int) $yt_loop . '&rel=' . (int) $yt_rel . '&playsinline=' . (int) $yt_playsinline . '&start=' . rawurlencode( sanitize_text_field( $yt_s_time ) ) . '&end=' . rawurlencode( sanitize_text_field( $yt_e_time ) ) . '&hl=' . rawurlencode( sanitize_text_field( $ytlanguage ) );
 		$yt_src        = '';
 
 		if ( 'ytSV' === $yt_type ) {
-			$yt_video_id = ( ! empty( $attributes['ytVideoId'] ) ) ? $attributes['ytVideoId'] : '';
-			$video_id    = $yt_video_id;
-			if ( strpos( $yt_video_id, 'https://www.youtube.com/watch' ) === 0 ) {
-				$url_parts = wp_parse_url( $yt_video_id );
+			$video_id = ( ! empty( $attributes['ytVideoId'] ) ) ? trim( (string) $attributes['ytVideoId'] ) : '';
+			if ( strpos( $video_id, 'https://www.youtube.com/watch' ) === 0 ) {
+				$url_parts = wp_parse_url( $video_id );
+				$video_id  = '';
 
 				if ( ! empty( $url_parts['query'] ) ) {
 					parse_str( $url_parts['query'], $query_params );
-					if ( ! empty( $query_params['v'] ) && preg_match( '/^[a-zA-Z0-9_-]{11}$/', $query_params['v'] ) ) {
-						$video_id = sanitize_text_field( $query_params['v'] );
+					if ( ! empty( $query_params['v'] ) && is_string( $query_params['v'] ) ) {
+						$video_id = $query_params['v'];
 					}
 				}
 			}
 
-			$yt_src = 'https://www.youtube-nocookie.com/embed/' . esc_attr( $video_id ) . '?' . esc_attr( $yt_parameters );
+			// Only a real 11-char YouTube ID is allowed; anything else is dropped.
+			if ( preg_match( '/^[A-Za-z0-9_-]{11}$/', $video_id ) ) {
+				$yt_src = 'https://www.youtube-nocookie.com/embed/' . rawurlencode( $video_id ) . '?' . $yt_parameters;
+			}
 		} elseif ( 'ytPlayV' === $yt_type ) {
-			$yt_playlist_id = ( ! empty( $attributes['ytPlaylistId'] ) ) ? $attributes['ytPlaylistId'] : '';
-			$yt_src         = 'https://www.youtube-nocookie.com/embed?listType=playlist&list=' . esc_attr( $yt_playlist_id ) . '&' . esc_attr( $yt_parameters );
+			$yt_playlist_id = ( ! empty( $attributes['ytPlaylistId'] ) ) ? trim( (string) $attributes['ytPlaylistId'] ) : '';
+			if ( preg_match( '/^[A-Za-z0-9_-]+$/', $yt_playlist_id ) ) {
+				$yt_src = 'https://www.youtube-nocookie.com/embed?listType=playlist&list=' . rawurlencode( $yt_playlist_id ) . '&' . $yt_parameters;
+			}
 		} elseif ( 'ytUserV' === $yt_type ) {
-			$yt_username = ( ! empty( $attributes['ytUsername'] ) ) ? $attributes['ytUsername'] : '';
-			$yt_src      = 'https://www.youtube-nocookie.com/embed?listType=user_uploads&list=' . esc_attr( $yt_username ) . '&' . esc_attr( $yt_parameters );
+			$yt_username = ( ! empty( $attributes['ytUsername'] ) ) ? trim( (string) $attributes['ytUsername'] ) : '';
+			if ( preg_match( '/^[A-Za-z0-9_-]+$/', $yt_username ) ) {
+				$yt_src = 'https://www.youtube-nocookie.com/embed?listType=user_uploads&list=' . rawurlencode( $yt_username ) . '&' . $yt_parameters;
+			}
 		}
 
-		$output .= '<iframe width="' . esc_attr( $ex_width ) . '" height="' . esc_attr( $ex_height ) . '" src=' . esc_attr( $yt_src ) . ' frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="' . $iframe_title . '"></iframe>';
-
+		if ( '' !== $yt_src ) {
+			$output .= '<iframe width="' . esc_attr( $ex_width ) . '" height="' . esc_attr( $ex_height ) . '" src="' . esc_url( $yt_src ) . '" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="' . $iframe_title . '"></iframe>';
+		}
 	} elseif ( 'googlemap' === $embed_type ) {
 		$mapaccesstoken = ( ! empty( $attributes['mapaccesstoken'] ) ) ? $attributes['mapaccesstoken'] : 'default';
 		$g_search_text  = ( ! empty( $attributes['gSearchText'] ) ) ? $attributes['gSearchText'] : 'Goa+India';

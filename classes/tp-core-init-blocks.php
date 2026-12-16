@@ -1502,16 +1502,19 @@ class Tpgb_Core_Init_Blocks {
 			if ( ! empty( $obj['author'] ) ) {
 				$post_meta['author_name']        = get_the_author_meta( 'display_name', $obj['author'] );
 				$post_meta['author_url']         = get_author_posts_url( $obj['author'] );
-				$post_meta['author_email']       = get_the_author_meta( 'email', $obj['author'] );
 				$post_meta['author_website']     = get_the_author_meta( 'user_url', $obj['author'] );
 				$post_meta['author_description'] = get_the_author_meta( 'user_description', $obj['author'] );
 				$post_meta['author_facebook']    = get_the_author_meta( 'author_facebook', $obj['author'] );
 				$post_meta['author_twitter']     = get_the_author_meta( 'author_twitter', $obj['author'] );
 				$post_meta['author_instagram']   = get_the_author_meta( 'author_instagram', $obj['author'] );
-				$post_meta['author_role']        = get_the_author_meta( 'roles', $obj['author'] );
-				$post_meta['author_firstname']   = get_the_author_meta( 'first_name', $obj['author'] );
-				$post_meta['author_lastname']    = get_the_author_meta( 'last_name', $obj['author'] );
-				$post_meta['user_login']         = get_the_author_meta( 'user_login', $obj['author'] );
+
+				// Private author fields are only exposed to the author or users who can list users.
+				if ( current_user_can( 'list_users' ) || get_current_user_id() === (int) $obj['author'] ) {
+					$post_meta['author_email']     = get_the_author_meta( 'email', $obj['author'] );
+					$post_meta['author_role']      = get_the_author_meta( 'roles', $obj['author'] );
+					$post_meta['author_firstname'] = get_the_author_meta( 'first_name', $obj['author'] );
+					$post_meta['author_lastname']  = get_the_author_meta( 'last_name', $obj['author'] );
+				}
 
 				global $user;
 				$author_avatar = get_avatar( get_the_author_meta( 'ID' ), 200 );
@@ -2054,5 +2057,6 @@ class Tpgb_Core_Init_Blocks {
 		return $this->is_option_disabled( $data, 'nxt_qab_enable' );
 	}
 }
+
 
 Tpgb_Core_Init_Blocks::get_instance();

@@ -94,7 +94,7 @@ function tpgb_tp_pricing_table_render_callback( $attributes, $content ) { // php
 				)
 			);
 		} elseif ( ! empty( $img_store['url'] ) ) {
-			$img_src = '<img src=' . esc_url( $img_store['url'] ) . ' class="pricing-icon-img" alt="' . $alt_text . '"/>';
+			$img_src = '<img src="' . esc_url( $img_store['url'] ) . '" class="pricing-icon-img" alt="' . $alt_text . '"/>';
 		}
 		$get_price_icon .= $img_src;
 	}

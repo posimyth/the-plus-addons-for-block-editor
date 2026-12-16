@@ -28,7 +28,7 @@ function tpgb_tp_blockquote_callback( $attributes, $content ) {
 		return $content;
 	}
 
-	$quote_icon = ( ! empty( $attributes['quoteIcon'] ) ) ? $attributes['quoteIcon'] : '';
+	$quote_icon = ( ! empty( $attributes['quoteIcon'] ) ) ? preg_replace( '/[^A-Za-z0-9 _-]/', '', $attributes['quoteIcon'] ) : '';
 	$quotecnt   = ( ! empty( $attributes['content'] ) ) ? $attributes['content'] : '';
 
 	if ( class_exists( 'Tpgbp_Pro_Blocks_Helper' ) ) {
@@ -39,7 +39,7 @@ function tpgb_tp_blockquote_callback( $attributes, $content ) {
 	$output      = '<div class="tp-blockquote tpgb-relative-block tpgb-block-' . esc_attr( $block_id ) . ' ' . esc_attr( $block_class ) . '">';
 		$output .= '<div class="tpgb-blockquote-inner tpgb-quote-' . esc_attr( $attributes['style'] ) . '">';
 	if ( 'style-2' === $attributes['style'] ) {
-		$output .= '<span class="tpgb-quote-left"><i class=" ' . ( ! empty( $quote_icon ) ? $quote_icon : 'fa fa-quote-left' ) . ' " aria-hidden="true"></i></span>';
+		$output .= '<span class="tpgb-quote-left"><i class=" ' . esc_attr( ! empty( $quote_icon ) ? $quote_icon : 'fa fa-quote-left' ) . ' " aria-hidden="true"></i></span>';
 	}
 			$output .= '<blockquote class="tpgb-quote-text">';
 			$output .= '<div class="quote-text-wrap">' . wp_kses_post( $quotecnt ) . '</div>';

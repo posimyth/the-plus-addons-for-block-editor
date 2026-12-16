@@ -55,7 +55,7 @@ function tpgb_tp_post_title_render_callback( $attr, $content ) { // phpcs:ignore
 					} elseif ( is_post_type_archive() ) {
 						$title = post_type_archive_title( '', false );
 					} elseif ( is_search() ) {
-						$title = get_search_query();
+						$title = str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), esc_html( get_search_query() ) );
 					}
 					return $title;
 				}
@@ -92,7 +92,7 @@ function tpgb_tp_post_title_render_callback( $attr, $content ) { // phpcs:ignore
 		$output .= '<a href="' . esc_url( get_the_permalink() ) . '" >';
 	}
 			$output     .= '<' . Tp_Blocks_Helper::validate_html_tag( $title_tag ) . ' class="tpgb-entry-title" >';
-				$output .= $prefix_output . wp_kses_post( $title ) . $postfix_output;
+				$output .= $prefix_output . str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), wp_kses_post( $title ) ) . $postfix_output;
 			$output     .= '</' . Tp_Blocks_Helper::validate_html_tag( $title_tag ) . '>';
 	if ( ! empty( $post_link ) ) {
 		$output .= '</a>';

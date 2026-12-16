@@ -890,9 +890,31 @@ function tpgb_mcp_merge_block_settings( array $attrs, array $settings ): array {
 		if ( '' === $clean ) {
 			continue;
 		}
-		$attrs[ $clean ] = $value;
+		$attrs[ $clean ] = tpgb_mcp_sanitize_setting_value( $value );
 	}
 	return $attrs;
+}
+
+/**
+ * Recursively filter caller-supplied setting values.
+ *
+ * Users without the unfiltered_html capability get post-content level filtering,
+ * the same as the block editor would apply on save.
+ *
+ * @param mixed $value Setting value.
+ * @return mixed
+ */
+function tpgb_mcp_sanitize_setting_value( $value ) {
+	if ( current_user_can( 'unfiltered_html' ) ) {
+		return $value;
+	}
+	if ( is_array( $value ) ) {
+		return array_map( 'tpgb_mcp_sanitize_setting_value', $value );
+	}
+	if ( is_string( $value ) ) {
+		return wp_kses_post( $value );
+	}
+	return $value;
 }
 
 // -------------------------------------------------------------------------

@@ -1,6 +1,6 @@
 ---
 name: typography-fix
-description: Authoritative recipe for applying fontWeight and textDecoration on every Nexter Blocks (free + pro) typographic block. Read this BEFORE adding any block that needs a non-default font weight or any text decoration. Every typography-bearing add-tpgb-* ability accepts fontWeight and textDecoration as top-level parameters — pass them directly. A typography group is only built when it is switched on (enableTypography, one enable<Group>Typo per group, or a …TypoSize input on the few Free blocks that have no switch), and with no group built the top-level params are silently ignored. Pro blocks additionally accept per-group <prefix>Weight / <prefix>Decoration (e.g. titleTypoWeight, descTypoDecoration) for fine-grained control; setting any of them builds that group. The settings raw override is deep-merged, so you only pass the keys that change. Always pass the EXACT structure documented here — do not invent keys like `weight` or place fontWeight outside fontFamily.
+description: Authoritative recipe for applying fontWeight and textDecoration on every Nexter Blocks (free + pro) typographic block. Read this BEFORE adding any block that needs a non-default font weight or any text decoration. Every typography-bearing add-tpgb-* ability accepts fontWeight and textDecoration as top-level parameters — pass them directly. A typography group is only built when it is switched on (enableTypography, one enable<Group>Typo per group, or a …TypoSize input on the few Free blocks that have no switch), and with no group built the top-level params are silently ignored. Pro blocks additionally accept per-group <prefix>Weight / <prefix>Decoration (e.g. titleTypoWeight, descTypoDecoration) for fine-grained control; setting any of them builds that group. Always pass the EXACT structure documented here — do not invent keys like `weight` or place fontWeight outside fontFamily.
 ---
 
 # Typography — fontWeight & textDecoration (Pro)
@@ -118,7 +118,7 @@ All abilities (Free and Pro) register under the `nexter-blocks/` namespace. `nex
 
 When a block needs per-group differences and has no per-group `<prefix>Weight` params (every Free block), pass the groups that differ through the `settings` raw override. Keys are preserved in camelCase, so `settings.titleTypo` stays `titleTypo` and Nexter Blocks reads it. This works on Pro blocks too.
 
-`settings` is **deep-merged** into the block after every typed input has been applied. Only the keys you name change; everything the ability already built for that group (size, family, other values) stays. Lists and plain values you send replace the existing value.
+`settings` is applied to the block after every typed input. Pass the full typography object for the group you change.
 
 - **Group already built** (switched on with its `enable…Typo` / `enableTypography` input, built by a Free block's `…TypoSize` input, or built by a Pro per-group input): a **partial** object is enough, for example `{ "titleTypo": { "fontFamily": { "fontWeight": "700" } } }`.
 - **Group not built** (nothing switched it on): the object must include `"openTypography": 1`. Without it the value is saved but the group stays off, so it produces no CSS at all, and nothing warns you.
@@ -325,7 +325,7 @@ If a block is not in these tables, its ability does not build a typography group
 { "post_id": 123, "fontFamily": "Inter", "fontWeight": "700" }
 ```
 
-When you write a typography object yourself, use the shape in the "tTypo structure" reference above. A partial object (only the keys that change) is fine for a group that is already built, because `settings` is deep-merged. For a group that is not built, switch it on first or include `"openTypography": 1`.
+When you write a typography object yourself, use the shape in the "tTypo structure" reference above. Pass the full typography object for the group. For a group that is not built, switch it on first or include `"openTypography": 1`.
 
 ---
 

@@ -1023,7 +1023,7 @@ class Tp_Blocks_Helper {
 				if ( '0' !== $letter_limit_current ) {
 					$searchdata = mb_substr( $searchdata, 0, intval( $letter_limit_current ) );
 				}
-				$crumbs_output                  .= $before . sprintf( $text['search'], esc_html( $searchdata ) ) . $after;
+				$crumbs_output                  .= $before . sprintf( $text['search'], str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), esc_html( $searchdata ) ) ) . $after;
 				$schema_arr['itemListElement'][] = array(
 					'@type'    => 'ListItem',
 					'position' => ++$breadposi,
@@ -2151,6 +2151,12 @@ class Tp_Blocks_Helper {
 						return;
 					}
 
+					// Password-protected patterns are only readable by users who can edit them.
+					if ( '' !== (string) $content_post->post_password && ! current_user_can( 'edit_post', $post_id ) ) {
+						wp_send_json_error( 'Block not available.' );
+						return;
+					}
+
 					$content = $content_post->post_content;
 					$content = apply_filters( 'the_content', $content );
 					$content = str_replace( 'strokewidth', 'stroke-width', $content );
@@ -2281,15 +2287,16 @@ class Tp_Blocks_Helper {
 
 					$formatted_key = str_replace( '_', ' ', $key );
 
-					// validation for html.
-					if ( preg_replace( '/<[^>]*>/', '', $value ) !== $value ) {
-						$errors .= "HTML content not allowed in $formatted_key field. ";
+					// validation for html. Field names come from the request, so they are escaped before being echoed back.
+					$html_check = is_array( $value ) ? implode( ' ', array_filter( $value, 'is_scalar' ) ) : (string) $value;
+					if ( preg_replace( '/<[^>]*>/', '', $html_check ) !== $html_check ) {
+						$errors .= 'HTML content not allowed in ' . esc_html( $formatted_key ) . ' field. ';
 						continue;
 					}
 
 					// validation for email.
 					if ( ! empty( $value ) && is_string( $value ) && strpos( $value, '@' ) !== false && ! filter_var( $value, FILTER_VALIDATE_EMAIL ) ) {
-						$field_label = ucfirst( str_replace( array( '_', '-' ), ' ', $key ) );
+						$field_label = esc_html( ucfirst( str_replace( array( '_', '-' ), ' ', $key ) ) );
 						$val_err_msg = isset( $action_option['valErrMsg'] ) && ! empty( $action_option['valErrMsg'] ) ? sanitize_text_field( $action_option['valErrMsg'] ) : 'Invalid email format in ' . $field_label . ' field. ';
 						$errors     .= $val_err_msg;
 						continue;
@@ -2307,7 +2314,7 @@ class Tp_Blocks_Helper {
 					}
 				}
 
-				$full_message     = "<h2>$email_hdg</h2>";
+				$full_message     = '<h2>' . esc_html( $email_hdg ) . '</h2>';
 				$non_empty_fields = array_filter(
 					$regular_fields,
 					function ( $value, $key ) {
@@ -2329,7 +2336,7 @@ class Tp_Blocks_Helper {
 					if ( is_array( $value ) ) {
 						$value = implode( ', ', $value );
 					}
-					$full_message .= '<p>' . esc_html( ucfirst( $key ) ) . ": $value\n</p>";
+					$full_message .= '<p>' . esc_html( ucfirst( $key ) ) . ': ' . esc_html( $value ) . "\n</p>";
 				}
 
 				$full_message .= "<hr style='border: 1px dashed #ccc; margin: 20px 0;'>";
@@ -2369,11 +2376,19 @@ class Tp_Blocks_Helper {
 					$full_message .= '<p><em>No metadata options provided.</em></p>';
 				}
 				$full_message .= '<p>Powered by Nexter Form</p>';
+				$from_name     = str_replace( array( "\r", "\n", '<', '>', '"' ), '', $from_name );
+				$from_email    = is_email( $from_email ) ? $from_email : 'no-reply@example.com';
+				$reply_to      = $this->nxt_form_valid_email_list( $reply_to );
+				$cc            = $this->nxt_form_valid_email_list( $cc );
+				$bcc           = $this->nxt_form_valid_email_list( $bcc );
 				$headers       = array(
 					"From: $from_name <$from_email>",
-					"Reply-To: $reply_to",
 					'Content-Type: text/html; charset=UTF-8',
 				);
+
+				if ( ! empty( $reply_to ) ) {
+					$headers[] = "Reply-To: $reply_to";
+				}
 
 				if ( ! empty( $cc ) ) {
 					$headers[] = "Cc: $cc";
@@ -2395,14 +2410,39 @@ class Tp_Blocks_Helper {
 			}
 		}
 		if ( has_filter( 'nxt_form_pro_action_callback' ) ) {
-			$data = apply_filters( 'nxt_form_pro_action_callback', $data );
+			$data = apply_filters( 'nxt_form_pro_action_callback', isset( $data ) ? $data : array() );
 		}
 
 		$response['success'] = empty( $errors );
 		$response['data']    = empty( $errors ) ? 'Success' : $errors;
 
-		echo wp_json_encode( $response );
+		// Served as application/json with <, >, &, quotes hex-escaped so the body can never be rendered as HTML.
+		if ( ! headers_sent() ) {
+			header( 'Content-Type: application/json; charset=' . get_option( 'blog_charset' ) );
+			header( 'X-Content-Type-Options: nosniff' );
+		}
+		echo wp_json_encode( $response, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
 		wp_die();
+	}
+
+	/**
+	 * Keep only valid email addresses from a comma separated list (used for Reply-To / Cc / Bcc headers).
+	 *
+	 * @param string $email_list Raw list.
+	 * @return string Comma separated valid emails, or empty string.
+	 */
+	public function nxt_form_valid_email_list( $email_list ) {
+		if ( ! is_string( $email_list ) || '' === $email_list ) {
+			return '';
+		}
+		$valid = array();
+		foreach ( explode( ',', $email_list ) as $email ) {
+			$email = sanitize_email( trim( $email ) );
+			if ( $email && is_email( $email ) ) {
+				$valid[] = $email;
+			}
+		}
+		return implode( ', ', $valid );
 	}
 
 	/**
@@ -2528,6 +2568,27 @@ class Tp_Blocks_Helper {
 	public static function tpgb_readonly_sig() {
 		$exp_day = (int) floor( time() / DAY_IN_SECONDS ) + self::tpgb_readonly_sig_ttl_days();
 		return $exp_day . '-' . self::tpgb_readonly_mac( $exp_day );
+	}
+
+	/**
+	 * Verify a read-only-AJAX signature minted by tpgb_readonly_sig(). Valid only when the MAC
+	 * matches (constant-time) and the expiry day is today or later, but never further ahead than
+	 * the current TTL allows.
+	 *
+	 * @since 5.0.15
+	 * @param string $sig "{expDay}-{mac}" as printed into `tpgb_config.tpgb_action_sig`.
+	 * @return bool
+	 */
+	public static function tpgb_readonly_sig_check( $sig ) {
+		if ( ! is_string( $sig ) || ! preg_match( '/^(\d{1,9})-([a-f0-9]{32})$/', $sig, $m ) ) {
+			return false;
+		}
+		$exp_day = (int) $m[1];
+		$today   = (int) floor( time() / DAY_IN_SECONDS );
+		if ( $exp_day < $today || $exp_day > $today + self::tpgb_readonly_sig_ttl_days() ) {
+			return false;
+		}
+		return hash_equals( self::tpgb_readonly_mac( $exp_day ), $m[2] );
 	}
 }
 

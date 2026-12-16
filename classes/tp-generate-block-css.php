@@ -2133,7 +2133,10 @@ class Tpgb_Generate_Blocks_Css {
 	 * @return string The selector.
 	 */
 	public function replaceUnitWithoutDigits( $value ) {  // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid,WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid
-		$output = preg_replace( '/(?<!\d)(?<!\))(px|%|em)/', '0', $value );
+		// A bare unit (no number before it) becomes 0. The unit must not follow a
+		// word character, dot or `)` and must not run into more letters, so `1rem`
+		// and `.5rem` stay intact (the `em` inside `rem` used to become `r0`).
+		$output = preg_replace( '/(?<![\w.)])(rem|px|%|em)(?![a-zA-Z])/', '0', $value );
 		// Also collapse any stray `)px` / `)%` / `)em` that earlier code
 		// paths may have already concatenated before this helper ran —
 		// convert back to a bare `)` so the var() stays valid.

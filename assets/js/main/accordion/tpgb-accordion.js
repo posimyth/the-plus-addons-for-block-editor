@@ -59,25 +59,37 @@ function accordionJS(doc){
           }
       }
 
-      var hash = window.location.hash;
-      document.addEventListener("DOMContentLoaded", () =>{
-        if(hash!='' && hash!=undefined){
-          let getHash = document.querySelector(hash);
+      function openAccordionFromHash(){
+        var hash = window.location.hash;
+        if(!hash || hash.length < 2){ return; }
 
-          if(!getHash.classList.contains('active') && getHash){
-            var hashOffset = getHash.getBoundingClientRect();
-            window.scrollTo({top : hashOffset.top, behavior : "smooth"});
-
-            let mainAc = getHash.closest('.tpgb-accor-wrap');
-
-            if(mainAc){
-              let acList = mainAc.querySelectorAll('.tpgb-accor-item');
-              toggleFun(getHash, acList);
-            }
+        var getHash = null;
+        try{
+          getHash = doc.querySelector(hash);
+        }catch(e){
+          // Invalid selector (e.g. "#123"): fall back to a plain id lookup.
+          try{
+            getHash = document.getElementById(decodeURIComponent(hash.slice(1)));
+          }catch(err){
+            return;
           }
-          
         }
-      })
+
+        if(getHash && getHash.classList.contains('tpgb-accordion-header') && !getHash.classList.contains('active')){
+          var mainAc = getHash.closest('.tpgb-accor-wrap');
+          if(mainAc){
+            toggleFun(getHash, mainAc.querySelectorAll('.tpgb-accor-item'));
+            var hashOffset = getHash.getBoundingClientRect();
+            window.scrollTo({top : hashOffset.top + window.pageYOffset, behavior : "smooth"});
+          }
+        }
+      }
+
+      // Run now (DOMContentLoaded has already fired) and on later hash changes.
+      openAccordionFromHash();
+      if(doc === document){
+        window.addEventListener('hashchange', openAccordionFromHash);
+      }
   }
 }
 function changeEventAccordion(el){

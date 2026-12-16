@@ -1236,7 +1236,7 @@ class Tpgb_Gutenberg_Settings_Options {
 	 */
 	public function block_listout() {
 		$this->block_lists = array(
-			'tp-accordion'               => array(
+			'tp-accordion'                  => array(
 				'label'      => esc_html__( 'Accordion', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-accordion-toggle/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/wordpress-accordion-toggle/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1245,7 +1245,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Tabbed', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'accordion', 'FAQ', 'content accordion', 'collapsible content', 'expandable content', 'hover-accordion', 'SEO schema accordion', 'foldable content', 'video accordion' ),
 			),
-			'tp-advanced-buttons'        => array(
+			'tp-advanced-buttons'           => array(
 				'label'      => esc_html__( 'Pro Buttons', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-pro-button/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/wordpress-pro-button/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1254,7 +1254,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Advanced', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'pro buttons', 'animated CTA button', 'animated download button', 'interactive button', 'hover-effect button', 'call-to-action button', 'CTA download button', 'stylish download button' ),
 			),
-			'tp-advanced-chart'          => array(
+			'tp-advanced-chart'             => array(
 				'label'      => esc_html__( 'Advanced Chart', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-advanced-charts-and-graph/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/advanced-charts/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1263,7 +1263,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Advanced', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'chart', 'line chart', 'bar chart', 'radar chart', 'doughnut chart', 'pie chart', 'polar area chart', 'bubble chart', 'animated chart', 'chart tooltip', 'responsive chart', 'interactive chart' ),
 			),
-			'tp-adv-typo'                => array(
+			'tp-adv-typo'                   => array(
 				'label'      => esc_html__( 'Advanced Typography', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-advanced-typography/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/advanced-typography/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1272,7 +1272,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Advanced', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'advanced typography', 'text effects', 'knockout text', 'circular text', 'marquee text', 'vertical text', 'text stroke', 'outline text', 'blend-mode text', 'text blend', 'image reveal text', 'vertical typography', 'text mask', 'arc text', 'underline animation' ),
 			),
-			'tp-animated-service-boxes'  => array(
+			'tp-animated-service-boxes'     => array(
 				'label'      => esc_html__( 'Animated Service Boxes', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-animated-service-boxes/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/animated-service-boxes/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1281,7 +1281,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Advanced', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'animated service boxes', 'image accordion', 'vertical image accordion', 'horizontal image accordion', 'info banner', 'service element', 'Lottie animated box', 'expandable service box', 'interactive service boxes', 'animated info banner', 'animated service element', 'animated Lottie box', 'animated expandable service box', 'animated interactive service box' ),
 			),
-			'tp-audio-player'            => array(
+			'tp-audio-player'               => array(
 				'label'      => esc_html__( 'Audio Player', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-audio-music-player/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/audio-player/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1290,7 +1290,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'audio player', 'music playlist', 'streaming audio', 'self-hosted audio', 'external audio source', 'audio playback', 'audio block', 'embed audio', 'sound player' ),
 			),
-			'tp-before-after'            => array(
+			'tp-before-after'               => array(
 				'label'      => esc_html__( 'Before After', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-before-after-image-comparison-slider/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/before-after/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1299,7 +1299,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'before-after slider', 'image comparison', 'before after image', 'horizontal image compare', 'vertical image compare', 'opacity image slider', 'photo comparison', 'before after photo' ),
 			),
-			'tp-blockquote'              => array(
+			'tp-blockquote'                 => array(
 				'label'      => esc_html__( 'Blockquote', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-blockquote-block/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/blockquote/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1308,7 +1308,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'blockquote', 'quote box', 'author quote', 'text quote', 'quote', 'content quote', 'text highlighting' ),
 			),
-			'tp-breadcrumbs'             => array(
+			'tp-breadcrumbs'                => array(
 				'label'      => esc_html__( 'Breadcrumbs', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-breadcrumb-bar/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/breadcrumb/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1317,7 +1317,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'breadcrumb', 'breadcrumb navigation', 'breadcrumb trail', 'SEO breadcrumb', 'full-width breadcrumb', 'home icon breadcrumb', 'responsive breadcrumb', 'navigation path' ),
 			),
-			'tp-button'                  => array(
+			'tp-button'                     => array(
 				'label'      => esc_html__( 'Advanced Button', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-advanced-button/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/advance-button/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1326,7 +1326,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Advanced', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'advanced button', 'button', 'CTA button', 'hover-text button', 'icon button', 'call-to-action button', 'button with icon', 'gradient button', 'popup button interactions', 'eye-catching button designs' ),
 			),
-			'tp-button-core'             => array(
+			'tp-button-core'                => array(
 				'label'      => esc_html__( 'Button', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-button/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/wordpress-button/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1335,7 +1335,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'button', 'custom button', 'call-to-action button', 'CTA button', 'icon button', 'image button' ),
 			),
-			'tp-anything-carousel'       => array(
+			'tp-anything-carousel'          => array(
 				'label'      => esc_html__( 'Carousel Anything', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-advanced-carousel-sliders/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/wordpress-advanced-carousel-sliders/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1344,7 +1344,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'carousel anything', 'vertical carousel', 'infinite loop slider', 'multi-column carousel', 'autoplay carousel', 'draggable slider', 'slider', 'autoplay slideshow', 'slideshow', 'mousewheel slider' ),
 			),
-			'tp-carousel-remote'         => array(
+			'tp-carousel-remote'            => array(
 				'label'      => esc_html__( 'Carousel Remote', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-remote-sync/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/wordpress-remote-sync/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1353,7 +1353,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Advanced', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'carousel navigation', 'carousel remote', 'synced carousel', 'remote-control slider', 'remote navigation', 'next/prev controller', 'dot pagination controller', 'switcher remote', 'remote sync' ),
 			),
-			'tp-circle-menu'             => array(
+			'tp-circle-menu'                => array(
 				'label'      => esc_html__( 'Circle Menu', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-circle-menu/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/circle-menu/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1362,7 +1362,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'circle menu', 'bubble menu', 'circular nav', 'circular navigation', 'radial menu', 'toggle menu', 'icon menu' ),
 			),
-			'tp-code-highlighter'        => array(
+			'tp-code-highlighter'           => array(
 				'label'      => esc_html__( 'Code Highlighter', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-source-code-syntax-highlighter/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1371,7 +1371,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'syntax highlighter', 'code highlighter', 'code syntax highlighter', 'highlight code' ),
 			),
-			'tp-countdown'               => array(
+			'tp-countdown'                  => array(
 				'label'      => esc_html__( 'Countdown', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-countdown-timer/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/countdown/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1380,7 +1380,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Advanced', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'countdown timer', 'scarcity countdown', 'evergreen countdown', 'fake-number counter', 'content swap timer', 'FOMO countdown', 'inline countdown', 'marketing countdown timer', 'urgency countdown', 'event countdown', 'offer countdown' ),
 			),
-			'tp-container'               => array(
+			'tp-container'                  => array(
 				'label'      => esc_html__( 'Container', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-container/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/container/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1389,7 +1389,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'container', 'flexbox container', 'grid container', 'full-width container', 'boxed container', 'responsive container', 'sticky container', 'clickable container', 'parallax container', 'video container', 'animated container', 'multi-column container', 'nested container' ),
 			),
-			'tp-cookie-consent'          => array(
+			'tp-cookie-consent'             => array(
 				'label'      => esc_html__( 'Cookie Consent', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-extensions/cookie-consent-for-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-extension/cookie-consent/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1398,7 +1398,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'cookie consent', 'GDPR cookie banner', ' CCPA cookie banner', 'privacy policy banner', 'data protection banner' ),
 			),
-			'tp-coupon-code'             => array(
+			'tp-coupon-code'                => array(
 				'label'      => esc_html__( 'Coupon Code', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-coupon-code/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/coupon-code/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1407,7 +1407,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'coupon code', 'peel coupon', 'scratch coupon', 'slide-out coupon', 'masked link coupon', 'popup coupon', 'redirect coupon', 'discount code', 'promotional coupon', 'discount coupon' ),
 			),
-			'tp-creative-image'          => array(
+			'tp-creative-image'             => array(
 				'label'      => esc_html__( 'Advanced Image', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-advanced-image/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/advanced-image/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1416,7 +1416,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Advanced', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'advanced image', 'creative image', 'scroll reveal image', 'image mask', 'parallax image', 'animated image', 'scrolling image' ),
 			),
-			'tp-cta-banner'              => array(
+			'tp-cta-banner'                 => array(
 				'label'      => esc_html__( 'CTA Banner', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-cta-banner/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/cta-banner/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1425,7 +1425,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'advertisement banner', 'interactive banner', 'hover effects banner', 'parallax ad banner', 'CTA banner', 'promotional banner', 'ad banner', 'image banner', 'marketing banner' ),
 			),
-			'tp-data-table'              => array(
+			'tp-data-table'                 => array(
 				'label'      => esc_html__( 'Data Table', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-data-table/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/wordpress-data-table/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1434,7 +1434,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'table', 'data table', 'sort table', 'search table', 'CSV import table', 'Google Sheet table', 'responsive table' ),
 			),
-			'tp-dark-mode'               => array(
+			'tp-dark-mode'                  => array(
 				'label'      => esc_html__( 'Dark Mode', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-dark-mode-switcher/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/dark-mode/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1443,7 +1443,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'dark mode toggle', 'dark mode button', 'night mode switcher', 'dark theme', 'night theme', 'night mode' ),
 			),
-			'tp-draw-svg'                => array(
+			'tp-draw-svg'                   => array(
 				'label'      => esc_html__( 'Draw SVG', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-draw-animated-svg-icon/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/draw-svg/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1452,7 +1452,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Advanced', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'draw SVG', 'SVG animation', 'custom SVG animation', 'SVG path animation' ),
 			),
-			'tp-dynamic-device'          => array(
+			'tp-dynamic-device'             => array(
 				'label'      => esc_html__( 'Dynamic Device', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-device-mockups/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/wordpress-device-mockups/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1461,7 +1461,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Advanced', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'dynamic device', 'device mockup', 'responsive screen mockup', 'iframe mockup', 'manual scroll device', 'auto-scroll device', 'device slider', 'custom device mockup', 'mockup carousel', 'carousel mockup', 'scrolling device preview', 'live website mockup' ),
 			),
-			'tp-empty-space'             => array(
+			'tp-empty-space'                => array(
 				'label'      => esc_html__( 'Spacer', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-spacer/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/spacer/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1470,7 +1470,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'blank space', 'spacer', 'vertical space', 'empty block', 'adjustable spacer', 'white-space', 'page spacer', 'content gap' ),
 			),
-			'tp-external-form-styler'    => array(
+			'tp-external-form-styler'       => array(
 				'label'      => esc_html__( 'External Form Styler', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-contact-form-stylers/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/wordpress-contact-form-stylers/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1479,7 +1479,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'external form styling', 'form customization', 'form design', 'responsive form design', 'CSS form styling' ),
 			),
-			'tp-expand'                  => array(
+			'tp-expand'                     => array(
 				'label'      => esc_html__( 'Expand', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-unfold-read-more-button/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/wordpress-unfold-read-more-button/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1488,7 +1488,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'expandable content', 'collapsible section', 'unfold section', 'content toggle', 'collapsible panel', 'expand button', 'read more section', 'load more section' ),
 			),
-			'tp-flipbox'                 => array(
+			'tp-flipbox'                    => array(
 				'label'      => esc_html__( 'Flipbox', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-flipbox/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/flipbox/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1497,7 +1497,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'flipbox', 'horizontal flipbox', 'vertical flipbox', 'flipbox carousel', 'flipbox grid', 'interactive flipbox', 'flipbox with button', 'animated flipbox', 'responsive flipbox' ),
 			),
-			'tp-form-block'              => array(
+			'tp-form-block'                 => array(
 				'label'      => esc_html__( 'Form', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/builder/wordpress-form-builder/',
 				'docUrl'     => '',
@@ -1506,7 +1506,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Builder', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'form builder', 'contact form', 'newsletter form', 'free form', 'CAPTCHA form', 'Google reCAPTCHA form', 'Cloudflare Turnstile form', 'email notification form', 'database entry form', 'redirect form', 'Brevo form', 'Mailchimp form', 'GetResponse form', 'ConvertKit form', 'Slack form', 'Discord form', 'WebHook form', 'Drip form' ),
 			),
-			'tp-google-map'              => array(
+			'tp-google-map'                 => array(
 				'label'      => esc_html__( 'Google Map', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-google-maps/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/wordpress-google-maps/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1515,7 +1515,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'google map', 'multiple locations map', 'custom map marker', 'multiple map markers', 'map overlay content', 'map terrain map', 'hybrid map', 'satellite map', 'roadmap' ),
 			),
-			'tp-heading-animation'       => array(
+			'tp-heading-animation'          => array(
 				'label'      => esc_html__( 'Heading Animation', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-heading-animation/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/heading-animation/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1524,7 +1524,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'animated heading', 'text animation', 'heading animation', 'text animation effects', 'typing heading', 'flipping text', 'zoom-in heading', 'underline heading animation', 'slide-in heading', 'bounce letter heading', 'prefix-postfix heading', 'split text animation', 'looping animated title', 'heading highlight animation' ),
 			),
-			'tp-heading'                 => array(
+			'tp-heading'                    => array(
 				'label'      => esc_html__( 'Heading', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-heading/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/wordpress-heading/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1533,7 +1533,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'heading', 'heading text', 'heading block', 'custom heading' ),
 			),
-			'tp-heading-title'           => array(
+			'tp-heading-title'              => array(
 				'label'      => esc_html__( 'Advanced Heading', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-title-block/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/advance-heading/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1542,7 +1542,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Advanced', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'advanced heading', 'styled heading', 'animated heading', 'heading with subtitle', 'subtitle', 'extra title', 'heading separator' ),
 			),
-			'tp-hotspot'                 => array(
+			'tp-hotspot'                    => array(
 				'label'      => esc_html__( 'Hotspot', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-hotspot-pinpoint-image/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/hotspot/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1551,7 +1551,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'hotspot image', 'interactive hotspot', 'image pin tooltip', 'icon hotspot', 'text hotspot', 'hotspot tooltip', 'animated hotspot', 'custom hotspot' ),
 			),
-			'tp-hovercard'               => array(
+			'tp-hovercard'                  => array(
 				'label'      => esc_html__( 'Hover Card', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/hover-card-animations-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/hover-card/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1560,7 +1560,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Advanced', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'hover card', 'interactive card', 'animated hover card', 'custom hover layout', 'responsive hover card', 'customizable card' ),
 			),
-			'tp-icon-box'                => array(
+			'tp-icon-box'                   => array(
 				'label'      => esc_html__( 'Icon', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-icon/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/wordpress-icon/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1569,7 +1569,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'icon', 'custom icon', 'SVG icon', 'font icon', 'icon hover effect' ),
 			),
-			'tp-image'                   => array(
+			'tp-image'                      => array(
 				'label'      => esc_html__( 'Image', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-image/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/wordpress-image/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1578,7 +1578,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'image', 'image block', 'insert image', 'custom image' ),
 			),
-			'tp-infobox'                 => array(
+			'tp-infobox'                    => array(
 				'label'      => esc_html__( 'Infobox', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-infobox/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/infobox/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1587,7 +1587,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'infobox', 'infobox layout', 'infobox carousel', 'infobox listing', 'animated info box', 'svg infobox', 'linked infobox', 'icon infobox', 'image infobox', 'responsive infobox', 'infobox button' ),
 			),
-			'tp-interactive-circle-info' => array(
+			'tp-interactive-circle-info'    => array(
 				'label'      => esc_html__( 'Interactive Circle Info', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-interactive-circle-infographic/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/interactive-circle-info/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1596,7 +1596,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Tabbed', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'interactive circle', 'circle infographic', 'interactive circle info', 'circular CTA', 'circle navigation' ),
 			),
-			'tp-login-register'          => array(
+			'tp-login-register'             => array(
 				'label'      => __( 'Login & Signup', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-login-form/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/wordpress-login-and-registration-form/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1605,7 +1605,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Advanced', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'login form', 'registration form', 'signup form', 'wp login form', 'wp registration form', 'login register form', 'social login', 'password reset', 'login redirect', 'recaptcha signup', 'facebook login', 'google login', 'mailchimp subscribe', 'user registration form', 'user login form' ),
 			),
-			'tp-lottiefiles'             => array(
+			'tp-lottiefiles'                => array(
 				'label'      => esc_html__( 'LottieFiles Animation', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-lottiefiles-animations/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/lottie-animations-nexter-blocks/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1614,7 +1614,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'Lottie animation', 'Lottie autoplay', 'Lottie hover animation', 'Lottie scroll animation', 'Lottie parallax effect' ),
 			),
-			'tp-mailchimp'               => array(
+			'tp-mailchimp'                  => array(
 				'label'      => esc_html__( 'Mailchimp', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-mailchimp-form/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1623,7 +1623,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'Mailchimp signup form', 'email opt-in form', 'newsletter subscription form', 'GDPR-ready form', 'double opt-in signup', 'lead capture form', 'subscription form', 'email marketing form' ),
 			),
-			'tp-media-listing'           => array(
+			'tp-media-listing'              => array(
 				'label'      => esc_html__( 'Media Listing', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/listing/wordpress-image-gallery/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1632,7 +1632,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Listing', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'gallery listing', 'media listing', 'image gallery', 'video gallery', 'grid gallery', 'masonry gallery', 'metro gallery', 'carousel gallery', 'filterable gallery', 'repeater gallery' ),
 			),
-			'tp-messagebox'              => array(
+			'tp-messagebox'                 => array(
 				'label'      => esc_html__( 'Message box', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-message-box/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/message-box/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1641,7 +1641,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'message box', 'alert box', 'notification box', 'dismissible message', 'closeable alert', 'CTA notification', 'warning message', 'user alert', 'pop-up message' ),
 			),
-			'tp-mobile-menu'             => array(
+			'tp-mobile-menu'                => array(
 				'label'      => esc_html__( 'Mobile Menu', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/builder/wordpress-mobile-menu/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1650,7 +1650,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Builder', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'mobile menu', 'off-canvas menu', 'swiper menu', 'split mobile menu', 'fixed bottom menu', 'sticky mobile nav', 'extra toggle bar', 'slide-out menu' ),
 			),
-			'tp-mouse-cursor'            => array(
+			'tp-mouse-cursor'               => array(
 				'label'      => esc_html__( 'Mouse Cursor', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-custom-cursors/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/mouse-cursor/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1659,7 +1659,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'custom cursor', 'mouse cursor', 'mouse pointer', 'follow image cursor', 'follow text cursor', 'follow circle cursor', 'blend cursor', 'cursor effects', 'custom pointer', 'animated mouse pointer' ),
 			),
-			'tp-navigation-builder'      => array(
+			'tp-navigation-builder'         => array(
 				'label'      => esc_html__( 'Navigation Menu', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/builder/wordpress-navigation-menu/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1668,7 +1668,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Builder', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'navigation menu', 'horizontal menu', 'vertical menu', 'mega menu', 'mobile navigation', 'toggle menu', 'menu hover effect', 'repeater menu', 'responsive menu', 'swiper menu', 'hamburger menu', 'dropdown menu', 'custom menu', 'mobile-friendly menu' ),
 			),
-			'tp-number-counter'          => array(
+			'tp-number-counter'             => array(
 				'label'      => esc_html__( 'Number Counter', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-number-counter/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/number-counter/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1677,7 +1677,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'number counter', 'animated counter', 'milestone counter', 'counter block', 'number animation', 'statistics counter', 'counter animation', 'count-up block', 'KPI counter', 'live counter' ),
 			),
-			'tp-popup-builder'           => array(
+			'tp-popup-builder'              => array(
 				'label'      => esc_html__( 'Popup Builder', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/builder/wordpress-popup-builder/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1686,7 +1686,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Builder', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'popup', 'popup builder', 'modal popup', 'off-canvas popup', 'slide popup', 'corner popup', 'exit-intent popup', 'page scroll popup', 'timed popup' ),
 			),
-			'tp-post-author'             => array(
+			'tp-post-author'                => array(
 				'label'      => esc_html__( 'Post Author', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/builder/wordpress-post-author-box/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1695,7 +1695,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Builder', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'post author box', 'author bio', 'author information', 'post author profile', 'blog author details', 'author image', 'author name', 'author social links', 'author details', 'customized author box', 'author info', 'blog post author', 'author box' ),
 			),
-			'tp-post-comment'            => array(
+			'tp-post-comment'               => array(
 				'label'      => esc_html__( 'Post Comments', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/builder/wordpress-post-comment-form/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1704,7 +1704,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Builder', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'post comment', 'comment section', 'blog comments', 'user feedback', 'comment form' ),
 			),
-			'tp-post-content'            => array(
+			'tp-post-content'               => array(
 				'label'      => esc_html__( 'Post Content', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/builder/wordpress-post-content/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1713,7 +1713,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Builder', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'post content', 'blog content', 'dynamic post content', 'post excerpt' ),
 			),
-			'tp-post-image'              => array(
+			'tp-post-image'                 => array(
 				'label'      => esc_html__( 'Post Image', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/builder/wordpress-post-featured-image/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1722,7 +1722,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Builder', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'post featured image', 'blog featured image', 'featured image', 'dynamic post image', 'post thumbnail' ),
 			),
-			'tp-post-listing'            => array(
+			'tp-post-listing'               => array(
 				'label'      => esc_html__( 'Post Listing', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/listing/wordpress-post-listing/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1731,7 +1731,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Listing', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'blog listing', 'post listing', 'post grid', 'masonry blog', 'metro blog layout', 'post carousel', 'post filter', 'load more posts', 'post pagination', 'lazy load posts', 'order posts' ),
 			),
-			'tp-post-meta'               => array(
+			'tp-post-meta'                  => array(
 				'label'      => esc_html__( 'Post Meta Info', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/builder/wordpress-post-meta-info/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1740,7 +1740,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Builder', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'post meta', 'meta data', 'post meta information', 'date meta', 'author name meta', 'taxonomy meta', 'comment count meta', 'post metadata' ),
 			),
-			'tp-post-navigation'         => array(
+			'tp-post-navigation'            => array(
 				'label'      => esc_html__( 'Post Navigation', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/builder/wordpress-post-navigation/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1749,7 +1749,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Builder', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'post navigation', 'blog post nav', 'prev next buttons', 'post prev next', 'blog post navigation', 'next post button', 'previous post button', 'blog navigation buttons' ),
 			),
-			'tp-post-title'              => array(
+			'tp-post-title'                 => array(
 				'label'      => esc_html__( 'Post Title', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/builder/wordpress-post-title/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1758,7 +1758,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Builder', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'post title', 'dynamic title', 'post heading', 'blog title' ),
 			),
-			'tp-pricing-list'            => array(
+			'tp-pricing-list'               => array(
 				'label'      => esc_html__( 'Pricing List', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-pricing-list/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/pricing-list/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1767,7 +1767,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'pricing list', 'menu price list', 'modern pricing list', 'food menu', 'menu list', 'flip-box pricing' ),
 			),
-			'tp-pricing-table'           => array(
+			'tp-pricing-table'              => array(
 				'label'      => esc_html__( 'Pricing Table', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-pricing-table/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/pricing-table/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1776,7 +1776,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'pricing table', 'pricing plan comparison', 'pricing comparison', 'responsive pricing table', 'highlighted pricing' ),
 			),
-			'tp-preloader'               => array(
+			'tp-preloader'                  => array(
 				'label'      => esc_html__( 'Pre Loader', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-preloader-animation-and-page-transitions/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/wordpress-preloader-animation-and-page-transitions/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1785,7 +1785,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'preloader', 'page loader', 'page loader animation', 'Lottie preloader', 'image preloader', 'icon preloader', 'text preloader', 'progress bar preloader', 'multiple preloaders', 'page transition', 'custom preloader', 'loading animations' ),
 			),
-			'tp-pro-paragraph'           => array(
+			'tp-pro-paragraph'              => array(
 				'label'      => esc_html__( 'Paragraph', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-pro-paragraph/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/wordpress-pro-paragraph/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1794,7 +1794,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'paragraph', 'styled paragraph', 'advanced paragraph' ),
 			),
-			'tp-process-steps'           => array(
+			'tp-process-steps'              => array(
 				'label'      => esc_html__( 'Process Steps', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-process-steps/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/process-steps/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1803,7 +1803,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'process steps', 'step-by-step flow', 'horizontal steps', 'vertical steps', 'numbered steps', 'icon steps', 'image steps', 'Lottie steps', 'interactive process steps', 'custom process steps' ),
 			),
-			'tp-product-listing'         => array(
+			'tp-product-listing'            => array(
 				'label'      => esc_html__( 'Product Listing', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/listing/wordpress-product-listing/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1812,7 +1812,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Listing', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'product listing', 'WooCommerce products', 'product grid', 'product carousel', 'product metro style', 'product masonry style', 'product filtering', 'product pagination', 'load-more products' ),
 			),
-			'tp-progress-bar'            => array(
+			'tp-progress-bar'               => array(
 				'label'      => esc_html__( 'Progress Bar', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-progress-bar/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/progress-bar/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1821,7 +1821,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'progress bar', 'circular progress', 'circle progress bar', 'linear progress bar', 'animated progress bar', 'percentage counter', 'progress indicator', 'skill meter', 'percentage progress indicator', 'pie progress', 'bar chart progress' ),
 			),
-			'tp-progress-tracker'        => array(
+			'tp-progress-tracker'           => array(
 				'label'      => esc_html__( 'Progress Tracker', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-reading-scroll-progress-bar/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/progress-tracker/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1830,7 +1830,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'reading progress tracker', 'reading progress bar', 'scroll progress bar', 'reading indicator', 'page scroll meter', 'content scroll indicator', 'reading time bar', 'reading-meter' ),
 			),
-			'tp-repeater-block'          => array(
+			'tp-repeater-block'             => array(
 				'label'      => esc_html__( 'Repeater', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/listing/wordpress-repeater/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/display-dynamic-repeater-field-data-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1839,7 +1839,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Listing', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'repeater field', 'dynamic repeater', 'custom field listing', 'ACF repeater', 'JetEngine repeater', 'SCF repeater', 'repeater block' ),
 			),
-			'tp-site-logo'               => array(
+			'tp-site-logo'                  => array(
 				'label'      => esc_html__( 'Site Logo', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/builder/wordpress-site-logo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1848,7 +1848,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Builder', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'site logo', 'site logo uploader', 'custom logo', 'sticky header logo', 'logo change on hover', 'interactive logo', 'custom logo link', 'dual logo' ),
 			),
-			'tp-stylist-list'            => array(
+			'tp-stylist-list'               => array(
 				'label'      => esc_html__( 'Stylish List', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-stylish-list/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/stylist-list/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1857,7 +1857,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'stylish list', 'icon list', 'stylish icon list', 'vertical icon list', 'horizontal icon list', 'interactive icon list', 'tooltip icon list', 'hover background list', 'pin hint list', 'read more list' ),
 			),
-			'tp-scroll-navigation'       => array(
+			'tp-scroll-navigation'          => array(
 				'label'      => esc_html__( 'Scroll Navigation', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-one-page-scroll-navigation/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/scroll-navigation/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1866,7 +1866,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'scroll navigation', 'one page navigation', 'single page scrolling', 'section-based navigation', 'smooth scroll navigation' ),
 			),
-			'tp-scroll-sequence'         => array(
+			'tp-scroll-sequence'            => array(
 				'label'      => esc_html__( 'Scroll Sequence', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-image-scroll-sequence/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/scroll-sequence/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1875,7 +1875,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'scroll animation', 'scroll sequence', 'image gallery animation', 'dynamic scroll effects', 'interactive image sequences', 'image sequence animation', 'sequence scrolling' ),
 			),
-			'tp-search-bar'              => array(
+			'tp-search-bar'                 => array(
 				'label'      => esc_html__( 'Search Bar', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/builder/wordpress-ajax-search-bar/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/search-bar/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1884,7 +1884,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'ajax search bar', 'live search bar', 'ajax live search', 'search autocomplete', 'taxonomy search', 'cpt search', 'product search', 'advanced search', 'real-time search', 'instant search', 'custom post type search', 'search suggestions', 'site search', 'custom field search' ),
 			),
-			'tp-social-icons'            => array(
+			'tp-social-icons'               => array(
 				'label'      => esc_html__( 'Social Icon', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-social-icons/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/social-icon/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1893,7 +1893,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'social icons', 'tooltip social icon', 'animated social icon', 'custom social links', 'vertical icon layout', 'horizontal icon layout' ),
 			),
-			'tp-social-embed'            => array(
+			'tp-social-embed'               => array(
 				'label'      => esc_html__( 'Social Embed', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-social-embed/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1902,7 +1902,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Social', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'social media embed', 'facebook embed', 'X (twitter) embed', 'instagram embed', 'youtube embed', 'vimeo embed', 'google maps embed', 'social feed', 'facebook comments', 'facebook post', 'facebook vVideo', 'facebook page', 'facebook like button', 'twitter profile', 'instagram reels', 'youtube playlist', 'google maps', 'vimeo video', 'tweets', 'retweet button', 'twitter follow button', 'twitter likes timeline' ),
 			),
-			'tp-social-feed'             => array(
+			'tp-social-feed'                => array(
 				'label'      => esc_html__( 'Social Feed', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-social-feed/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1911,7 +1911,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Social', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'social feed', 'live social feed', 'instagram feed', 'facebook feed', 'X (twitter) feed', 'youtube feed', 'vimeo feed', 'multi-platform social feed', 'social feed carousel', 'masonry social feed', 'grid social feed', 'social media wall' ),
 			),
-			'tp-social-sharing'          => array(
+			'tp-social-sharing'             => array(
 				'label'      => esc_html__( 'Social Sharing', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-social-sharing-icons/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/social-sharing/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1920,7 +1920,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Advanced', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'social sharing', 'share buttons', 'share counter', 'social share toggle', 'horizontal social share', 'vertical social share', 'fake share count' ),
 			),
-			'tp-social-reviews'          => array(
+			'tp-social-reviews'             => array(
 				'label'      => esc_html__( 'Social Reviews', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-social-reviews/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1929,7 +1929,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Social', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'social reviews', 'facebook reviews', 'google reviews', 'manual reviews', 'review badge', 'review carousel', 'review grid layout', 'facebook badge', 'google badge', 'social proof block', 'customer reviews', 'user reviews', 'social validation' ),
 			),
-			'tp-spline-3d-viewer'        => array(
+			'tp-spline-3d-viewer'           => array(
 				'label'      => esc_html__( 'Spline 3D Viewer', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-spline-3d-viewer/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/spline-3d-viewer/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1938,7 +1938,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( '3D viewer', 'interactive 3D objects', 'Spline 3D viewer', 'embedded 3D model', '3D embed', '3D object viewer', 'web-3D model', '3D model embed', 'responsive 3D model' ),
 			),
-			'tp-smooth-scroll'           => array(
+			'tp-smooth-scroll'              => array(
 				'label'      => esc_html__( 'Smooth Scroll', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-smooth-scroll/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/smooth-scroll/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1947,7 +1947,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'smooth scroll', 'smooth scroll effect', 'smooth scrolling', 'page smooth scroll', 'scroll navigation', 'infinite scroll', 'scrolling effects', 'scrolling animation' ),
 			),
-			'tp-switcher'                => array(
+			'tp-switcher'                   => array(
 				'label'      => esc_html__( 'Switcher', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-content-switcher/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/wordpress-content-switcher/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1956,7 +1956,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Tabbed', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'switcher', 'content toggle', 'dual content switch', 'dual content', 'comparison toggle', 'plan switcher' ),
 			),
-			'tp-table-content'           => array(
+			'tp-table-content'              => array(
 				'label'      => esc_html__( 'Table of Contents', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-table-of-contents/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/table-of-content/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1965,7 +1965,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'table of contents', 'TOC', 'collapsible table', 'sticky table of contents', 'collapsible TOC', 'sticky TOC', 'smooth-scroll TOC', 'fixed table of contents', 'article navigation', 'content outline' ),
 			),
-			'tp-tabs-tours'              => array(
+			'tp-tabs-tours'                 => array(
 				'label'      => esc_html__( 'Tabs Tours', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-tab-content/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/wordpress-tab-content/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -1974,7 +1974,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Tabbed', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'tabs block', 'tabs tours', 'content tabs', 'tab navigation', 'tab layout', 'vertical tab', 'horizontal tab' ),
 			),
-			'tp-dynamic-category'        => array(
+			'tp-dynamic-category'           => array(
 				'label'      => esc_html__( 'Taxonomy Listing', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/builder/wordpress-taxonomy-listing/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1983,7 +1983,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Listing', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'dynamic category', 'dynamic tags', 'dynamic taxonomy', 'dynamic term', 'dynamic category grid', 'dynamic product category', 'dynamic post category', 'dynamic CPT category', 'dynamic WooCommerce category', 'dynamic product tags' ),
 			),
-			'tp-team-listing'            => array(
+			'tp-team-listing'               => array(
 				'label'      => esc_html__( 'Team Member', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/listing/wordpress-team-members/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -1992,7 +1992,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Listing', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'team member listing', 'team listing', 'team profile', 'team carousel', 'team grid', 'team masonry', 'team profile filter', 'team bio' ),
 			),
-			'tp-testimonials'            => array(
+			'tp-testimonials'               => array(
 				'label'      => esc_html__( 'Testimonials', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/listing/wordpress-testimonial-reviews/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -2001,7 +2001,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Listing', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'testimonial', 'client review', 'testimonial carousel', 'review grid', 'masonry testimonials', 'testimonial grid', 'customer feedback', 'client testimonials' ),
 			),
-			'tp-timeline'                => array(
+			'tp-timeline'                   => array(
 				'label'      => esc_html__( 'Timeline', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-timeline/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/timeline/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2010,7 +2010,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'timeline', 'event timeline', 'milestone timeline', 'vertical timeline', 'masonry timeline', 'responsive timeline' ),
 			),
-			'tp-video'                   => array(
+			'tp-video'                      => array(
 				'label'      => esc_html__( 'Video', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://nexterwp.com/nexter-blocks/blocks/wordpress-video-player/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/help/nexter-blocks/video/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2019,7 +2019,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Essential', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'video embed', 'video player', 'YouTube embed', 'Vimeo video', 'self-hosted video', 'video popup', 'responsive video player', 'video embedding' ),
 			),
-			'tp-search-filter'           => array(
+			'tp-search-filter'              => array(
 				'label'      => esc_html__( 'Search Filter', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/shop-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => '',
@@ -2028,7 +2028,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'Creative', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'search', 'filter', 'wp filter', 'wp' ),
 			),
-			'tp-single-product-pricing'  => array(
+			'tp-single-product-pricing'     => array(
 				'label'      => esc_html__( 'Single Product Pricing', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/product/air-jordan-1-high-og/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-product-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2037,7 +2037,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'product price', ' regular price', 'sale price' ),
 			),
-			'tp-single-product-meta'     => array(
+			'tp-single-product-meta'        => array(
 				'label'      => esc_html__( 'Single Product Meta', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/product/air-jordan-1-high-og/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-product-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2046,7 +2046,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'product attribute', 'product meta', ' product category', 'product tag' ),
 			),
-			'tp-single-product-stock'    => array(
+			'tp-single-product-stock'       => array(
 				'label'      => esc_html__( 'Single Product Stock', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/product/air-jordan-12-cream-gs/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-product-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2055,7 +2055,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'product stock', 'inventory status', 'stock status' ),
 			),
-			'tp-single-product-image'    => array(
+			'tp-single-product-image'       => array(
 				'label'      => esc_html__( 'Single Product Image', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/product/air-jordan-12-cream-gs/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-product-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2064,7 +2064,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'product image', 'product image gallery', ' woocommerce image', 'product photo gallery', 'product photo' ),
 			),
-			'tp-single-product-rating'   => array(
+			'tp-single-product-rating'      => array(
 				'label'      => esc_html__( 'Single Product Rating', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/product/air-jordan-1-high-og/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-product-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2073,7 +2073,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'product rating', 'star rating', 'customer rating', 'rating badge' ),
 			),
-			'tp-product-add-to-cart'     => array(
+			'tp-product-add-to-cart'        => array(
 				'label'      => esc_html__( 'Product Add to Cart', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/product/air-jordan-1-high-og/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-product-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2082,7 +2082,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'add to cart', 'add to cart button', ' buy now button', 'add to basket', 'add item to cart', ' add product' ),
 			),
-			'tp-single-product-review'   => array(
+			'tp-single-product-review'      => array(
 				'label'      => esc_html__( 'Single Product Review', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/product/air-jordan-1-high-og/#product-reviews?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-product-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2091,7 +2091,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'single product review', 'product review' ),
 			),
-			'tp-single-product-tab'      => array(
+			'tp-single-product-tab'         => array(
 				'label'      => esc_html__( 'Single Product tab', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/product/air-slide-1/#product-tabs?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-product-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2100,7 +2100,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'product tabs', 'description tab', 'reviews tab', 'additional information tab', 'single product tabs', ' product information tabs', ' woocommerce tabs' ),
 			),
-			'tp-cart-table'              => array(
+			'tp-cart-table'                 => array(
 				'label'      => esc_html__( 'Cart Table', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/cart-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-cart-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2109,7 +2109,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'cart table', 'shopping cart table', 'cart items list', 'cart summary table' ),
 			),
-			'tp-cart-total'              => array(
+			'tp-cart-total'                 => array(
 				'label'      => esc_html__( 'Cart Total', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/cart-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-cart-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2118,7 +2118,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'cart total', 'cart subtotal', 'order total' ),
 			),
-			'tp-checkout-login'          => array(
+			'tp-checkout-login'             => array(
 				'label'      => esc_html__( 'Checkout Login', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/checkout-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-checkout-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2127,7 +2127,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'checkout login form', 'login at checkout', 'returning customer login' ),
 			),
-			'tp-billing-address'         => array(
+			'tp-billing-address'            => array(
 				'label'      => esc_html__( 'Billing Address', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/checkout-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-checkout-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2136,7 +2136,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'billing address', ' billing address form', 'billing info' ),
 			),
-			'tp-shipping-address'        => array(
+			'tp-shipping-address'           => array(
 				'label'      => esc_html__( 'Shipping Address', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/checkout-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-checkout-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2145,7 +2145,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'shipping address', 'delivery address', 'shipping address form', 'shipping info' ),
 			),
-			'tp-additional-information'  => array(
+			'tp-additional-information'     => array(
 				'label'      => esc_html__( 'Additional Information', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/checkout-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-checkout-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2154,7 +2154,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'additional information field', 'order notes field, checkout extra notes', 'special instructions field' ),
 			),
-			'tp-apply-coupon'            => array(
+			'tp-apply-coupon'               => array(
 				'label'      => esc_html__( 'Apply Coupon', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/checkout-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-checkout-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2163,7 +2163,16 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'apply coupon', 'coupon code field', 'enter discount code', 'coupon discount apply', 'coupon code input' ),
 			),
-			'tp-payment-method'          => array(
+			'tp-free-shipping-progress-bar' => array(
+				'label'      => esc_html__( 'Free Shipping Progress Bar', 'the-plus-addons-for-block-editor' ),
+				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/cart-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-cart-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
+				'videoUrl'   => '',
+				'tag'        => 'pro',
+				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
+				'keyword'    => array( 'free shipping progress bar', 'free shipping threshold', 'shipping progress', 'cart shipping bar' ),
+			),
+			'tp-payment-method'             => array(
 				'label'      => esc_html__( 'Payment Method', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/checkout-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-checkout-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2172,7 +2181,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'payment method', 'payment options', 'select payment option', 'checkout payment choice' ),
 			),
-			'tp-order-review'            => array(
+			'tp-order-review'               => array(
 				'label'      => esc_html__( 'Order Review', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/checkout-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-checkout-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2181,7 +2190,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'order review', 'order summary', 'order details', 'checkout order overview', 'purchase summary' ),
 			),
-			'tp-thank-you-address'       => array(
+			'tp-thank-you-address'          => array(
 				'label'      => esc_html__( 'Thank You Address', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/thank-you-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-thank-you-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2190,7 +2199,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'address details', 'shipping details', 'billing details', 'shipping summary', 'billing summary' ),
 			),
-			'tp-order-confirmation'      => array(
+			'tp-order-confirmation'         => array(
 				'label'      => esc_html__( 'Order Confirmation', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/thank-you-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-thank-you-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2199,7 +2208,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'order confirmation', 'purchase summary', ' order details' ),
 			),
-			'tp-order-payment'           => array(
+			'tp-order-payment'              => array(
 				'label'      => esc_html__( 'Order Payment', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/thank-you-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-thank-you-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2208,7 +2217,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'order payment', 'payment confirmation' ),
 			),
-			'tp-thank-you-order-details' => array(
+			'tp-thank-you-order-details'    => array(
 				'label'      => esc_html__( 'Thank You Order Details', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/thank-you-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/build-a-woocommerce-thank-you-page-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2217,7 +2226,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'order details', 'order summary', ' purchase details', 'order received details' ),
 			),
-			'tp-my-account'              => array(
+			'tp-my-account'                 => array(
 				'label'      => esc_html__( 'My Account', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/my-account-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/add-a-woocommerce-my-account-block-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2226,7 +2235,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'my account', 'account dashboard', 'Woo my account', 'woocommerce my account', 'customer profile', 'customer account' ),
 			),
-			'tp-product-compare'         => array(
+			'tp-product-compare'            => array(
 				'label'      => esc_html__( 'Product Compare', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/shop-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/add-a-woocommerce-product-compare-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2235,7 +2244,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'product compare', 'compare products', 'product comparison', 'product compare list' ),
 			),
-			'tp-product-quick-view'      => array(
+			'tp-product-quick-view'         => array(
 				'label'      => esc_html__( 'Product Quick View', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/shop-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/add-woocommerce-product-quick-view-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2244,7 +2253,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'product quick view', 'quick view modal', 'product quick view modal' ),
 			),
-			'tp-product-wishlist'        => array(
+			'tp-product-wishlist'           => array(
 				'label'      => esc_html__( 'Product Wishlist', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/shop-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/add-a-woocommerce-product-wishlist-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
@@ -2253,7 +2262,7 @@ class Tpgb_Gutenberg_Settings_Options {
 				'block_cate' => esc_html__( 'WooCommerce', 'the-plus-addons-for-block-editor' ),
 				'keyword'    => array( 'product wishlist', 'wishlist list', 'product wishlist list' ),
 			),
-			'tp-mini-cart'               => array(
+			'tp-mini-cart'                  => array(
 				'label'      => esc_html__( 'Mini Cart', 'the-plus-addons-for-block-editor' ),
 				'demoUrl'    => 'https://gtemplates.wdesignkit.com/nexterdemos/shop-page-demo/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',
 				'docUrl'     => 'https://nexterwp.com/docs/add-a-woocommerce-mini-cart-in-wordpress/?utm_source=wpbackend&utm_medium=blocks&utm_campaign=nextersettings',

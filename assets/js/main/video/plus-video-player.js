@@ -9,8 +9,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
 function tpvideoInit(doc){
 	if (doc.querySelectorAll('iframe').length) {
-		doc.addEventListener('DOMContentLoaded', initFluidVids(doc));
-		document.body.addEventListener('post-load', initFluidVids(doc));
+		doc.addEventListener('DOMContentLoaded', function() { initFluidVids(doc); });
+		document.body.addEventListener('post-load', function() { initFluidVids(doc); });
 	}
 
 	document.addEventListener("ajaxComplete", function() {
@@ -55,11 +55,22 @@ function playVideo(element) {
 	});
 	if (lazyload) {
 		var iframe = document.createElement("iframe"),
-			videoData = lazyload.dataset;
+			videoData = lazyload.dataset,
+			allowedAttrs = ["src", "class", "title", "allow", "allowfullscreen", "frameborder", "scrolling", "sandbox", "width", "height"];
 
-		for (var key in videoData) {
-			iframe.setAttribute(key, videoData[key]);
-		}
+		// Only copy known-safe attributes; never let markup choose arbitrary attributes (onload, srcdoc...).
+		allowedAttrs.forEach(function(key) {
+			if (!Object.prototype.hasOwnProperty.call(videoData, key)) { return; }
+			var val = videoData[key];
+			if (key === "src") {
+				var parsed;
+				try { parsed = new URL(val, window.location.href); } catch (e) { return; }
+				var hosts = ["www.youtube.com", "www.youtube-nocookie.com", "youtube.com", "youtube-nocookie.com", "player.vimeo.com"];
+				if (parsed.protocol !== "https:" || hosts.indexOf(parsed.hostname) === -1) { return; }
+				val = parsed.href;
+			}
+			iframe.setAttribute(key, val);
+		});
 		lazyload.parentNode.insertBefore(iframe, lazyload.nextSibling);
 	}
 	if (video) {

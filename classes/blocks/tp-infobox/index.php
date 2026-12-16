@@ -103,7 +103,7 @@ function tpgb_tp_infobox_render_callback( $attributes, $content ) { // phpcs:ign
 			)
 		);
 	} elseif ( ! empty( $image_name['url'] ) ) {
-		$img_src = '<img src="' . esc_url( $image_name['url'] ) . '" class="service-icon tpgb-trans-linear" alt=' . $alt_text . ' />';
+		$img_src = '<img src="' . esc_url( $image_name['url'] ) . '" class="service-icon tpgb-trans-linear" alt="' . $alt_text . '" />';
 	}
 	if ( class_exists( 'Tpgbp_Pro_Blocks_Helper' ) ) {
 		$i_box_link = ( isset( $attributes['IBoxLink']['dynamic'] ) ) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url( $attributes['IBoxLink'] ) : ( ! empty( $attributes['IBoxLink']['url'] ) ? $attributes['IBoxLink']['url'] : '' );

@@ -63,11 +63,11 @@ function tpgb_tp_number_counter_render_callback( $attributes, $content ) { // ph
 	} elseif ( ! empty( $imagestore['url'] ) ) {
 
 		$img_url = ( isset( $imagestore['dynamic'] ) && class_exists( 'Tpgbp_Pro_Blocks_Helper' ) ) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url( $imagestore ) : $imagestore['url'];
-		$img_src = '<img class="counter-icon-image" src=' . esc_url( $img_url ) . ' alt="' . $alt_text . '"/>';
+		$img_src = '<img class="counter-icon-image" src="' . esc_url( $img_url ) . '" alt="' . $alt_text . '"/>';
 	} elseif ( ! is_array( $imagestore ) ) {
-		$img_src = '<img class="counter-icon-image" src=' . esc_url( $imagestore ) . ' alt="' . $alt_text . '"/>';
+		$img_src = '<img class="counter-icon-image" src="' . esc_url( $imagestore ) . '" alt="' . $alt_text . '"/>';
 	} else {
-		$img_src = '<img class="counter-icon-image" src=' . esc_url( TPGB_ASSETS_URL . 'assets/images/tpgb-placeholder.jpg' ) . ' alt="' . $alt_text . '"/>';
+		$img_src = '<img class="counter-icon-image" src="' . esc_url( TPGB_ASSETS_URL . 'assets/images/tpgb-placeholder.jpg' ) . '" alt="' . $alt_text . '"/>';
 	}
 
 	$v_center = '';

@@ -230,7 +230,7 @@ function tpgb_tp_post_listing_render_callback( $attributes ) {
 			$output .= '</div>';
 
 		if ( 'pagination' === $post_lodop && 'carousel' !== $layout ) {
-			$output .= tpgb_pagination( $query->max_num_pages, '2' );
+			$output .= tpgb_pagination( tpgb_post_listing_max_pages( $query, $attributes ), '2', tpgb_post_listing_page_var( $attributes ) );
 		}
 		$output .= '</div>';
 	}
@@ -247,6 +247,7 @@ function tpgb_tp_post_listing() {
 
 	if ( method_exists( 'Tpgb_Blocks_Global_Options', 'merge_options_json' ) ) {
 		$block_data = Tpgb_Blocks_Global_Options::merge_options_json( __DIR__, 'tpgb_tp_post_listing_render_callback', true, false, true, true );
+
 		/*
 		 * B12-1: register_block_type() reads the snake_case 'api_version'; block.json
 		 * declares camelCase 'apiVersion', which only register_block_type_from_metadata()
@@ -269,6 +270,7 @@ add_action( 'init', 'tpgb_tp_post_listing' );
  * @return mixed The result.
  */
 function tpgb_post_query( $attr ) {
+	$page_var = tpgb_post_listing_page_var( $attr );
 
 	$include_posts = ( $attr['includePosts'] ) ? explode( ',', $attr['includePosts'] ) : '';
 	$exclude_posts = ( $attr['excludePosts'] ) ? explode( ',', $attr['excludePosts'] ) : '';
@@ -285,7 +287,10 @@ function tpgb_post_query( $attr ) {
 	);
 
 	global $paged;
-	if ( get_query_var( 'paged' ) ) {
+	if ( '' !== $page_var ) {
+		// Own page variable: the main query's /page/N/ would 404 when its posts per page differs.
+		$paged = isset( $_GET[ $page_var ] ) ? max( 1, absint( $_GET[ $page_var ] ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.WP.GlobalVariablesOverride.Prohibited
+	} elseif ( get_query_var( 'paged' ) ) {
 		$paged = get_query_var( 'paged' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 	} elseif ( get_query_var( 'page' ) ) {
 		$paged = get_query_var( 'page' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
@@ -445,14 +450,64 @@ function tpgb_post_query( $attr ) {
 	return $query_args;
 }
 
+if ( ! function_exists( 'tpgb_post_listing_page_var' ) ) {
+	/**
+	 * Query variable used to paginate a Post Listing on archive, blog and search views.
+	 *
+	 * WordPress 404s /page/N/ when the main query (Settings > Reading posts per page) has no
+	 * page N, so when the block shows a different number of posts it paginates with its own
+	 * variable. Returns an empty string when /page/N/ is safe to keep.
+	 *
+	 * @param array $attributes Block attributes.
+	 * @return string Query variable name or empty string.
+	 */
+	function tpgb_post_listing_page_var( $attributes ) {
+		if ( empty( $attributes['block_id'] ) || ! ( is_archive() || is_home() || is_search() ) ) {
+			return '';
+		}
+		$per_page = ! empty( $attributes['displayPosts'] ) ? absint( $attributes['displayPosts'] ) : 0;
+		if ( ! $per_page || (int) get_option( 'posts_per_page' ) === $per_page ) {
+			return '';
+		}
+		return 'tpgb-page-' . sanitize_key( $attributes['block_id'] );
+	}
+}
+
+if ( ! function_exists( 'tpgb_post_listing_max_pages' ) ) {
+	/**
+	 * Number of pagination pages for a Post Listing query.
+	 *
+	 * WordPress counts found_posts without the offset, so max_num_pages includes
+	 * the offset posts and the last page comes up empty. Remove the offset from
+	 * the total before dividing by the posts per page.
+	 *
+	 * @param WP_Query $query      The block query.
+	 * @param array    $attributes Block attributes.
+	 * @return int Number of pages.
+	 */
+	function tpgb_post_listing_max_pages( $query, $attributes ) {
+		$offset   = ! empty( $attributes['offsetPosts'] ) ? absint( $attributes['offsetPosts'] ) : 0;
+		$per_page = ! empty( $attributes['displayPosts'] ) ? absint( $attributes['displayPosts'] ) : 0;
+
+		if ( ! $offset || ! $per_page ) {
+			return (int) $query->max_num_pages;
+		}
+
+		$total = max( 0, (int) $query->found_posts - $offset );
+
+		return (int) ceil( $total / $per_page );
+	}
+}
+
 /**
  * Tpgb pagination.
  *
  * @param string $pages The pages.
  * @param int    $range The range.
+ * @param string $page_var Own query variable for page links; empty keeps /page/N/.
  * @return mixed The result.
  */
-function tpgb_pagination( $pages = '', $range = 2 ) {
+function tpgb_pagination( $pages = '', $range = 2, $page_var = '' ) {
 	$showitems = ( $range * 2 ) + 1;
 
 	global $paged;
@@ -477,17 +532,34 @@ function tpgb_pagination( $pages = '', $range = 2 ) {
 
 	if ( 1 !== $pages ) {
 		$paginate = '<div class="tpgb-pagination">';
-		if ( get_previous_posts_link() ) {
+		$page_url = static function ( $n ) use ( $page_var ) {
+			$base = get_pagenum_link( 1 );
+			return ( $n > 1 ) ? add_query_arg( $page_var, $n, $base ) : remove_query_arg( $page_var, $base );
+		};
+
+		if ( '' !== $page_var ) {
+			if ( $paged > 1 ) {
+				$paginate .= '<div class="paginate-prev"><a href="' . esc_url( $page_url( $paged - 1 ) ) . '"><i class="fa fa-long-arrow-left" aria-hidden="true"></i> PREV</a></div>';
+			}
+		} elseif ( get_previous_posts_link() ) {
 			$paginate .= '<div class="paginate-prev">' . get_previous_posts_link( '<i class="fa fa-long-arrow-left" aria-hidden="true"></i> PREV' ) . '</div>';
 		}
 
 		for ( $i = 1; $i <= $pages; $i++ ) {
 			if ( 1 !== $pages && ( ! ( $i >= $paged + $range + 1 || $i <= $paged - $range - 1 ) || $pages <= $showitems ) ) {
-				$paginate .= ( $paged === $i ) ? '<span class="current">' . esc_html( $i ) . '</span>' : "<a href='" . get_pagenum_link( $i ) . "' class=\"inactive\">" . esc_html( $i ) . '</a>';
+				$paginate .= ( $paged === $i ) ? '<span class="current">' . esc_html( $i ) . '</span>' : "<a href='" . ( '' !== $page_var ? esc_url( $page_url( $i ) ) : get_pagenum_link( $i ) ) . "' class=\"inactive\">" . esc_html( $i ) . '</a>';
 			}
 		}
-		if ( get_next_posts_link() ) {
-			$paginate .= '<div class="paginate-next">' . get_next_posts_link( 'NEXT <i class="fa fa-long-arrow-right" aria-hidden="true"></i>', 1 ) . '</div>';
+
+		// Pass the block query's page count. Without it WordPress reads the main
+		// query, which has one page on a regular page, so NEXT never showed.
+		if ( '' !== $page_var ) {
+			$next_link = ( $paged < $pages ) ? '<a href="' . esc_url( $page_url( $paged + 1 ) ) . '">NEXT <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>' : '';
+		} else {
+			$next_link = ( $paged < $pages ) ? get_next_posts_link( 'NEXT <i class="fa fa-long-arrow-right" aria-hidden="true"></i>', $pages ) : '';
+		}
+		if ( $next_link ) {
+			$paginate .= '<div class="paginate-next">' . $next_link . '</div>';
 		}
 
 		$paginate .= "</div>\n";

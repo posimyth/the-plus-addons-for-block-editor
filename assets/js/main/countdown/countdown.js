@@ -113,6 +113,16 @@ document.addEventListener('DOMContentLoaded', (event) => {
                   textHour = (textHour != null) ? textHour : '';
                   textMin = (textMin != null) ? textMin : '';
                   textSec = (textSec != null) ? textSec : '';
+
+                  var tpgbEscLabel = function( str ) {
+                      var el = document.createElement( 'span' );
+                      el.textContent = str;
+                      return el.innerHTML.replace( /"/g, '&quot;' );
+                  };
+                  textDay = tpgbEscLabel( textDay );
+                  textHour = tpgbEscLabel( textHour );
+                  textMin = tpgbEscLabel( textMin );
+                  textSec = tpgbEscLabel( textSec );
       
               var countInterval = setInterval(function() {
                   var now = new Date();

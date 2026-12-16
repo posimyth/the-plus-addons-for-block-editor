@@ -37,8 +37,8 @@ function tpgb_social_reviews_callback( $attributes, $content ) { // phpcs:ignore
 	$txt_limt    = ( ! empty( $attributes['TextLimit'] ) ? $attributes['TextLimit'] : false );
 	$text_count  = ( ! empty( $attributes['TextCount'] ) ? $attributes['TextCount'] : 100 );
 	$text_type   = ( ! empty( $attributes['TextType'] ) ? $attributes['TextType'] : 'char' );
-	$text_more   = ( ! empty( $attributes['TextMore'] ) ? $attributes['TextMore'] : 'Show More' );
-	$text_less   = ( ! empty( $attributes['TextLess'] ) ? $attributes['TextLess'] : 'Show Less' );
+	$text_more   = ( ! empty( $attributes['TextMore'] ) ? sanitize_text_field( $attributes['TextMore'] ) : 'Show More' );
+	$text_less   = ( ! empty( $attributes['TextLess'] ) ? sanitize_text_field( $attributes['TextLess'] ) : 'Show Less' );
 	$text_dots   = ( ! empty( $attributes['TextDots'] ) ? '...' : '' );
 	$user_footer = ( ! empty( $attributes['s2Layout'] ) ? $attributes['s2Layout'] : 'layout-1' );
 

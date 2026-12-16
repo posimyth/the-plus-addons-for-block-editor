@@ -124,7 +124,7 @@ function tpstlishList(doc){
         
                 if( settings && settings.content != '' ){
                     tippy( '#'+id , {
-                        allowHTML : true,
+                        allowHTML : false,
                         content: settings.content,
                         trigger : settings.trigger,
                         maxWidth : settings.MaxWidth,

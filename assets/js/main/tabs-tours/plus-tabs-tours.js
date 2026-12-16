@@ -2,7 +2,33 @@ document.addEventListener("DOMContentLoaded", function() {
     tabtoursInit(document)
 });
 
+/**
+ * Put tab panels back in tab order (ticket 22964).
+ * With per-tab Content Type, Editor tabs are output after the other tabs, so
+ * the mobile accordion (title + panel pairs) would show them out of order.
+ */
+function tpgbTabsSortPanels(doc){
+	var wraps = doc.querySelectorAll('.tpgb-tabs-content-wrapper');
+	wraps.forEach(function(wrap){
+		var items = [];
+		Array.prototype.forEach.call(wrap.children, function(el, pos){
+			var tab = parseInt(el.getAttribute('data-tab'), 10);
+			if(!isNaN(tab)){
+				items.push({el: el, tab: tab, title: el.classList.contains('tab-mobile-title') ? 0 : 1, pos: pos});
+			}
+		});
+		var sorted = items.slice().sort(function(a, b){
+			return (a.tab - b.tab) || (a.title - b.title) || (a.pos - b.pos);
+		});
+		var changed = sorted.some(function(item, k){ return item !== items[k]; });
+		if(changed){
+			sorted.forEach(function(item){ wrap.appendChild(item.el); });
+		}
+	});
+}
+
 function tabtoursInit(doc){
+	tpgbTabsSortPanels(doc);
 	let tabsWrappers = doc.querySelectorAll('.tpgb-tabs-wrapper');
     
     if(tabsWrappers){

@@ -19,8 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 wp_register_ability(
 	'nexter-blocks/add-tpgb-process-steps',
 	array(
-		'label'               => __( 'Add Nexter Blocks Process Steps', 'tpgbp' ),
-		'description'         => __( 'Adds the Nexter Blocks Process Steps block (tpgb/tp-process-steps) with a list of steps (title/desc/icon/image/text), layout style variation, optional counter indicator, connector separator styling, full typography/colors for title/description/icon/text/counter, per-state backgrounds/borders/radii/shadows for icon, counter, content card, and step wrapper, plus standard animation, visibility, identity, layout, transition, global wrapper styling, and transform settings.', 'tpgbp' ),
+		'label'               => __( 'Add Nexter Blocks Process Steps', 'the-plus-addons-for-block-editor' ),
+		'description'         => __( 'Adds the Nexter Blocks Process Steps block (tpgb/tp-process-steps) with a list of steps (title/desc/icon/image/text), layout style variation, optional counter indicator, connector separator styling, full typography/colors for title/description/icon/text/counter, per-state backgrounds/borders/radii/shadows for icon, counter, content card, and step wrapper, plus standard animation, visibility, identity, layout, transition, global wrapper styling, and transform settings.', 'the-plus-addons-for-block-editor' ),
 		'category'            => 'nexter-blocks',
 
 		'input_schema'        => array(

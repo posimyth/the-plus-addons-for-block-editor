@@ -3,8 +3,8 @@ Contributors: posimyththemes, jigar9998, sagarpatel124
 Donate link: https://nexterwp.com/nexter-blocks/
 Tags: gutenberg blocks, page builder, site builder, block editor, wordpress blocks
 Requires at least: 5.6
-Tested up to: 7.1
-Stable tag: 5.0.12
+Tested up to: 7.2
+Stable tag: 5.0.17
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -324,6 +324,51 @@ Nexter Blocks may connect to external services only when the related feature is 
 
 ### View Complete Changelog at [changelog.nexterwp.com](https://roadmap.nexterwp.com/en/changelogs)
 
+= 5.0.17 = 15 Dec 2026
+- Security Fix: Pattern (reusable block) loading no longer returns password-protected patterns to visitors who cannot edit them.
+- Security Fix: Cross-site copy/paste media import is limited to image files and to users who can upload files.
+- Security Fix: Author details in REST responses are only exposed to users allowed to see them.
+- Security Fix: Blockquote icon class is now sanitised before output.
+- Improvement: Search Bar results never list password-protected posts.
+- Fix: Accordion item with a Unique ID now opens when its link (#id) is used, on page load and on the same page.
+- Improvement: Security hardening across pattern loading, media import and block output.
+- Security Fix: Additional output escaping hardening in Info Box, Search Bar, Breadcrumbs and Post Title, and stricter input filtering for AI Abilities block settings.
+
+= 5.0.16 = 10 Dec 2026
+- Improvement: Post Listing – Pagination on blog, archive and search pages now uses a per-block query (?tpgb-page-<block id>=N) when the block's Posts Per Page differs from Settings > Reading, so it paginates correctly.
+- Fix: Button – Animated content inner width now fills the button.
+- Fix: Container – Grid Column Gap and Row Gap sliders now accept lower values: px 0–1600, % and vw 0–100.
+- Fix: Spacing controls – rem values are now saved and output correctly.
+- Fix: Dashboard – Free Shipping Progress Bar now appears in the WooCommerce block list.
+- Fix: Code Highlighter – No longer crashes in the editor when a saved page is reopened.
+- Security Fix: Search Bar front-end search now only applies public, searchable post types from the URL, and the result template is limited to Patterns / Nexter templates.
+- Security Fix: Social Embed YouTube iframe source is validated and output as a quoted, escaped URL.
+- Security Fix: Video player lazy-load iframe now copies only allowlisted attributes and accepts only https YouTube / Vimeo sources.
+- Security Fix: Carousel auto-sync now clicks dots only on genuine Nexter remote elements.
+
+= 5.0.15 = 7 Dec 2026
+- Security Fix: Search Bar result template now only renders Patterns / Nexter templates and only searches public post types.
+- Security Fix: Carousel (Splide) options from data-splide are now sanitized to prevent script injection.
+- Security Fix: Form block now escapes field names/values in responses and emails, and validates From / Reply-To / Cc / Bcc headers.
+- Security Fix: Tooltip content in Social Icons and Stylist List is now rendered as plain text, and Countdown labels are escaped.
+- Security Fix: Testimonials column values are validated and Post Meta read-time prefix is sanitized.
+- Fix: Templates – A published page or post used as a template (for example through the [tpgb-reusable] shortcode) shows to logged-out visitors again. It was empty for them in 5.0.14.
+- Fix: Search Bar – Searching no longer returns a server error when the page is served from cache and its security token has expired.
+- Improvement: Carousel – The Free carousel script (post-splide.js) was rewritten to match Pro: Carousel Remote and connected blocks (Accordion, Tabs & Tours, Process Steps, Interactive Circle Info, Scroll Navigation) are handled in the same script, and Splide extensions now load only when Auto Scroll is on.
+
+= 5.0.14 = 4 Dec 2026
+- Fix: Container – Boxed Width range now accepts the full value range (up to 1600px, 100% in percent units) instead of stopping at a low limit.
+- Fix: Button – Max Width range no longer caps early; limits now follow the selected unit (px / %).
+- Fix: Flex Basis controls (Container / Flex settings) – slider and typed values now respect per-unit limits.
+- Security Fix : Display Rules : Blocks hidden by display rules no longer appear in REST API responses, post excerpts or feeds.
+- Security Fix : Social Reviews : "Show More" / "Show Less" text is now sanitized and displayed as plain text.
+- Improvement: Range control now supports optional per-unit min/max limits. Existing controls are unchanged.
+- Improvement: WordPress 7.2 compatibility.
+
+= 5.0.13 = 1 Dec 2026
+- Improvement : AI Abilities : Updated the Process Steps ability text and the typography skill guidance (settings override replaces the whole group).
+- Improvement : Admin : Added the Cyber Monday sale notice.
+
 = 5.0.12 = 30 Nov 2026
 - Fix : Form : Fields inserted through AI abilities (MCP) now render on the frontend and validate in the editor.
 - Fix : Tabs & Tours : A link to a tab's Unique ID (for example #testing3) now opens that tab, and the URL hash stays in sync with the open tab.
@@ -331,6 +376,9 @@ Nexter Blocks may connect to external services only when the related feature is 
 - Improvement : AI Abilities : Added a Process Steps ability and a WooCommerce skill.
 - Improvement : AI Abilities : Updated the image-to-page, performance and typography skill guidance.
 - Improvement : Dashboard : Template count text updated to 1600+, with new WDesignKit install and activate messages.
+- Fix : Post Listing : Pagination no longer shows an empty last page when Offset Posts is used.
+- Fix : Post Listing : The NEXT link in standard pagination now shows on pages where the block is not the main query.
+- Fix : Creative Image : A linked image no longer gets a fixed "Creative Image" aria-label that replaced the image alt text. The label is now added only when you set one.
 
 = 5.0.11 = 17 Nov 2026
 - Security: Restricted button-preset create/update/delete abilities to administrators and sanitized preset values written to the generated CSS.

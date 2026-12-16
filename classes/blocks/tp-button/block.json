@@ -1659,7 +1659,7 @@
 							"value": ["style-3", "style-6", "style-7", "style-12", "style-17", "style-22"]
 						}
 					],
-					"selector": "{{PLUS_WRAP}}.tpgb-plus-button .animted-content-inner { width: 100%; max-width: {{btnWidth}}; }"
+					"selector": "{{PLUS_WRAP}}.tpgb-plus-button .animted-content-inner { width: 100% !important; max-width: {{btnWidth}}; }"
 				}
 			],
 			"scopy": true

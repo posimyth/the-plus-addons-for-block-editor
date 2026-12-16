@@ -64,11 +64,22 @@ class Tpgb_Import_Images {
 		}
 
 		// Extract the file name and extension from the url.
-		$file_name = basename( $attachment['url'] );
+		$file_name = basename( wp_parse_url( $attachment['url'], PHP_URL_PATH ) );
+
+		// Images only, and a bounded number per request.
+		$check = wp_check_filetype( $file_name );
+		if ( empty( $check['type'] ) || 0 !== strpos( $check['type'], 'image/' ) ) {
+			return false;
+		}
+		static $imported = 0;
+		if ( ++$imported > 100 ) {
+			return false;
+		}
 
 		$file_content = wp_remote_retrieve_body( wp_safe_remote_get( $attachment['url'], array( 'timeout' => 15 ) ) );
 
-		if ( empty( $file_content ) ) {
+		// Empty or larger than 10 MB.
+		if ( empty( $file_content ) || strlen( $file_content ) > 10 * MB_IN_BYTES ) {
 			return false;
 		}
 

@@ -57,10 +57,10 @@ function tpgb_tp_countdown_callback( $attributes, $content ) { // phpcs:ignore G
 
 	$data_attr    = '';
 	$show_labels  = ( ! empty( $attributes['showLabels'] ) ) ? $attributes['showLabels'] : '';
-	$days_text    = ( ! empty( $attributes['daysText'] ) ) ? $attributes['daysText'] : esc_html__( 'Days', 'the-plus-addons-for-block-editor' );
-	$hours_text   = ( ! empty( $attributes['hoursText'] ) ) ? $attributes['hoursText'] : esc_html__( 'Hours', 'the-plus-addons-for-block-editor' );
-	$minutes_text = ( ! empty( $attributes['minutesText'] ) ) ? $attributes['minutesText'] : esc_html__( 'Minutes', 'the-plus-addons-for-block-editor' );
-	$seconds_text = ( ! empty( $attributes['secondsText'] ) ) ? $attributes['secondsText'] : esc_html__( 'Seconds', 'the-plus-addons-for-block-editor' );
+	$days_text    = ( ! empty( $attributes['daysText'] ) ) ? sanitize_text_field( $attributes['daysText'] ) : esc_html__( 'Days', 'the-plus-addons-for-block-editor' );
+	$hours_text   = ( ! empty( $attributes['hoursText'] ) ) ? sanitize_text_field( $attributes['hoursText'] ) : esc_html__( 'Hours', 'the-plus-addons-for-block-editor' );
+	$minutes_text = ( ! empty( $attributes['minutesText'] ) ) ? sanitize_text_field( $attributes['minutesText'] ) : esc_html__( 'Minutes', 'the-plus-addons-for-block-editor' );
+	$seconds_text = ( ! empty( $attributes['secondsText'] ) ) ? sanitize_text_field( $attributes['secondsText'] ) : esc_html__( 'Seconds', 'the-plus-addons-for-block-editor' );
 
 	if ( 'normal' === $countdown_selection && ( ! empty( $show_labels ) && true === $show_labels ) ) {
 		// Attribute context: esc_attr(), not wp_kses_post() -- these land inside quoted data-* attributes; wp_kses_post() does not encode `"` (attribute-breakout XSS finding #1).

@@ -253,6 +253,12 @@ function tpgb_tp_search_bar_render_callback( $attr, $content ) { // phpcs:ignore
 			'loadPagetxt' => ! empty( $attr['counterText'] ) ? $attr['counterText'] : '',
 		);
 	}
+	// Sanitize author-controlled text before it is encoded into the data attribute.
+	foreach ( $page_data as $pd_key => $pd_val ) {
+		if ( is_string( $pd_val ) ) {
+			$page_data[ $pd_key ] = sanitize_text_field( $pd_val );
+		}
+	}
 	$lpagesetting = $page_data;
 	$page_json    = wp_json_encode( $page_data, true );
 
@@ -350,7 +356,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content ) { // phpcs:ignore
 		Tpgb_Library()->plus_do_block( $attr['blockTemplate'] );
 	}
 
-	$output .= '<div class="tpgb-search-bar tpgb-relative-block tpgb-block-' . esc_attr( $block_id ) . ' ' . esc_attr( $block_class ) . ' ' . esc_attr( $dis_input_class ) . '" data-id="' . esc_attr( $block_id ) . '" data-ajax_search= \'' . $dataattr . '\' data-result-setting= \'' . $result_on_off . '\' data-genericfilter=' . $g_farray . ' data-pagination-data= \'' . $page_json . '\' data-acfdata=' . esc_attr( $acf_data ) . ' data-default-data= \'' . $default_setting . '\' data-errormsg="' . htmlspecialchars( $error_message ) . '">';
+	$output .= '<div class="tpgb-search-bar tpgb-relative-block tpgb-block-' . esc_attr( $block_id ) . ' ' . esc_attr( $block_class ) . ' ' . esc_attr( $dis_input_class ) . '" data-id="' . esc_attr( $block_id ) . '" data-ajax_search="' . $dataattr . '" data-result-setting="' . $result_on_off . '" data-genericfilter="' . esc_attr( $g_farray ) . '" data-pagination-data="' . esc_attr( $page_json ) . '" data-acfdata="' . esc_attr( $acf_data ) . '" data-default-data="' . esc_attr( $default_setting ) . '" data-errormsg="' . esc_attr( $error_message ) . '">';
 
 	if ( ! empty( $overlay_tgl ) ) {
 		$output .= '<div class="tpgb-rental-overlay"></div>';
@@ -628,8 +634,12 @@ function tpgb_search( $on_load_attr = array() ) {
 		$search_data = $json_string['searchData'];
 	}
 
-	$style        = ! empty( $new_post['style'] ) ? $new_post['style'] : 'style-1';
-	$temp_id      = ! empty( $new_post['tempId'] ) ? $new_post['tempId'] : '';
+	$style   = ! empty( $new_post['style'] ) ? $new_post['style'] : 'style-1';
+	$temp_id = ! empty( $new_post['tempId'] ) ? absint( $new_post['tempId'] ) : '';
+	// The result template must be a Pattern / Nexter template, never an arbitrary post id from the request.
+	if ( ! empty( $temp_id ) && ! Tpgb_Library()->tpgb_can_render_template( $temp_id, true ) ) {
+		$temp_id = '';
+	}
 	$style_column = ! empty( $new_post['styleColumn'] ) ? $new_post['styleColumn'] : 'tpgb-col-12 tpgb-col-lg-12 tpgb-col-md-12 tpgb-col-sm-12 tpgb-col-12';
 	// $default_data = !empty($new_post['DefaultData']) ? $new_post['DefaultData'] : ''; // phpcs:ignore Squiz.PHP.CommentedOutCode.Found
 
@@ -644,8 +654,8 @@ function tpgb_search( $on_load_attr = array() ) {
 
 	$enable_default_stxt = 0;
 	$post_type           = '';
-	if ( ! empty( $search_data ) && ! empty( $search_data['post_type'] ) ) {
-		$post_type = sanitize_text_field( $search_data['post_type'] );
+	if ( ! empty( $search_data ) && ! empty( $search_data['post_type'] ) && is_string( $search_data['post_type'] ) ) {
+		$post_type = sanitize_key( $search_data['post_type'] );
 	} else {
 		$enable_default_stxt = 1;
 		$post_type           = $def_post;
@@ -694,6 +704,37 @@ function tpgb_search( $on_load_attr = array() ) {
 		}
 	}
 
+	// Search only post types visitors can view. Request values (searchData[post_type], DefaultData,
+	// taxonomy_*) must never reach WP_Query for private post types such as stored form entries.
+	// DefaultData[Def_Post] is a list when the block is limited to chosen post types: keep it a list
+	// (dropping non-viewable entries) so the search stays limited instead of widening to 'any'.
+	if ( is_array( $post_type ) ) {
+		$post_type = array_values(
+			array_filter(
+				array_map( 'sanitize_key', array_filter( $post_type, 'is_string' ) ),
+				function ( $pt ) {
+					$pt_object = get_post_type_object( $pt );
+					return $pt_object && is_post_type_viewable( $pt_object );
+				}
+			)
+		);
+		if ( empty( $post_type ) ) {
+			$response['error']   = 1;
+			$response['message'] = 'invalid post type';
+			wp_send_json_success( $response );
+		}
+	} else {
+		$post_type = is_string( $post_type ) ? sanitize_key( $post_type ) : 'any';
+		if ( 'any' !== $post_type ) {
+			$pt_object = get_post_type_object( $post_type );
+			if ( ! $pt_object || ! is_post_type_viewable( $pt_object ) ) {
+				$response['error']   = 1;
+				$response['message'] = 'invalid post type';
+				wp_send_json_success( $response );
+			}
+		}
+	}
+
 	$query_args = array(
 		'post_type'           => $post_type,
 		'suppress_filters'    => false,
@@ -701,6 +742,7 @@ function tpgb_search( $on_load_attr = array() ) {
 		'orderby'             => 'relevance',
 		'posts_per_page'      => -1,
 		'post_status'         => 'publish',
+		'has_password'        => false, // Never search or list password-protected posts.
 	);
 
 	$seaposts = array();
@@ -719,7 +761,7 @@ function tpgb_search( $on_load_attr = array() ) {
 
 			$result = ( 'fullMatch' === $gfs_type ) ? "{$wpdb->esc_like($sql_content)}" : "%{$wpdb->esc_like($sql_content)}%";
 
-			$publish = $wpdb->prepare( " AND {$wpdb->posts}.post_status= %s ", 'publish' );
+			$publish = $wpdb->prepare( " AND {$wpdb->posts}.post_status= %s ", 'publish' ) . " AND {$wpdb->posts}.post_password = '' ";
 
 			$d_type = '';
 			if ( ! empty( $post_type ) ) {
@@ -765,6 +807,7 @@ function tpgb_search( $on_load_attr = array() ) {
 							'post_type'      => $cat_pt,
 							$cat_type        => $sql_content,
 							'post_status'    => 'publish',
+							'has_password'   => false,
 							'posts_per_page' => -1,
 							'orderby'        => 'name',
 							'order'          => 'ASC',
@@ -791,6 +834,7 @@ function tpgb_search( $on_load_attr = array() ) {
 							'post_type'      => $tag_pt,
 							$tag_type        => $sql_content,
 							'post_status'    => 'publish',
+							'has_password'   => false,
 							'posts_per_page' => -1,
 							'orderby'        => 'name',
 							'order'          => 'ASC',
@@ -813,13 +857,13 @@ function tpgb_search( $on_load_attr = array() ) {
 				$acf_scan_limit = (int) apply_filters( 'tpgb_searchbar_acf_scan_limit', 1000 );
 				if ( ! empty( $post_type ) ) {
 					$acf_prepare = $wpdb->prepare(
-						"SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type = %s LIMIT %d",
+						"SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_password = '' AND post_type = %s LIMIT %d",
 						$post_type,
 						$acf_scan_limit
 					);
 				} else {
 					$acf_prepare = $wpdb->prepare(
-						"SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type IN ('post','page','product') LIMIT %d",
+						"SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_password = '' AND post_type IN ('post','page','product') LIMIT %d",
 						$acf_scan_limit
 					);
 				}
@@ -995,6 +1039,7 @@ function tpgb_search( $on_load_attr = array() ) {
 			array(
 				'post_type'      => $fallback_post_type,
 				'post_status'    => 'publish',
+				'has_password'   => false,
 				'posts_per_page' => $fallback_count,
 				'orderby'        => 'date',
 				'order'          => 'DESC',
@@ -1328,7 +1373,7 @@ function tpgb_custom_search_filter( $query ) {
 		$tax_query = array();
 		$post_type = '';
 		if ( isset( $_GET['post_type'] ) && ! empty( $_GET['post_type'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$post_type = sanitize_text_field( $_GET['post_type'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
+			$post_type = is_string( $_GET['post_type'] ) ? sanitize_key( wp_unslash( $_GET['post_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput
 		}
 		foreach ( $_GET as $key => $value ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$sanitized_key = sanitize_text_field( $key );
@@ -1347,7 +1392,7 @@ function tpgb_custom_search_filter( $query ) {
 					$post_types = $taxonomy->object_type;
 					$post_type  = $post_types[0];
 				} elseif ( ! empty( $_GET['post_type'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-					$post_type = sanitize_text_field( $_GET['post_type'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
+					$post_type = is_string( $_GET['post_type'] ) ? sanitize_key( wp_unslash( $_GET['post_type'] ) ) : 'any'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput
 				} else {
 					$post_type = 'any';
 				}
@@ -1363,8 +1408,16 @@ function tpgb_custom_search_filter( $query ) {
 				)
 			);
 		}
+		// Only post types visitors can search publicly (viewable and not excluded from search).
 		if ( ! empty( $post_type ) ) {
-			$query->set( 'post_type', $post_type );
+			if ( 'any' === $post_type ) {
+				$query->set( 'post_type', 'any' );
+			} else {
+				$pt_object = get_post_type_object( $post_type );
+				if ( $pt_object && is_post_type_viewable( $pt_object ) && empty( $pt_object->exclude_from_search ) ) {
+					$query->set( 'post_type', $post_type );
+				}
+			}
 		}
 	}
 	return $query;

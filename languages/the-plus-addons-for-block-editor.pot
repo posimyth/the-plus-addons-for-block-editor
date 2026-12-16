@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Nexter Blocks 5.0.12\n"
+"Project-Id-Version: Nexter Blocks 5.0.17\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/the-plus-addons-for-block-editor\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-27T10:10:50+00:00\n"
+"POT-Creation-Date: 2026-12-15T05:19:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: the-plus-addons-for-block-editor\n"
@@ -131,6 +131,8 @@ msgstr ""
 #: assets/js/admin/blocks-social.js:1
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:1
+#: dashboard/theme-builder/build/index.js:1
 msgid "Close"
 msgstr ""
 
@@ -170,7 +172,6 @@ msgid "00"
 msgstr ""
 
 #: classes/blocks/tp-creative-image/index.php:32
-#: classes/blocks/tp-creative-image/index.php:93
 #: assets/js/admin/blocks-pro.js:1
 msgid "Creative Image"
 msgstr ""
@@ -303,6 +304,7 @@ msgstr ""
 #: assets/js/admin/blocks-listing.js:1
 #: dashboard/build/522.js:5
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Name"
 msgstr ""
 
@@ -360,29 +362,31 @@ msgstr ""
 msgid "Progress Bar"
 msgstr ""
 
-#: classes/blocks/tp-search-bar/index.php:369
+#: classes/blocks/tp-search-bar/index.php:375
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks-social.js:1
 #: assets/js/admin/blocks.js:1
 #: dashboard/build/index.js:1
 #: dashboard/build/index.js:5
 #: dashboard/build/index.js:8
+#: dashboard/code-snippets/index.js:1
+#: dashboard/theme-builder/build/index.js:1
 msgid "Search"
 msgstr ""
 
-#: classes/blocks/tp-search-bar/index.php:389
+#: classes/blocks/tp-search-bar/index.php:395
 msgid "Button Image"
 msgstr ""
 
 #. translators: %d: number of search results found.
-#: classes/blocks/tp-search-bar/index.php:1121
+#: classes/blocks/tp-search-bar/index.php:1166
 #, php-format
 msgid "You have %d result but select reusable block for layout"
 msgid_plural "You have %d results but select reusable block for layout"
 msgstr[0] ""
 msgstr[1] ""
 
-#: classes/blocks/tp-search-bar/index.php:1193
+#: classes/blocks/tp-search-bar/index.php:1238
 msgid "Thumb Image"
 msgstr ""
 
@@ -417,14 +421,14 @@ msgstr ""
 msgid "Social Youtube"
 msgstr ""
 
-#: classes/blocks/tp-social-embed/index.php:304
+#: classes/blocks/tp-social-embed/index.php:312
 #: includes/plus-settings-options.php:1510
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks-social.js:1
 msgid "Google Map"
 msgstr ""
 
-#: classes/blocks/tp-social-embed/index.php:332
+#: classes/blocks/tp-social-embed/index.php:340
 #: assets/js/admin/blocks-social.js:1
 msgid "Enter Access Token"
 msgstr ""
@@ -447,7 +451,7 @@ msgstr ""
 msgid "Something Wrong"
 msgstr ""
 
-#: classes/blocks/tp-social-icons/index.php:93
+#: classes/blocks/tp-social-icons/index.php:95
 msgid "Custom Icon"
 msgstr ""
 
@@ -512,8 +516,8 @@ msgstr ""
 msgid "Phone No"
 msgstr ""
 
-#: classes/blocks/tp-testimonials/index.php:164
-#: classes/blocks/tp-testimonials/index.php:171
+#: classes/blocks/tp-testimonials/index.php:170
+#: classes/blocks/tp-testimonials/index.php:177
 #: assets/js/admin/blocks-builder.js:1
 msgid "Author Avatar"
 msgstr ""
@@ -543,6 +547,7 @@ msgstr ""
 
 #: classes/extras/tpag-reusable-shortcode.php:81
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Shortcode"
 msgstr ""
 
@@ -585,11 +590,11 @@ msgid "On view trigger: "
 msgstr ""
 
 #: classes/extras/tpgb-wdk-widgets-api.php:105
-#: classes/tp-admin.php:274
-#: classes/tp-admin.php:298
+#: classes/tp-admin.php:269
+#: classes/tp-admin.php:293
 #: includes/plus-settings-options.php:831
-#: includes/plus-settings-options.php:2584
-#: includes/plus-settings-options.php:2805
+#: includes/plus-settings-options.php:2593
+#: includes/plus-settings-options.php:2814
 msgid "Insufficient permissions."
 msgstr ""
 
@@ -617,47 +622,51 @@ msgstr ""
 msgid "Success! Update Saved"
 msgstr ""
 
-#: classes/tp-admin.php:116
-msgid "AI Content & Image Generation"
+#: classes/tp-admin.php:111
+msgid "1,000+ WordPress Templates"
 msgstr ""
 
-#: classes/tp-admin.php:117
-msgid "100+ AI Abilities (MCP)"
+#: classes/tp-admin.php:112
+#: assets/js/admin/blocks-pro.js:1
+#: assets/js/admin/blocks.js:1
+msgid "90+ WordPress Blocks"
 msgstr ""
 
-#: classes/tp-admin.php:118
-msgid "120+ Gutenberg Blocks"
+#: classes/tp-admin.php:113
+#: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
+msgid "50+ WordPress Extensions"
+msgstr ""
+
+#: classes/tp-admin.php:114
+msgid "Trusted by 20K+ Users"
 msgstr ""
 
 #: classes/tp-admin.php:119
-msgid "27 WooCommerce Blocks"
+msgid "Winter Sale 40% OFF"
 msgstr ""
 
-#: classes/tp-admin.php:124
-msgid "Black Friday"
+#: classes/tp-admin.php:121
+msgid "Replace 50+ WordPress Plugins with Nexter Pro - Upto 40% OFF this Winter Sale."
 msgstr ""
 
-#: classes/tp-admin.php:126
-msgid "Black Friday Sale: Build WordPress Pages With AI, Get Nexter Blocks Pro at Up to 40% OFF"
+#: classes/tp-admin.php:122
+msgid "Our Winter Sale is live! Upgrade this season and get upto 40% OFF on the pro version."
 msgstr ""
 
-#: classes/tp-admin.php:127
-msgid "Our biggest sale of the year is live. Generate content and images with AI, or build full pages from one prompt, using 120+ Gutenberg blocks."
-msgstr ""
-
-#: classes/tp-admin.php:133
+#: classes/tp-admin.php:128
 msgid "Get Offer"
 msgstr ""
 
-#: classes/tp-admin.php:176
+#: classes/tp-admin.php:171
 msgid "Upgrade to Nexter Blocks Pro"
 msgstr ""
 
-#: classes/tp-admin.php:177
+#: classes/tp-admin.php:172
 msgid "Nexter Blocks free features are just the tip of the iceberg. Unlock powerful tools like Login Form, Form Builder, Mega Menu Builder, Popup Builder, and many more."
 msgstr ""
 
-#: classes/tp-admin.php:178
+#: classes/tp-admin.php:173
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks-pro.js:1
 #: assets/js/admin/blocks.js:1
@@ -667,75 +676,76 @@ msgstr ""
 msgid "Upgrade Now"
 msgstr ""
 
-#: classes/tp-admin.php:179
+#: classes/tp-admin.php:174
 msgid "Compare Free vs Pro"
 msgstr ""
 
-#: classes/tp-admin.php:196
+#: classes/tp-admin.php:191
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:5
 #: dashboard/build/index.js:16
+#: dashboard/code-snippets/index.js:2
 msgid "Settings"
 msgstr ""
 
-#: classes/tp-admin.php:197
+#: classes/tp-admin.php:192
 msgid "Free vs Pro"
 msgstr ""
 
-#: classes/tp-admin.php:198
+#: classes/tp-admin.php:193
 msgid "Need Help?"
 msgstr ""
 
-#: classes/tp-admin.php:203
+#: classes/tp-admin.php:198
 #: assets/js/admin/blocks.js:1
 msgid "Upgrade PRO"
 msgstr ""
 
-#: classes/tp-admin.php:224
+#: classes/tp-admin.php:219
 msgid "To continue using all latest features smoothly, please update Nexter Extension to version 4.4.0 or higher."
 msgstr ""
 
-#: classes/tp-admin.php:241
+#: classes/tp-admin.php:236
 msgid "Visit Plugin site"
 msgstr ""
 
-#: classes/tp-admin.php:242
+#: classes/tp-admin.php:237
 msgid "Docs"
 msgstr ""
 
-#: classes/tp-admin.php:243
+#: classes/tp-admin.php:238
 msgid "Video Tutorials"
 msgstr ""
 
-#: classes/tp-admin.php:244
+#: classes/tp-admin.php:239
 msgid "Join Community"
 msgstr ""
 
-#: classes/tp-admin.php:245
+#: classes/tp-admin.php:240
 #: assets/js/admin/blocks.js:1
 msgid "What's New?"
 msgstr ""
 
-#: classes/tp-admin.php:246
+#: classes/tp-admin.php:241
 #: assets/js/admin/blocks.js:1
 msgid "Request Feature"
 msgstr ""
 
-#: classes/tp-admin.php:270
-#: classes/tp-admin.php:294
+#: classes/tp-admin.php:265
+#: classes/tp-admin.php:289
 msgid "Invalid nonce. Unauthorized request."
 msgstr ""
 
-#: classes/tp-admin.php:304
+#: classes/tp-admin.php:299
 msgid "Notice dismissed successfully."
 msgstr ""
 
-#: classes/tp-admin.php:318
+#: classes/tp-admin.php:313
 msgid "Not a Valid"
 msgstr ""
 
-#: classes/tp-admin.php:326
+#: classes/tp-admin.php:321
 msgid "Empty Content."
 msgstr ""
 
@@ -842,6 +852,7 @@ msgstr ""
 
 #: classes/tp-block-helper.php:1826
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Georgia"
 msgstr ""
 
@@ -869,23 +880,23 @@ msgstr ""
 msgid "Custom Fonts"
 msgstr ""
 
-#: classes/tp-block-helper.php:2233
+#: classes/tp-block-helper.php:2239
 msgid "Too many submissions. Please try again later."
 msgstr ""
 
-#: classes/tp-block-helper.php:2389
+#: classes/tp-block-helper.php:2404
 msgid "Failed to send email."
 msgstr ""
 
-#: classes/tp-block-helper.php:2393
+#: classes/tp-block-helper.php:2408
 msgid "Email address and Subject is required. "
 msgstr ""
 
-#: classes/tp-block-helper.php:2436
+#: classes/tp-block-helper.php:2476
 msgid "No Cloudflare Turnstile response received."
 msgstr ""
 
-#: classes/tp-block-helper.php:2440
+#: classes/tp-block-helper.php:2480
 msgid "Invalid CAPTCHA validation response format."
 msgstr ""
 
@@ -931,34 +942,34 @@ msgstr ""
 msgid ", "
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:1654
+#: classes/tp-core-init-blocks.php:1657
 msgid "Sale"
 msgstr ""
 
-#: classes/tp-registered-blocks.php:2828
+#: classes/tp-registered-blocks.php:2877
 msgid "Nexter Performance"
 msgstr ""
 
-#: classes/tp-registered-blocks.php:2838
+#: classes/tp-registered-blocks.php:2887
 msgid "Purge All Pages"
 msgstr ""
 
-#: classes/tp-registered-blocks.php:2849
+#: classes/tp-registered-blocks.php:2898
 msgid "Purge Current Page"
 msgstr ""
 
-#: classes/tp-registered-blocks.php:2869
+#: classes/tp-registered-blocks.php:2918
 msgid "Edit Template"
 msgstr ""
 
-#: classes/tp-registered-blocks.php:2887
-#: classes/tp-registered-blocks.php:2906
-#: classes/tp-registered-blocks.php:2927
-#: classes/tp-registered-blocks.php:2945
+#: classes/tp-registered-blocks.php:2936
+#: classes/tp-registered-blocks.php:2955
+#: classes/tp-registered-blocks.php:2976
+#: classes/tp-registered-blocks.php:2994
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: classes/tp-registered-blocks.php:2954
+#: classes/tp-registered-blocks.php:3003
 msgid "Invalid cache identifier."
 msgstr ""
 
@@ -970,7 +981,7 @@ msgstr ""
 msgid "Adds the Nexter Blocks Accordion block (tpgb/tp-accordion) with full support for all style, layout, animation, transform, and advanced settings."
 msgstr ""
 
-#: includes/abilities/add-tpgb-accordion.php:911
+#: includes/abilities/add-tpgb-accordion.php:933
 #: includes/abilities/add-tpgb-blockquote.php:808
 #: includes/abilities/add-tpgb-breadcrumbs.php:888
 #: includes/abilities/add-tpgb-button-core.php:762
@@ -1022,11 +1033,11 @@ msgstr ""
 msgid "Nexter Blocks must be active."
 msgstr ""
 
-#: includes/abilities/add-tpgb-accordion.php:917
+#: includes/abilities/add-tpgb-accordion.php:939
 msgid "tpgb/tp-accordion is not registered."
 msgstr ""
 
-#: includes/abilities/add-tpgb-accordion.php:924
+#: includes/abilities/add-tpgb-accordion.php:946
 #: includes/abilities/add-tpgb-blockquote.php:821
 #: includes/abilities/add-tpgb-breadcrumbs.php:901
 #: includes/abilities/add-tpgb-button-core.php:775
@@ -1080,7 +1091,7 @@ msgstr ""
 msgid "post_id is required."
 msgstr ""
 
-#: includes/abilities/add-tpgb-accordion.php:929
+#: includes/abilities/add-tpgb-accordion.php:951
 #: includes/abilities/add-tpgb-blockquote.php:826
 #: includes/abilities/add-tpgb-breadcrumbs.php:906
 #: includes/abilities/add-tpgb-button-core.php:780
@@ -1133,7 +1144,7 @@ msgstr ""
 msgid "Target post not found."
 msgstr ""
 
-#: includes/abilities/add-tpgb-accordion.php:1301
+#: includes/abilities/add-tpgb-accordion.php:1323
 #: includes/abilities/add-tpgb-blockquote.php:1185
 #: includes/abilities/add-tpgb-breadcrumbs.php:1318
 #: includes/abilities/add-tpgb-button-core.php:1152
@@ -1787,6 +1798,14 @@ msgstr ""
 msgid "tpgb/tp-pro-paragraph is not registered."
 msgstr ""
 
+#: includes/abilities/add-tpgb-process-steps.php:22
+msgid "Add Nexter Blocks Process Steps"
+msgstr ""
+
+#: includes/abilities/add-tpgb-process-steps.php:23
+msgid "Adds the Nexter Blocks Process Steps block (tpgb/tp-process-steps) with a list of steps (title/desc/icon/image/text), layout style variation, optional counter indicator, connector separator styling, full typography/colors for title/description/icon/text/counter, per-state backgrounds/borders/radii/shadows for icon, counter, content card, and step wrapper, plus standard animation, visibility, identity, layout, transition, global wrapper styling, and transform settings."
+msgstr ""
+
 #: includes/abilities/add-tpgb-progress-bar.php:18
 msgid "Add Nexter Blocks Progress Bar"
 msgstr ""
@@ -2173,6 +2192,8 @@ msgstr ""
 #: dashboard/build/522.js:4
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
+#: dashboard/code-snippets/index.js:5
 msgid "Code Snippets"
 msgstr ""
 
@@ -2799,6 +2820,7 @@ msgstr ""
 #: includes/plus-settings-options.php:2244
 #: includes/plus-settings-options.php:2253
 #: includes/plus-settings-options.php:2262
+#: includes/plus-settings-options.php:2271
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:10
 msgid "WooCommerce"
@@ -2861,307 +2883,311 @@ msgid "Apply Coupon"
 msgstr ""
 
 #: includes/plus-settings-options.php:2167
-msgid "Payment Method"
+msgid "Free Shipping Progress Bar"
 msgstr ""
 
 #: includes/plus-settings-options.php:2176
-msgid "Order Review"
+msgid "Payment Method"
 msgstr ""
 
 #: includes/plus-settings-options.php:2185
-msgid "Thank You Address"
+msgid "Order Review"
 msgstr ""
 
 #: includes/plus-settings-options.php:2194
-msgid "Order Confirmation"
+msgid "Thank You Address"
 msgstr ""
 
 #: includes/plus-settings-options.php:2203
-msgid "Order Payment"
+msgid "Order Confirmation"
 msgstr ""
 
 #: includes/plus-settings-options.php:2212
-msgid "Thank You Order Details"
+msgid "Order Payment"
 msgstr ""
 
 #: includes/plus-settings-options.php:2221
-msgid "My Account"
+msgid "Thank You Order Details"
 msgstr ""
 
 #: includes/plus-settings-options.php:2230
-msgid "Product Compare"
+msgid "My Account"
 msgstr ""
 
 #: includes/plus-settings-options.php:2239
-msgid "Product Quick View"
+msgid "Product Compare"
 msgstr ""
 
 #: includes/plus-settings-options.php:2248
-msgid "Product Wishlist"
+msgid "Product Quick View"
 msgstr ""
 
 #: includes/plus-settings-options.php:2257
+msgid "Product Wishlist"
+msgstr ""
+
+#: includes/plus-settings-options.php:2266
 msgid "Mini Cart"
 msgstr ""
 
-#: includes/plus-settings-options.php:2269
+#: includes/plus-settings-options.php:2278
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks.js:1
 msgid "Global Block Style"
 msgstr ""
 
-#: includes/plus-settings-options.php:2273
-#: includes/plus-settings-options.php:2280
-#: includes/plus-settings-options.php:2287
-#: includes/plus-settings-options.php:2294
-#: includes/plus-settings-options.php:2302
-#: includes/plus-settings-options.php:2310
-#: includes/plus-settings-options.php:2317
-#: includes/plus-settings-options.php:2324
-#: includes/plus-settings-options.php:2331
-#: includes/plus-settings-options.php:2338
-#: includes/plus-settings-options.php:2345
-#: includes/plus-settings-options.php:2352
+#: includes/plus-settings-options.php:2282
+#: includes/plus-settings-options.php:2289
+#: includes/plus-settings-options.php:2296
+#: includes/plus-settings-options.php:2303
+#: includes/plus-settings-options.php:2311
+#: includes/plus-settings-options.php:2319
+#: includes/plus-settings-options.php:2326
+#: includes/plus-settings-options.php:2333
+#: includes/plus-settings-options.php:2340
+#: includes/plus-settings-options.php:2347
+#: includes/plus-settings-options.php:2354
+#: includes/plus-settings-options.php:2361
 #: dashboard/build/index.js:2
 msgid "Extras"
 msgstr ""
 
-#: includes/plus-settings-options.php:2276
+#: includes/plus-settings-options.php:2285
 msgid "Advanced Border Radius"
 msgstr ""
 
-#: includes/plus-settings-options.php:2283
+#: includes/plus-settings-options.php:2292
 #: assets/js/admin/blocks-essential.js:1
 msgid "Content Hover Effect"
 msgstr ""
 
-#: includes/plus-settings-options.php:2290
+#: includes/plus-settings-options.php:2299
 #: assets/js/admin/blocks-essential.js:1
 msgid "Continuous Animation"
 msgstr ""
 
-#: includes/plus-settings-options.php:2297
+#: includes/plus-settings-options.php:2306
 #: assets/js/admin/blocks.js:1
 msgid "Display Rules"
 msgstr ""
 
-#: includes/plus-settings-options.php:2305
+#: includes/plus-settings-options.php:2314
 msgid "Equal Column Height"
 msgstr ""
 
-#: includes/plus-settings-options.php:2313
+#: includes/plus-settings-options.php:2322
 msgid "Global Tooltip"
 msgstr ""
 
-#: includes/plus-settings-options.php:2320
+#: includes/plus-settings-options.php:2329
 msgid "Magic Scroll"
 msgstr ""
 
-#: includes/plus-settings-options.php:2327
+#: includes/plus-settings-options.php:2336
 msgid "Mouse Parallax"
 msgstr ""
 
-#: includes/plus-settings-options.php:2334
+#: includes/plus-settings-options.php:2343
 #: assets/js/admin/blocks.js:1
 msgid "On Scroll Animation"
 msgstr ""
 
-#: includes/plus-settings-options.php:2341
+#: includes/plus-settings-options.php:2350
 msgid "3D Tilt"
 msgstr ""
 
-#: includes/plus-settings-options.php:2348
+#: includes/plus-settings-options.php:2357
 msgid "GSAP Animation"
 msgstr ""
 
-#: includes/plus-settings-options.php:2817
+#: includes/plus-settings-options.php:2826
 msgid "Invalid HTTP method."
 msgstr ""
 
-#: includes/plus-settings-options.php:2830
+#: includes/plus-settings-options.php:2839
 msgid "Request blocked: destination URL is not in the permitted allowlist."
 msgstr ""
 
-#: includes/plus-settings-options.php:2972
+#: includes/plus-settings-options.php:2981
 msgid "Connect Google Maps API Key"
 msgstr ""
 
-#: includes/plus-settings-options.php:2973
+#: includes/plus-settings-options.php:2982
 msgid "To integrate Google Maps with your Maps Block, please enable the API, paste your Google Maps API key by clicking on the settings gear, and then save the changes."
 msgstr ""
 
-#: includes/plus-settings-options.php:2974
+#: includes/plus-settings-options.php:2983
 msgid "Paste your <a href = \"https://developers.google.com/maps/documentation/embed/get-api-key\" target=\"_blank\" rel=\"noopener noreferrer\"> Google Maps API Key </a>"
 msgstr ""
 
-#: includes/plus-settings-options.php:2975
-#: includes/plus-settings-options.php:3051
+#: includes/plus-settings-options.php:2984
+#: includes/plus-settings-options.php:3060
 #: dashboard/build/index.js:5
 #: dashboard/build/index.js:8
 #: dashboard/build/index.js:10
 msgid "Enter API Key"
 msgstr ""
 
-#: includes/plus-settings-options.php:2980
+#: includes/plus-settings-options.php:2989
 msgid "Enable Google Fonts"
 msgstr ""
 
-#: includes/plus-settings-options.php:2981
+#: includes/plus-settings-options.php:2990
 msgid "To disable Google Fonts, toggle this off. It will prevent any Google Fonts from loading and instead use the system font. If you want to avoid any Google Font requests, simply disable this option."
 msgstr ""
 
-#: includes/plus-settings-options.php:2985
+#: includes/plus-settings-options.php:2994
 msgid "Enable Nexter Global CSS"
 msgstr ""
 
-#: includes/plus-settings-options.php:2986
+#: includes/plus-settings-options.php:2995
 msgid "If you do not plan to use Global CSS from Nexter Blocks and prefer to load it from your theme, you can disable it. It reduces extra CSS & JS loading on your site, ensuring faster performance and complete control over design."
 msgstr ""
 
-#: includes/plus-settings-options.php:2990
+#: includes/plus-settings-options.php:2999
 msgid "Show Nexter Performance in Admin Bar"
 msgstr ""
 
-#: includes/plus-settings-options.php:2991
+#: includes/plus-settings-options.php:3000
 msgid "This option adds the Nexter Performance menu to the WordPress top admin bar, allowing you to purge assets for individual pages or all pages directly from any screen."
 msgstr ""
 
-#: includes/plus-settings-options.php:2998
+#: includes/plus-settings-options.php:3007
 msgid "Load Font Awesome PRO Icons"
 msgstr ""
 
-#: includes/plus-settings-options.php:2999
+#: includes/plus-settings-options.php:3008
 msgid "Connect Font Awesome PRO icons by adding your Font awesome API key in the settings for access to more premium icons for your website."
 msgstr ""
 
-#: includes/plus-settings-options.php:3003
+#: includes/plus-settings-options.php:3012
 #: dashboard/build/index.js:10
 msgid "Paste your Font Awesome PRO Kit ID below <a href = 'https://fontawesome.com/license' target='_blank' rel='noopener noreferrer'> Get ID </a>"
 msgstr ""
 
-#: includes/plus-settings-options.php:3004
+#: includes/plus-settings-options.php:3013
 #: dashboard/build/index.js:10
 msgid "FontAwesome Pro Kit"
 msgstr ""
 
-#: includes/plus-settings-options.php:3012
+#: includes/plus-settings-options.php:3021
 msgid " Enable Ajax Templates"
 msgstr ""
 
-#: includes/plus-settings-options.php:3013
+#: includes/plus-settings-options.php:3022
 msgid "Load templates using Ajax mode for optimal performance. This file will load after the page finishes loading and will dynamically request content as you scroll."
 msgstr ""
 
-#: includes/plus-settings-options.php:3018
+#: includes/plus-settings-options.php:3027
 msgid "Lazy Rendering (SEO Friendly)"
 msgstr ""
 
-#: includes/plus-settings-options.php:3019
+#: includes/plus-settings-options.php:3028
 msgid "If enabled, you can start using the class <b>nxt-lazy-load</b> in places where you want to lazy load content in an SEO-friendly way."
 msgstr ""
 
-#: includes/plus-settings-options.php:3024
+#: includes/plus-settings-options.php:3033
 #: dashboard/build/index.js:10
 msgid "Disable Dashicons"
 msgstr ""
 
-#: includes/plus-settings-options.php:3025
+#: includes/plus-settings-options.php:3034
 msgid "If you don't need Dashicons from Nexter Blocks, you can disable them to reduce unnecessary CSS loading and improve your site's performance."
 msgstr ""
 
-#: includes/plus-settings-options.php:3029
+#: includes/plus-settings-options.php:3038
 msgid "Disable Template Button"
 msgstr ""
 
-#: includes/plus-settings-options.php:3030
+#: includes/plus-settings-options.php:3039
 msgid "Turn off the template import option in the Gutenberg Editor if you’re not planning to use it."
 msgstr ""
 
-#: includes/plus-settings-options.php:3034
+#: includes/plus-settings-options.php:3043
 msgid "Disable Quick Action Bar"
 msgstr ""
 
-#: includes/plus-settings-options.php:3035
+#: includes/plus-settings-options.php:3044
 msgid "Turn off the Quick Action Bar in the Gutenberg editor if you don’t plan to use it."
 msgstr ""
 
-#: includes/plus-settings-options.php:3039
+#: includes/plus-settings-options.php:3048
 msgid "Enable MCP Abilities"
 msgstr ""
 
-#: includes/plus-settings-options.php:3040
+#: includes/plus-settings-options.php:3049
 msgid "If enabled, you can utilize MCP capabilities to enhance automation, streamline workflows, and enable smarter interactions across supported features."
 msgstr ""
 
-#: includes/plus-settings-options.php:3047
+#: includes/plus-settings-options.php:3056
 msgid "Connect Mailchimp CRM"
 msgstr ""
 
-#: includes/plus-settings-options.php:3048
+#: includes/plus-settings-options.php:3057
 msgid " Add your Mailchimp API key to connect with our Mailchimp form block and send emails directly to your CRM."
 msgstr ""
 
-#: includes/plus-settings-options.php:3049
+#: includes/plus-settings-options.php:3058
 msgid "Paste your your <a href = \"https://mailchimp.com/help/about-api-keys/\" target=\"_blank\" rel=\"noopener noreferrer\"> Mailchimp API Key </a> & <a href = \"https://mailchimp.com/help/find-audience-id/\" target=\"_blank\" rel=\"noopener noreferrer\">  List ID </a>"
 msgstr ""
 
-#: includes/plus-settings-options.php:3052
+#: includes/plus-settings-options.php:3061
 msgid "Enter Audience / List ID"
 msgstr ""
 
-#: includes/plus-settings-options.php:3057
+#: includes/plus-settings-options.php:3066
 msgid "Connect Google reCAPTCHA"
 msgstr ""
 
-#: includes/plus-settings-options.php:3058
+#: includes/plus-settings-options.php:3067
 msgid " Add your Google reCAPTCHA Site Key and Secret Key to enable spam protection with our form blocks and secure your site."
 msgstr ""
 
-#: includes/plus-settings-options.php:3059
+#: includes/plus-settings-options.php:3068
 msgid "Place your <a href = \"https://www.google.com/recaptcha/about/\" target=\"_blank\" rel=\"noopener noreferrer\"> Google reCAPTCHA </a> Site Key & Secret Key"
 msgstr ""
 
-#: includes/plus-settings-options.php:3061
+#: includes/plus-settings-options.php:3070
 msgid "Site Key reCAPTCHA v3"
 msgstr ""
 
-#: includes/plus-settings-options.php:3062
+#: includes/plus-settings-options.php:3071
 msgid "Secret Key reCAPTCHA v3"
 msgstr ""
 
-#: includes/plus-settings-options.php:3067
+#: includes/plus-settings-options.php:3076
 msgid " Add Event Tracking ID"
 msgstr ""
 
-#: includes/plus-settings-options.php:3068
+#: includes/plus-settings-options.php:3077
 msgid "Add your Facebook Pixel ID and GA4 ID here to enable event tracking for your clicks. This will allow you to track events directly from WordPress for your ads and GA4 analytics."
 msgstr ""
 
-#: includes/plus-settings-options.php:3069
+#: includes/plus-settings-options.php:3078
 msgid "Paste your your <a href = \"https://support.google.com/analytics/answer/12270356\" target=\"_blank\" rel=\"noopener noreferrer\">  GA4 Measurement ID </a> & <a href = \"https://www.facebook.com/business/help/952192354843755?id=1205376682832142\" target=\"_blank\" rel=\"noopener noreferrer\">  Facebook Pixel </a>"
 msgstr ""
 
-#: includes/plus-settings-options.php:3071
+#: includes/plus-settings-options.php:3080
 msgid "GA4 ID"
 msgstr ""
 
-#: includes/plus-settings-options.php:3072
+#: includes/plus-settings-options.php:3081
 msgid "Facebook Pixel ID"
 msgstr ""
 
-#: includes/plus-settings-options.php:3078
+#: includes/plus-settings-options.php:3087
 msgid "Enable Form Submission Menu"
 msgstr ""
 
-#: includes/plus-settings-options.php:3079
+#: includes/plus-settings-options.php:3088
 msgid "Keep the Form Submission menu visible in the WordPress admin to view, manage, and export entries collected from Nexter form blocks."
 msgstr ""
 
-#: includes/plus-settings-options.php:3083
+#: includes/plus-settings-options.php:3092
 msgid "Enable WooCommerce Swatches"
 msgstr ""
 
-#: includes/plus-settings-options.php:3084
+#: includes/plus-settings-options.php:3093
 msgid "If you need WooCommerce Swatches from Nexter Blocks, you can enable them to add swatches to your WooCommerce products."
 msgstr ""
 
@@ -3185,6 +3211,8 @@ msgstr ""
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:10
+#: dashboard/code-snippets/index.js:2
+#: dashboard/theme-builder/build/index.js:1
 msgid "Dismiss"
 msgstr ""
 
@@ -3338,6 +3366,7 @@ msgstr ""
 #: assets/js/admin/blocks.js:1
 #: dashboard/build/522.js:5
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Description"
 msgstr ""
 
@@ -6078,6 +6107,7 @@ msgstr ""
 
 #: assets/js/admin/blocks-advanced.js:1
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "HTML"
 msgstr ""
 
@@ -6141,6 +6171,7 @@ msgstr ""
 
 #: assets/js/admin/blocks-advanced.js:1
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Inherit"
 msgstr ""
 
@@ -6665,6 +6696,7 @@ msgstr ""
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:5
 #: dashboard/build/index.js:10
+#: dashboard/code-snippets/index.js:5
 #: dashboard/theme-builder/build/index.js:1
 msgid "Active"
 msgstr ""
@@ -8042,6 +8074,7 @@ msgstr ""
 #: assets/js/admin/blocks-essential.js:1
 #: dashboard/build/522.js:4
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:5
 msgid "Location"
 msgstr ""
 
@@ -8610,6 +8643,7 @@ msgstr ""
 #: assets/js/admin/blocks-creative.js:1
 #: assets/js/admin/blocks.js:1
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Author"
 msgstr ""
 
@@ -8717,6 +8751,7 @@ msgstr ""
 
 #: assets/js/admin/blocks-creative.js:1
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "CSS"
 msgstr ""
 
@@ -8988,6 +9023,7 @@ msgstr ""
 
 #: assets/js/admin/blocks-creative.js:1
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Code"
 msgstr ""
 
@@ -10072,6 +10108,7 @@ msgstr ""
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 #: dashboard/theme-builder/build/index.js:1
 msgid "Install WDesignKit"
 msgstr ""
@@ -10198,6 +10235,7 @@ msgstr ""
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:3
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 msgid "All"
 msgstr ""
 
@@ -10305,6 +10343,7 @@ msgstr ""
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
 #: dashboard/build/index.js:8
+#: dashboard/code-snippets/index.js:2
 #: dashboard/theme-builder/build/index.js:1
 msgid "Delete"
 msgstr ""
@@ -10977,6 +11016,7 @@ msgstr ""
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks.js:1
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Saving"
 msgstr ""
 
@@ -10985,6 +11025,7 @@ msgstr ""
 #: dashboard/build/522.js:4
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:10
+#: dashboard/code-snippets/index.js:5
 msgid "Saved"
 msgstr ""
 
@@ -11098,6 +11139,7 @@ msgstr ""
 #: dashboard/build/index.js:8
 #: dashboard/build/index.js:10
 #: dashboard/build/index.js:16
+#: dashboard/code-snippets/index.js:2
 msgid "Save"
 msgstr ""
 
@@ -11105,6 +11147,7 @@ msgstr ""
 #: assets/js/admin/blocks.js:1
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:8
+#: dashboard/code-snippets/index.js:2
 msgid "Desktop"
 msgstr ""
 
@@ -11203,6 +11246,8 @@ msgstr ""
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:5
 #: dashboard/build/index.js:10
+#: dashboard/code-snippets/index.js:1
+#: dashboard/code-snippets/index.js:2
 #: dashboard/theme-builder/build/index.js:1
 msgid "Cancel"
 msgstr ""
@@ -13494,6 +13539,7 @@ msgstr ""
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks-listing.js:1
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Tag"
 msgstr ""
 
@@ -14333,6 +14379,7 @@ msgstr ""
 #: assets/js/admin/blocks-listing.js:1
 #: dashboard/build/index.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:1
 msgid "Pagination"
 msgstr ""
 
@@ -14898,6 +14945,7 @@ msgstr ""
 
 #: assets/js/admin/blocks-essential.js:1
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Windows"
 msgstr ""
 
@@ -15636,12 +15684,15 @@ msgstr ""
 #: assets/js/admin/blocks-listing.js:1
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 msgid "Category"
 msgstr ""
 
 #: assets/js/admin/blocks-listing.js:1
 #: dashboard/build/522.js:1
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:2
+#: dashboard/code-snippets/index.js:6
 msgid "Tags"
 msgstr ""
 
@@ -16521,11 +16572,6 @@ msgstr ""
 
 #: assets/js/admin/blocks-pro.js:1
 #: assets/js/admin/blocks.js:1
-msgid "90+ WordPress Blocks"
-msgstr ""
-
-#: assets/js/admin/blocks-pro.js:1
-#: assets/js/admin/blocks.js:1
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:5
 msgid "1600+ Pre-made Starter Templates"
@@ -16553,6 +16599,7 @@ msgstr ""
 
 #: assets/js/admin/blocks-social.js:1
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Posts"
 msgstr ""
 
@@ -17043,6 +17090,8 @@ msgstr ""
 #: assets/js/admin/blocks-social.js:1
 #: dashboard/build/522.js:1
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:2
+#: dashboard/code-snippets/index.js:5
 msgid "Language"
 msgstr ""
 
@@ -20094,7 +20143,6 @@ msgstr ""
 msgid "Search blocks"
 msgstr ""
 
-#. translators: %s: file size
 #: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/theme-builder/build/index.js:1
@@ -20103,6 +20151,7 @@ msgstr ""
 
 #: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
+#: dashboard/code-snippets/index.js:2
 #: dashboard/theme-builder/build/index.js:1
 msgid "Activating WDesignKit"
 msgstr ""
@@ -20123,6 +20172,7 @@ msgstr ""
 #: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 #: dashboard/theme-builder/build/index.js:1
 msgid "Activate WDesignKit"
 msgstr ""
@@ -20136,6 +20186,7 @@ msgstr ""
 #: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 #: dashboard/theme-builder/build/index.js:1
 msgid "Inactive"
 msgstr ""
@@ -20144,6 +20195,7 @@ msgstr ""
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 #: dashboard/theme-builder/build/index.js:1
 msgid "Draft"
 msgstr ""
@@ -20169,6 +20221,7 @@ msgstr ""
 #: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 #: dashboard/theme-builder/build/index.js:1
 msgid "The file could not be imported."
 msgstr ""
@@ -20176,6 +20229,7 @@ msgstr ""
 #: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 #: dashboard/theme-builder/build/index.js:1
 msgid "The file could not be uploaded. Check your connection and try again."
 msgstr ""
@@ -20191,6 +20245,7 @@ msgstr ""
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:4
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 #: dashboard/theme-builder/build/index.js:1
 msgid "Import"
 msgstr ""
@@ -20198,6 +20253,7 @@ msgstr ""
 #: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 #: dashboard/theme-builder/build/index.js:1
 msgid "File"
 msgstr ""
@@ -20230,6 +20286,7 @@ msgstr ""
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:5
 #: dashboard/build/index.js:12
+#: dashboard/code-snippets/index.js:6
 #: dashboard/theme-builder/build/index.js:1
 msgid "Not now"
 msgstr ""
@@ -20303,6 +20360,7 @@ msgstr ""
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 #: dashboard/theme-builder/build/index.js:1
 msgid "Export"
 msgstr ""
@@ -20312,6 +20370,7 @@ msgstr ""
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 #: dashboard/theme-builder/build/index.js:1
 #, js-format
 msgid "Edit %s"
@@ -20328,6 +20387,7 @@ msgstr ""
 #: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 #: dashboard/theme-builder/build/index.js:1
 #, js-format
 msgid "More actions for %s"
@@ -20429,6 +20489,7 @@ msgstr ""
 #: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 #: dashboard/theme-builder/build/index.js:1
 msgid "Upgrade to Pro"
 msgstr ""
@@ -20529,6 +20590,7 @@ msgstr ""
 #: dashboard/build/182.js:1
 #: dashboard/build/185.js:1
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 #: dashboard/theme-builder/build/index.js:1
 msgid "Install Nexter Extension"
 msgstr ""
@@ -20567,57 +20629,65 @@ msgid "This removes the template for good and it stops showing on the site right
 msgstr ""
 
 #: dashboard/build/522.js:1
-msgid "50+ WordPress Extensions"
-msgstr ""
-
-#: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Replace 50+ WordPress Plugins by Enabling Nexter Extension"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Skip the hassle of managing dozens of separate plugins. Nexter Extension gives you everything you need in one lightweight, modular package security tools, performance boosters, advanced site controls, and design flexibility without slowing down your site or breaking your workflow."
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:3
+#: dashboard/code-snippets/index.js:2
 msgid "Explore All Features"
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:10
+#: dashboard/code-snippets/index.js:2
 msgid "Nexter Extension"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Add functionalities instantly without writing code from scratch"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Fully editable to match your needs"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Save time with ready-to-use snippets"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Explore multiple use cases and conditions"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Why Do I Need to Install WDesignKit Plugin?"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "The Nexter Extension’s Code Snippets feature lets you write and manage your own custom code, but with WDesignKit, you also get access to a library of ready-made snippets. We have kept it as a separate plugin so your custom code stays safe and organized. It works seamlessly with Nexter and won’t affect performance. The best part? It comes completely free with Nexter, giving you more power out of the box."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Do I Have to Pay for Snippets?"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Not at all! All WDesignKit snippets are 100% free for Nexter users. You can instantly explore, import, and customize pre-built snippets, without paying anything extra."
 msgstr ""
 
@@ -20638,6 +20708,7 @@ msgid "Could not install WDesignKit. Please try again, or install it from Plugin
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Import Pre-Made Code Snippets for Nexter Extension"
 msgstr ""
 
@@ -20652,2087 +20723,2606 @@ msgid "Learn More"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "PHP"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Functions that run on the server"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Markup and content blocks"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Styles for the site"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "JavaScript"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Scripts that run in the browser"
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:2
+#: dashboard/code-snippets/index.js:5
 msgid "WDesignKit plugin URL not found. Please ensure WDesignKit is properly installed and activated."
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:2
+#: dashboard/code-snippets/index.js:5
 msgid "Failed to load WDesignKit interface. Please check if WDesignKit is properly installed and activated."
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:2
+#: dashboard/code-snippets/index.js:5
 msgid "Error opening WDesignKit interface. Please try again."
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:2
+#: dashboard/code-snippets/index.js:5
 msgid "Please save the snippet first before exporting."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Back to the dashboard"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Import snippets"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Bring in snippets exported from this or another site."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Snippets imported"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "A .json file from Export, up to 10 MB"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Snippet file to import"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "A snippet whose name already exists here is skipped, so nothing you have is overwritten."
 msgstr ""
 
 #. translators: %d: count
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Code Snippets settings"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Read how it works"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Settings saved"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Could not save the settings"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Admin bar info"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Adds a menu to the admin bar listing which snippets ran on the page you are viewing."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Some snippets could not be changed"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "A snippet with an error is kept off so it cannot break the site. Open it to see why."
 msgstr ""
 
 #. translators: %d: count
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Some snippets could not be deleted"
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 msgid "On"
 msgstr ""
 
 #. translators: %s: snippet name
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 #, js-format
 msgid "Run %s"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Snippet"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "(no name)"
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:2
+#: dashboard/code-snippets/index.js:6
 msgid "Priority"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Updated"
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 msgid "Actions"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Save to cloud"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Cloud library"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Upgrade"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Add snippet"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Turn Code Snippets off"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Code Snippets module"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Could not turn Code Snippets off"
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 msgid "Please try again."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "New:"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Connect to the WDesignKit cloud"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "to import ready-made snippets or save your own."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Add your first snippet"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Add PHP, HTML, CSS or JavaScript to your site without editing theme files. A snippet that causes an error is turned off before it can break anything."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Search snippets"
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 msgid "Turn on"
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 msgid "Turn off"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "No snippet matches that"
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 msgid "Clear search"
 msgstr ""
 
 #. translators: %s: language
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 #, js-format
 msgid "No %s snippets yet"
 msgstr ""
 
 #. translators: %s: language
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 #, js-format
 msgid "Add %s snippet"
 msgstr ""
 
 #. translators: %d: count
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "This removes it for good and it stops running right away. Export it first if you may need it again."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Turn off Code Snippets?"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "None of your snippets will run on the site until you turn Code Snippets back on. Your snippets are kept."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Afghanistan"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Åland Islands"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Albania"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Algeria"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "American Samoa"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Andorra"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Angola"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Anguilla"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Antarctica"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Antigua and Barbuda"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Argentina"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Armenia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Aruba"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Australia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Austria"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Azerbaijan"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Bahamas"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Bahrain"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Bangladesh"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Barbados"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Belarus"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Belgium"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Belize"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Benin"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Bermuda"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Bhutan"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Bolivia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Bonaire, Sint Eustatius and Saba"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Bosnia and Herzegovina"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Botswana"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Bouvet Island"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Brazil"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "British Indian Ocean Territory"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Brunei Darussalam"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Bulgaria"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Burkina Faso"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Burundi"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Cabo Verde"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Cambodia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Cameroon"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Canada"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Cayman Islands"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Central African Republic"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Chad"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Chile"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "China"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Christmas Island"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Cocos (Keeling) Islands"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Colombia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Comoros"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Congo"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Congo, Democratic Republic of the"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Cook Islands"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Costa Rica"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Côte d'Ivoire"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Croatia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Cuba"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Curaçao"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Cyprus"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Czechia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Denmark"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Djibouti"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Dominica"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Dominican Republic"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Ecuador"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Egypt"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "El Salvador"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Equatorial Guinea"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Eritrea"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Estonia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Eswatini"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Ethiopia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Falkland Islands (Malvinas)"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Faroe Islands"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Fiji"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Finland"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "France"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "French Guiana"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "French Polynesia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "French Southern Territories"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Gabon"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Gambia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Germany"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Ghana"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Gibraltar"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Greece"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Greenland"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Grenada"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Guadeloupe"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Guam"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Guatemala"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Guernsey"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Guinea"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Guinea-Bissau"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Guyana"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Haiti"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Heard Island and McDonald Islands"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Holy See (Vatican City State)"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Honduras"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Hong Kong"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Hungary"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Iceland"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "India"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Indonesia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Iran, Islamic Republic of"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Iraq"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Ireland"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Isle of Man"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Israel"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Italy"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Jamaica"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Japan"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Jersey"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Jordan"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Kazakhstan"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Kenya"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Kiribati"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Korea, Democratic People's Republic of"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Korea, Republic of"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Kuwait"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Kyrgyzstan"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Lao People's Democratic Republic"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Latvia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Lebanon"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Lesotho"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Liberia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Libya"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Liechtenstein"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Lithuania"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Luxembourg"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Macao"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "North Macedonia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Madagascar"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Malawi"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Malaysia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Maldives"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Mali"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Malta"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Marshall Islands"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Martinique"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Mauritania"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Mauritius"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Mayotte"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Mexico"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Micronesia, Federated States of"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Moldova, Republic of"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Monaco"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Mongolia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Montenegro"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Montserrat"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Morocco"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Mozambique"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Myanmar"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Namibia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Nauru"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Nepal"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Netherlands"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "New Caledonia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "New Zealand"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Nicaragua"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Niger"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Nigeria"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Niue"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Norfolk Island"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Northern Mariana Islands"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Norway"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Oman"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Pakistan"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Palau"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Palestine, State of"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Panama"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Papua New Guinea"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Paraguay"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Peru"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Philippines"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Pitcairn"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Poland"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Portugal"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Puerto Rico"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Qatar"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Réunion"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Romania"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Russian Federation"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Rwanda"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Saint Barthélemy"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Saint Helena, Ascension and Tristan da Cunha"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Saint Kitts and Nevis"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Saint Lucia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Saint Martin (French part)"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Saint Pierre and Miquelon"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Saint Vincent and the Grenadines"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Samoa"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "San Marino"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Sao Tome and Principe"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Saudi Arabia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Senegal"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Serbia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Seychelles"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Sierra Leone"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Singapore"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Sint Maarten (Dutch part)"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Slovakia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Slovenia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Solomon Islands"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Somalia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "South Africa"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "South Georgia and the South Sandwich Islands"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "South Sudan"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Spain"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Sri Lanka"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Sudan"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Suriname"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Svalbard and Jan Mayen"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Sweden"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Switzerland"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Syrian Arab Republic"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Taiwan, Province of China"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Tajikistan"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Tanzania, United Republic of"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Thailand"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Timor-Leste"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Togo"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Tokelau"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Tonga"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Trinidad and Tobago"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Tunisia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Turkey"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Turkmenistan"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Turks and Caicos Islands"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Tuvalu"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Uganda"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Ukraine"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "United Arab Emirates"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "United Kingdom"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "United States"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "United States Minor Outlying Islands"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Uruguay"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Uzbekistan"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Vanuatu"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Venezuela, Bolivarian Republic of"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Viet Nam"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Virgin Islands, British"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Virgin Islands, U.S."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Wallis and Futuna"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Western Sahara"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Yemen"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Zambia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Zimbabwe"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "User Conditions"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "User Login Status"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Control visibility based on whether user is logged in or out. Perfect for showing different content to members vs visitors."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Logged In"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Logged Out"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "User Role Type"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Target specific users based on their WordPress role (Administrator, Editor, Author, etc.). Great for role-based content access."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Custom User Meta Field"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Check custom user metadata fields. Use \"meta_key\" to check existence or \"meta_key=value\" to match specific values. Ideal for custom user data."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "meta_key or meta_key=value"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Type of Device"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Show content based on visitor device type. Perfect for responsive design customizations and mobile-specific features."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Mobile"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Browser Name"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Target users based on their web browser. Useful for browser-specific styling, features, or compatibility messages."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Google Chrome"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Mozilla Firefox"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Safari"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Microsoft Edge"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Opera"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Opera Mini"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Brave Browser"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Vivaldi"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Samsung Internet"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Internet Explorer"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Operating System (OS)"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Display content based on visitor operating system. Great for platform-specific instructions or download links."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "iPhone"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "OpenBSD"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "SunOS"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Linux"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Mac OS"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "QNX"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "BeOS"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "OS/2"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Search Bot"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Cookie Key Name"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Check if a specific browser cookie exists. Perfect for tracking user preferences, consent states, or custom application data."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "cookie_name"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Cookie Value Match"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Match specific cookie values using \"cookie_name=value\" format. Ideal for tracking user settings, A/B test variants, or personalization."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "cookie_name=value"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Visitor Country"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Show content based on visitor geographic location. Great for country-specific offers, legal notices, or localized content."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Visitor Continent"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Target users by continent for broad geographic targeting. Useful for regional promotions or timezone-appropriate content."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Africa"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Asia"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Europe"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "North America"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Oceania"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "South America"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Session Variable Name"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Check PHP session variables. Use \"session_key\" to verify existence or \"session_key=value\" for specific values. Great for user state tracking."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "session_key or session_key=value"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Content Location Conditions"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Target Page Type"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Target specific WordPress page types like homepage, blog, search results, or 404 pages. Essential for page-specific customizations."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Front Page"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Blog Page"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Search Page"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "404 Page"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Author Page"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Date Archive"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Singular"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Archive"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Entire Website"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Target Post Type"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Show content on specific WordPress post types (posts, pages, custom post types). Perfect for content type-specific functionality."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Pages"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Attachments"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Taxonomy Archive Page"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Target taxonomy archive pages like category, tag, or custom taxonomy listings. Great for archive-specific customizations."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Category Archive"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Tag Archive"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Post Format Archive"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Product Category Archive (WooCommerce)"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Product Tag Archive (WooCommerce)"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Download Category Archive (EDD)"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Download Tag Archive (EDD)"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Any Custom Taxonomy Archive"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Type of Taxonomy"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Match specific taxonomy types in your WordPress site. Useful for targeting content related to specific classification systems."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Taxonomy Name (Term)"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Target specific taxonomy terms (categories, tags, etc.). Search and select exact terms for precise content targeting."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Full Page URL"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Match URLs using exact match, contains, starts with, or ends with patterns. Perfect for URL-based targeting and redirects."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Post Meta Field (Custom Key)"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Check custom post metadata. Use \"meta_key\" to verify existence or \"meta_key=value\" for specific values. Great for custom fields."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Post Publication Status"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Target posts based on their publishing status. Useful for draft previews, private content, or status-specific functionality."
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 msgid "Published"
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 msgid "Private"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Pending Review"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Auto-Draft"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Trash"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Specific Posts or Pages"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Target specific posts or pages by searching and selecting them. Perfect for page-specific customizations or exclusions."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Assigned Page Template"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Show content based on the WordPress template being used. Great for template-specific styling or functionality."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Default Template"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Page Template"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Single Template"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Archive Template"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Custom Template"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Target content based on post/page author. Search and select specific authors for author-based customizations."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "URL Path (after domain)"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Match URL paths with wildcard support. Use \"/path\" for exact match or \"/path/*\" for wildcard patterns. Great for section-based targeting."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "/path or /path/* (wildcards supported)"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "HTTP Referrer URL"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Target visitors based on referring website. Perfect for tracking traffic sources, showing referrer-specific content, or welcome messages."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "https://example.com or google.com (supports wildcards)"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Visitor User Agent String"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Match browser user agent strings for detailed browser/device detection. Supports wildcards for flexible matching patterns."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Mozilla/5.0* or Chrome or Mobile (supports wildcards)"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "URL Query Parameter"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Check URL parameters. Use \"param_name\" to verify existence or \"param_name=value\" for specific values. Great for tracking campaigns."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "param_name or param_name=value"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "eCommerce Conditions"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Specific WooCommerce Page"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Target specific WooCommerce pages like shop, cart, checkout, or product pages. Essential for eCommerce-specific customizations."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Shop Page"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Cart Page"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Checkout Page"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "My Account Page"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Single Product"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Product Category"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Product Tag"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "WooCommerce Customer Order Count"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Target customers based on their total order count. Perfect for loyalty programs and repeat customer incentives."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "WooCommerce Customer Lifetime Spend"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Target customers based on their lifetime spending amount. Great for VIP programs and spending-based tier benefits."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "WooCommerce Current Cart Total"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Show content based on current cart value. Perfect for free shipping thresholds, minimum order promotions, and cart-based incentives."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "WooCommerce Specific Product in Cart"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Check if specific products are currently in cart. Ideal for product-specific upsells, cross-sells, and complementary offers."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Specific EDD Page"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Target specific Easy Digital Downloads pages like checkout, purchase history, or download pages. Perfect for digital store customizations."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "EDD Checkout"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Purchase History"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Single Download"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Download Category"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Download Tag"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Specific MemberPress Page"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Target specific MemberPress pages like login, account, pricing, or checkout. Essential for membership site customizations."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Login Page"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Account Page"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Thank You Page"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Specific MemberPress User"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Target users based on their active MemberPress membership. Perfect for member-exclusive content and subscription-based access control."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Advanced Conditions"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Specific Date"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Show content based on specific dates or date ranges. Perfect for time-sensitive promotions, seasonal content, and event-based displays."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Specific Date & Time"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Precise date and time targeting with hour/minute control. Ideal for flash sales, limited-time offers, and timezone-specific content."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Specific Day of the Week"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Target content based on specific days of the week. Great for day-specific promotions, business hours, and weekly recurring content."
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 msgid "Monday"
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 msgid "Tuesday"
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 msgid "Wednesday"
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 msgid "Thursday"
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 msgid "Friday"
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 msgid "Saturday"
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:2
 msgid "Sunday"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Time of Day (Hour/Minute)"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Display content based on the current time of day. Perfect for business hours, time-based greetings, and daily scheduling."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Triggered Snippet Condition"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Check if another snippet has already loaded on the page. Great for preventing conflicts and creating snippet dependencies."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Search for a snippet..."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Visitor IP Address"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Target specific IP addresses or ranges using CIDR notation. Useful for internal testing, admin access, or blocking/allowing specific IPs."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "192.168.1.1 or 10.0.0.0/8 (CIDR supported)"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "is"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "is not"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "contains"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "does not contain"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "starts with"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "ends with"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "exists"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "does not exist"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "before"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "after"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "greater than"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "less than"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "is empty"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "is not empty"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "has active subscription"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "has no subscription"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "has expired subscription"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "is active"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "is inactive"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "is loaded"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "is not loaded"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Available Snippets"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Authors"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Conditions"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Create advanced conditional logic using the same powerful conditions from Include/Exclude rules to control when your code snippet should run."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Use conditional logic"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Select values..."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Search for authors..."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Type to search..."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Select date..."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Select date & time..."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Enter number..."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Enter value(s)..."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Enter meta key to check (e.g. _thumbnail_id)"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Format: meta_key=meta_value or just meta_key"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Enter value..."
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "And"
 msgstr ""
 
 #: dashboard/build/522.js:1
+#: dashboard/code-snippets/index.js:2
 msgid "Remove condition"
 msgstr ""
 
@@ -22741,873 +23331,1093 @@ msgstr ""
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:3
 #: dashboard/build/index.js:11
+#: dashboard/code-snippets/index.js:2
+#: dashboard/code-snippets/index.js:5
 msgid "Pro"
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/522.js:4
 #: dashboard/build/index.js:2
+#: dashboard/code-snippets/index.js:2
+#: dashboard/code-snippets/index.js:5
 msgid "Not installed"
 msgstr ""
 
 #: dashboard/build/522.js:1
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:2
+#: dashboard/code-snippets/index.js:5
 msgid "This is a PRO feature - Click to upgrade"
 msgstr ""
 
 #. translators: %s: Plugin type
 #: dashboard/build/522.js:2
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:3
+#: dashboard/code-snippets/index.js:6
 #, js-format
 msgid "%s plugin is required for this field"
 msgstr ""
 
 #: dashboard/build/522.js:2
+#: dashboard/code-snippets/index.js:3
 msgid "OR"
 msgstr ""
 
 #: dashboard/build/522.js:2
+#: dashboard/code-snippets/index.js:3
 msgid "Add an OR group"
 msgstr ""
 
 #. translators: %s: Plugin name
 #: dashboard/build/522.js:3
+#: dashboard/code-snippets/index.js:4
 #, js-format
 msgid "%s Plugin not installed"
 msgstr ""
 
 #. translators: %s: Plugin name
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 #, js-format
 msgid "Please install and activate %s to use this feature."
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Install Plugin"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Run on All Pages (Frontend + Admin)"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Run this PHP snippet on every page (frontend and backend)"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Frontend Pages Only"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Run this snippet only on the frontend of the site"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Admin Dashboard Only"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Run this snippet only in the WordPress admin area"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Global Header (All Pages)"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert into the site-wide header area"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Global Body (All Pages)"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert into the site-wide body area"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Global Footer (All Pages)"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert into the site-wide footer area"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Admin Header Area"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert into the WordPress admin header area"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Admin Footer Area"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert into the WordPress admin footer area"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert Before Element"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before a selected HTML element using CSS selector"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert After Element"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after a selected HTML element using CSS selector"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert at Start of Element"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content at the start of the selected HTML element"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert at End of Element"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content at the end of the selected HTML element"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Replace Target Element"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Replace the selected HTML element with your custom content"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Post Element"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before the entire post element"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After Post Element"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after the entire post element"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Post Content"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before the main content area"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After Post Content"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after the main content area"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Paragraph"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before a specific paragraph"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After Paragraph"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after a specific paragraph"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Post Excerpt"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before the excerpt in listings"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After Post Excerpt"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after the excerpt in listings"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Between Posts in Loop"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content between post listings"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Each Post in Loop"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before individual posts in archive pages"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before X Post"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before a specific post number (e.g., before 3rd post)"
 msgstr ""
 
 #: dashboard/build/522.js:4
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Post Number"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Enter post number (e.g., 3)"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After X Post"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after a specific post number (e.g., after 2nd post)"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Enter post number (e.g., 2)"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After X Words in Content"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after a specified number of words"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert Every X Words"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content at intervals of a specified word count"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After 25% of Content"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after the first 25% of the content"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After 33% of Content"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after 33% of the content"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Midpoint (50%) of Content"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content in the middle of the main content"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After 66% of Content"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after 66% of the content"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After 75% of Content"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after 75% of the content"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After 80% of Content"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after 80% of the content"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Product Listing"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before product listing on shop/archive pages"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After Product Listing"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after product listing on shop/archive pages"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Single Product"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before the single product wrapper"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After Single Product"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after the single product wrapper"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Product Summary"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before the summary section of single product"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After Product Summary"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after the summary section of single product"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Cart Content"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before the cart contents"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After Cart Content"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after the cart contents"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Checkout Form"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before the checkout form"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After Checkout Form"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after the checkout form"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Checkout Button"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before the checkout button"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After Checkout Button"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after the checkout button"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Thank You Page"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before the order confirmation (Thank You) page"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Purchase Button"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before the purchase/download button"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After Purchase Button"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after the purchase/download button"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Single Download"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before the single download content"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After Single Download"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after the single download content"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Checkout Cart"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before the EDD checkout cart"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After Checkout Cart"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after the EDD checkout cart"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before the EDD checkout form"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after the EDD checkout form"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Registration Form"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content above the MemberPress registration form"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Submit (Checkout) Button"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before the MemberPress checkout submit button"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Coupon (Checkout) Field"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before the coupon field in checkout"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Content (Subscription Tab)"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before the subscriptions section in MemberPress"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Submit Button (Login Form)"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before the login form submit button"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Before Unauthorized Message"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content before unauthorized access message"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "After Unauthorized Message"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert content after unauthorized access message"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Create"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Update"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "An error occurred while fetching data."
 msgstr ""
 
 #: dashboard/build/522.js:4
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Please Enter Snippet Name"
 msgstr ""
 
 #: dashboard/build/522.js:4
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Enter Title of Snippet"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Please Enter Some Code"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Code has lint errors. Please fix them before saving."
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Unknown error"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Code lint error at line"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "errors total"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "An error occurred"
 msgstr ""
 
 #: dashboard/build/522.js:4
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:5
 msgid "Automatic Placement"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert via Shortcode"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Start Date"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "End Date"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Back to all snippets"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Untitled snippet"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "New snippet"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Run this snippet"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Command / Ctrl + S to save"
 msgstr ""
 
 #: dashboard/build/522.js:4
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:5
 msgid "Save changes"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Create snippet"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Insert attribute"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Where it runs"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Run it automatically in a spot you pick, or only where you paste its shortcode."
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Method"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Run on AJAX requests"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "Notice"
 msgstr ""
 
 #: dashboard/build/522.js:4
+#: dashboard/code-snippets/index.js:5
 msgid "No supported eCommerce plugins detected. Install and activate WooCommerce, Easy Digital Downloads, or MemberPress to access eCommerce-specific code snippet locations."
 msgstr ""
 
 #: dashboard/build/522.js:4
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Click to select this location"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Word Count"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Insert content after this many words in the post/page content."
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Word Interval"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Insert content at regular intervals of this many words throughout the post/page content."
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Insert content before this post number (e.g., 3 = before 3rd post)."
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Insert content after this post number (e.g., 2 = after 2nd post)."
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "CSS Selector"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Enter a CSS selector to target specific HTML elements (e.g., '.my-class', '#header', 'div.content')"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Target elements using CSS selectors. Examples: .class-name, #element-id, tag.class, [attribute='value']"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Element Index"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "When multiple elements match the CSS selector, specify which one to target (0 = first match, 1 = second match, etc.)"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Choose which element to target when multiple elements match the CSS selector. 0 targets ALL matches, 1 targets the first match, 2 targets the second match, and so on."
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Generated Shortcode"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Save the snippet to generate and view the shortcode."
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "User-Defined Shortcode"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Shortcode Name"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Shortcode Parameters"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Type attribute and press Enter or comma to add"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Shortcode Usage Locations"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Find where this shortcode is used"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Compress Output"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Compress by removing spaces & comments"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Compress output"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Snippet details"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Details"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "For example: Disable emojis"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "What it does, for whoever opens it next."
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Press Enter or a comma after each tag."
 msgstr ""
 
 #. translators: %s: tag
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 #, js-format
 msgid "Remove tag %s"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Timing"
 msgstr ""
 
 #: dashboard/build/522.js:5
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Schedule"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Run only between these dates. Leave empty to run all the time."
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Scheduling is a Pro feature"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Lower numbers run first. The default is 10."
 msgstr ""
 
 #. translators: %s: plugin name
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 #, js-format
 msgid "%s is not installed"
 msgstr ""
 
 #. translators: %s: plugin name
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 #, js-format
 msgid "This location needs %s. Install and activate it, then come back to pick it."
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Install plugin"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "CSS Selectors are a PRO feature"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Content-based insertion is a PRO feature"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Scheduling is a PRO feature"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Device targeting is a PRO feature"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Conditional logic is a PRO feature"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Shortcode is a PRO feature"
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Upgrade to Nexter Extension PRO Unlimited Site Plan to unlock the ability to insert snippets anywhere on your site using CSS selectors to target any HTML element."
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Upgrade to Nexter Extension PRO Unlimited Site Plan to unlock advanced content-based insertion options to precisely control where your snippets appear."
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Upgrade to Nexter Extension PRO Unlimited Site Plan to unlock powerful scheduling options to limit when your snippet is active on the site."
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Upgrade to Nexter Extension PRO Unlimited Site Plan to unlock device targeting options to control when your snippets appear on different devices."
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Upgrade to Nexter Extension PRO Unlimited Site Plan to unlock dynamic conditional logic to show snippets based on device, date, time, and more."
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Upgrade to Nexter Extension PRO Unlimited Site Plan to unlock custom shortcodes with advanced attributes to manually place snippets anywhere on your site."
 msgstr ""
 
 #: dashboard/build/522.js:5
+#: dashboard/code-snippets/index.js:6
 msgid "Upgrade to Nexter Extension PRO Unlimited Site Plan to unlock all advanced snippet features including flexible insertion options, powerful scheduling, device targeting, conditional logic, and more."
 msgstr ""
 
@@ -23623,6 +24433,7 @@ msgstr ""
 #: dashboard/build/index.js:1
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:1
 msgid "Loading"
 msgstr ""
 
@@ -23643,78 +24454,101 @@ msgid "Choose file"
 msgstr ""
 
 #: dashboard/build/index.js:1
+#: dashboard/code-snippets/index.js:1
+#: dashboard/theme-builder/build/index.js:1
 msgid "Search…"
 msgstr ""
 
 #: dashboard/build/index.js:1
+#: dashboard/code-snippets/index.js:1
 msgid "Filter"
 msgstr ""
 
 #: dashboard/build/index.js:1
+#: dashboard/code-snippets/index.js:1
 msgid "Bulk actions"
 msgstr ""
 
 #. translators: %d: number of selected items
 #: dashboard/build/index.js:1
 #: dashboard/build/index.js:6
+#: dashboard/code-snippets/index.js:1
 #, js-format
 msgid "%d selected"
 msgstr ""
 
 #: dashboard/build/index.js:1
+#: dashboard/code-snippets/index.js:1
 msgid "Clear selection"
 msgstr ""
 
 #: dashboard/build/index.js:1
+#: dashboard/code-snippets/index.js:1
 msgid "Select all"
 msgstr ""
 
 #: dashboard/build/index.js:1
+#: dashboard/code-snippets/index.js:1
 msgid "Nothing to show yet"
 msgstr ""
 
 #: dashboard/build/index.js:1
 #: dashboard/build/index.js:5
 #: dashboard/build/index.js:9
+#: dashboard/code-snippets/index.js:1
 msgid "Previous page"
 msgstr ""
 
 #: dashboard/build/index.js:1
 #: dashboard/build/index.js:5
 #: dashboard/build/index.js:10
+#: dashboard/code-snippets/index.js:1
 msgid "Next page"
 msgstr ""
 
 #. translators: 1: first row shown, 2: last row shown, 3: total rows
 #: dashboard/build/index.js:2
+#: dashboard/code-snippets/index.js:2
 #, js-format
 msgid "Showing %1$d–%2$d of %3$d"
 msgstr ""
 
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:5
+#: dashboard/code-snippets/index.js:1
+#: dashboard/theme-builder/build/index.js:1
 msgid "Confirm"
 msgstr ""
 
 #: dashboard/build/index.js:2
+#: dashboard/code-snippets/index.js:1
+#: dashboard/theme-builder/build/index.js:1
 msgid "Choose a file"
 msgstr ""
 
 #: dashboard/build/index.js:2
+#: dashboard/code-snippets/index.js:1
+#: dashboard/theme-builder/build/index.js:1
 msgid "Drag and drop a file here or"
 msgstr ""
 
 #: dashboard/build/index.js:2
+#: dashboard/code-snippets/index.js:1
+#: dashboard/theme-builder/build/index.js:1
 msgid "browse"
 msgstr ""
 
 #. translators: %s: file size
 #: dashboard/build/index.js:2
+#: dashboard/code-snippets/index.js:1
+#: dashboard/theme-builder/build/index.js:1
 #, js-format
 msgid "%s · click or drop to replace"
 msgstr ""
 
 #: dashboard/build/index.js:2
+#: dashboard/code-snippets/index.js:1
+#: dashboard/theme-builder/build/index.js:1
 msgid "Remove file"
 msgstr ""
 
@@ -30961,6 +31795,7 @@ msgid "Enabling Website Templates"
 msgstr ""
 
 #: dashboard/build/index.js:11
+#: dashboard/code-snippets/index.js:2
 msgid "Installing WDesignKit"
 msgstr ""
 
@@ -31293,10 +32128,6 @@ msgstr ""
 
 #: dashboard/build/index.js:16
 msgid "Help make Nexter faster and more stable. Share basic, non-sensitive info so we can catch conflicts and ship fixes quicker — no personal data, ever."
-msgstr ""
-
-#: dashboard/build/index.js:16
-msgid "WordPress Image Optimization WebP/AVIF, AI in Every Block, Form Submissions"
 msgstr ""
 
 #: dashboard/build/index.js:16

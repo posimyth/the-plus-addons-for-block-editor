@@ -161,6 +161,8 @@ function tpgb_tp_stylist_list_render_callback( $attributes, $content ) { // phpc
 				} else {
 					$content_item['content'] = ( ! empty( $item['tooltipText'] ) ? $item['tooltipText'] : '' );
 				}
+				// Tooltip content is rendered as text (tippy allowHTML false); strip any markup.
+				$content_item['content'] = wp_strip_all_tags( (string) $content_item['content'] );
 
 				$content_item['trigger']  = ( ! empty( $attributes['tipTriggers'] ) ? $attributes['tipTriggers'] : 'mouseenter' );
 				$content_item['MaxWidth'] = ( ! empty( $attributes['tipMaxWidth'] ) ? (int) $attributes['tipMaxWidth'] : 'none' );

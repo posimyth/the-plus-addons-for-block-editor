@@ -38,7 +38,7 @@ function tpsocialReview(doc){
 
 					if (rMsg.classList.contains('show-text')) {
 						rMsg.classList.remove('show-text', 'show-less');
-						target.innerHTML = Get_TL.showmoretxt;
+						target.textContent = Get_TL.showmoretxt;
 						rMsg.querySelector('.sf-dots').style.display = 'inline';
 						if (Scroll && Scroll.ScrollOn && Scroll.TextLimit) {
 							showtxt.classList.remove(Scroll.className);
@@ -46,7 +46,7 @@ function tpsocialReview(doc){
 						}
 					} else {
 						rMsg.classList.add('show-text', 'show-less');
-						target.innerHTML = Get_TL.showlesstxt;
+						target.textContent = Get_TL.showlesstxt;
 						rMsg.querySelector('.sf-dots').style.display = 'none';
 						if (Scroll && Scroll.ScrollOn && Scroll.TextLimit) {
 							if (showtxt.clientHeight >= Scroll.Height) {

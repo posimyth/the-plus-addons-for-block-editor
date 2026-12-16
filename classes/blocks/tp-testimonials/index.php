@@ -90,10 +90,16 @@ function tpgb_tp_testimonials_render_callback( $attributes, $content ) { // phpc
 
 	$column_class = ' tpgb-col';
 	if ( 'carousel' !== $telayout && ! empty( $attributes['columns'] ) && is_array( $attributes['columns'] ) ) {
-		$column_class .= isset( $attributes['columns']['md'] ) ? ' tpgb-col-lg-' . $attributes['columns']['md'] : ' tpgb-col-lg-3';
-		$column_class .= isset( $attributes['columns']['sm'] ) ? ' tpgb-col-md-' . $attributes['columns']['sm'] : ' tpgb-col-md-4';
-		$column_class .= isset( $attributes['columns']['xs'] ) ? ' tpgb-col-sm-' . $attributes['columns']['xs'] : ' tpgb-col-sm-6';
-		$column_class .= isset( $attributes['columns']['xs'] ) ? ' tpgb-col-' . $attributes['columns']['xs'] : ' tpgb-col-6';
+		// Grid columns must be 1-12 (or the grid's auto / cN classes); anything else falls back to the default.
+		$tpgb_col = function ( $key, $default_col ) use ( $attributes ) {
+			$val = isset( $attributes['columns'][ $key ] ) && is_scalar( $attributes['columns'][ $key ] ) ? (string) $attributes['columns'][ $key ] : '';
+			return preg_match( '/^(?:[1-9]|1[0-2]|auto|c[0-9]{1,2})$/', $val ) ? $val : $default_col;
+		};
+
+		$column_class .= isset( $attributes['columns']['md'] ) ? ' tpgb-col-lg-' . $tpgb_col( 'md', 3 ) : ' tpgb-col-lg-3';
+		$column_class .= isset( $attributes['columns']['sm'] ) ? ' tpgb-col-md-' . $tpgb_col( 'sm', 4 ) : ' tpgb-col-md-4';
+		$column_class .= isset( $attributes['columns']['xs'] ) ? ' tpgb-col-sm-' . $tpgb_col( 'xs', 6 ) : ' tpgb-col-sm-6';
+		$column_class .= isset( $attributes['columns']['xs'] ) ? ' tpgb-col-' . $tpgb_col( 'xs', 6 ) : ' tpgb-col-6';
 	}
 
 	$output .= '<div class="tpgb-testimonials tpgb-relative-block testimonial-' . esc_attr( $style ) . ' ' . esc_attr( $style3_layout ) . ' tpgb-block-' . esc_attr( $block_id ) . ' ' . esc_attr( $block_class ) . ' ' . esc_attr( $sliderclass ) . ' ' . esc_attr( $list_layout ) . ' " ' . $data_attr . ' data-layout="' . esc_attr( $telayout ) . '" data-id="' . esc_attr( $block_id ) . '" ' . $equal_height_attr . ' >';
@@ -124,18 +130,18 @@ function tpgb_tp_testimonials_render_callback( $attributes, $content ) { // phpc
 							$remaining_words = implode( ' ', array_slice( $total, $desc_limit - 1 ) );
 							if ( count( $limit_words ) >= $desc_limit ) {
 								array_pop( $limit_words );
-								$excerpt = implode( ' ', $limit_words ) . ' <span class="testi-more-text" style = "display: none" >' . wp_kses_post( $remaining_words ) . '</span><a ' . $attr . ' class="testi-readbtn"> ' . esc_attr( $redmor_txt ) . ' </a>';
+								$excerpt = wp_kses_post( implode( ' ', $limit_words ) ) . ' <span class="testi-more-text" style = "display: none" >' . wp_kses_post( $remaining_words ) . '</span><a ' . $attr . ' class="testi-readbtn"> ' . esc_attr( $redmor_txt ) . ' </a>';
 							} else {
-								$excerpt = implode( ' ', $limit_words );
+								$excerpt = wp_kses_post( implode( ' ', $limit_words ) );
 							}
 						} elseif ( 'letters' === $desc_by_limit ) {
 							$ltn             = strlen( $item['content'] );
 							$limit_words     = substr( $item['content'], 0, $desc_limit );
 							$remaining_words = substr( $item['content'], $desc_limit, $ltn );
 							if ( strlen( $item['content'] ) > $desc_limit ) {
-								$excerpt = $limit_words . '<span class="testi-more-text" style = "display:none" >' . wp_kses_post( $remaining_words ) . '</span><a ' . $attr . ' class="testi-readbtn"> ' . esc_attr( $redmor_txt ) . ' </a>';
+								$excerpt = wp_kses_post( $limit_words ) . '<span class="testi-more-text" style = "display:none" >' . wp_kses_post( $remaining_words ) . '</span><a ' . $attr . ' class="testi-readbtn"> ' . esc_attr( $redmor_txt ) . ' </a>';
 							} else {
-								$excerpt = $limit_words;
+								$excerpt = wp_kses_post( $limit_words );
 							}
 						}
 
@@ -171,7 +177,7 @@ function tpgb_tp_testimonials_render_callback( $attributes, $content ) { // phpc
 					$img_url = '<img src="' . esc_url( TPGB_URL . 'assets/images/tpgb-placeholder-grid.jpg' ) . '" alt="' . esc_html__( 'Author Avatar', 'the-plus-addons-for-block-editor' ) . '"/>';
 				}
 
-				$output     .= '<div class="grid-item ' . ( 'carousel' === $telayout ? 'splide__slide' : $column_class ) . ' tp-repeater-item-' . ( isset( $item['_key'] ) ? esc_attr( $item['_key'] ) : '' ) . '" >';
+				$output     .= '<div class="grid-item ' . esc_attr( 'carousel' === $telayout ? 'splide__slide' : $column_class ) . ' tp-repeater-item-' . ( isset( $item['_key'] ) ? esc_attr( $item['_key'] ) : '' ) . '" >';
 					$output .= '<div class="testimonial-list-content" >';
 
 				if ( 'style-4' !== $style ) {

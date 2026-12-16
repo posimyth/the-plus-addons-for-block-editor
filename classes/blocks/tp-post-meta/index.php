@@ -148,7 +148,7 @@ function tpgb_tp_post_meta_render_callback( $attr, $content ) {
 		$post_read .= '<span class="tpgb-meta-read" >';
 		if ( ! empty( $read_prefix ) ) {
 			$post_read     .= '<span class="tpgb-meta-read-label">';
-				$post_read .= $read_prefix;
+				$post_read .= wp_kses_post( $read_prefix );
 			$post_read     .= '</span>';
 		}
 			$post_read .= $minutes_to_read_string;
