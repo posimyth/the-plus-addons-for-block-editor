@@ -202,8 +202,10 @@ function tpgb_tp_video_callback( $settings, $content ) { // phpcs:ignore Generic
 	}
 	if ( ! empty( $settings['VideoColor'] ) ) {
 		if ( 'vimeo' === $video_type ) {
-			$video_color       = str_replace( '#', '', $settings['VideoColor'] );
-			$vimeo_frame_attr .= '&amp;color=' . $video_color . '';
+			$video_color = sanitize_hex_color_no_hash( ltrim( (string) $settings['VideoColor'], '#' ) );
+			if ( $video_color ) {
+				$vimeo_frame_attr .= '&amp;color=' . esc_attr( $video_color );
+			}
 		}
 	}
 	if ( ! empty( $settings['VimeoTitle'] ) ) {
@@ -277,7 +279,7 @@ function tpgb_tp_video_callback( $settings, $content ) { // phpcs:ignore Generic
 			if ( 'youtube' === $video_type ) {
 				$video_content .= '<div class="ts-video-wrapper embed-container  ts-type-' . esc_attr( $video_type ) . '"><iframe width="100%"  src="https://www.youtube' . $youtube_privacy . '.com/embed/' . esc_attr( $youtube_id ) . '?&amp;autohide=1&amp;showtitle=0' . $youtube_frame_attr . '" ' . $youtube_attr . ' frameborder="0" allowfullscreen title="' . $iframe_title . '"></iframe></div>';
 			} elseif ( 'vimeo' === $video_type ) {
-				$video_content .= '<div class="ts-video-wrapper embed-container  ts-type-' . esc_attr( $video_type ) . '"><iframe src="https://player.vimeo.com/video/' . $vimeo_id . '?html5=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;' . $vimeo_frame_attr . '" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen title="' . $iframe_title . '"></iframe></div>';
+				$video_content .= '<div class="ts-video-wrapper embed-container  ts-type-' . esc_attr( $video_type ) . '"><iframe src="https://player.vimeo.com/video/' . esc_attr( $vimeo_id ) . '?html5=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;' . $vimeo_frame_attr . '" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen title="' . $iframe_title . '"></iframe></div>';
 			} elseif ( 'self-hosted' === $video_type ) {
 				$video_content     .= '<div class="ts-video-wrapper ts-type-' . esc_attr( $video_type ) . '">';
 					$video_content .= ( ! empty( $mp4_url ) || ! empty( $sec_vid ) || ! empty( $fallback_image ) ) ? '<video ' . esc_attr( $self_video_attr ) . ' data-fallback-ready="false">' . ( ! empty( $mp4_url ) ? '<source src="' . esc_url( $mp4_url ) . '" type="video/' . strtolower( pathinfo( $mp4_url, PATHINFO_EXTENSION ) ) . '" />' : '' ) . ( ! empty( $sec_vid ) ? '<source src="' . esc_url( $sec_vid ) . '" type="video/' . strtolower( pathinfo( $sec_vid, PATHINFO_EXTENSION ) ) . '" />' : '' ) . '</video>' . ( ! empty( $fallback_image ) ? '<img class="nxt-fallback-img" width="100%" src="' . esc_url( $fallback_image ) . '" alt="' . esc_html__( 'Fallback image', 'the-plus-addons-for-block-editor' ) . '" style="display:none;" />' : '' ) : '';

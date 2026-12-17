@@ -211,7 +211,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content ) { // phpcs:ignore
 		);
 	}
 
-	$error_message = ! empty( $post_n_fmessage ) ? $post_n_fmessage : 'Sorry, But Nothing Matched Your Search Terms.';
+	$error_message = ! empty( $post_n_fmessage ) ? wp_strip_all_tags( $post_n_fmessage ) : 'Sorry, But Nothing Matched Your Search Terms.';
 
 	$lresult_setting = $result_on_off;
 	if ( ! empty( $result_on_off ) ) {
@@ -1235,7 +1235,7 @@ function tpgb_search( $on_load_attr = array() ) {
 				$search_post_op .= '<a class="tpgb-serpost-link tpgb-trans-easeinout" ' . $resultlink . ' ' . $resultlinktarget . ' >';
 			if ( ! empty( $result_setting['ONThumb'] ) && ! empty( $post_thumb ) ) {
 				$search_post_op     .= '<div class="tpgb-serpost-thumb">';
-					$search_post_op .= '<img class="tpgb-item-image" src=' . esc_url( $post_thumb ) . ' alt="' . esc_attr__( 'Thumb Image', 'the-plus-addons-for-block-editor' ) . '">';
+					$search_post_op .= '<img class="tpgb-item-image" src="' . esc_url( $post_thumb ) . '" alt="' . esc_attr__( 'Thumb Image', 'the-plus-addons-for-block-editor' ) . '">';
 				$search_post_op     .= '</div>';
 			}
 					$search_post_op .= '<div class="tpgb-serpost-wrap">';

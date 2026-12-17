@@ -1,3 +1,5 @@
+function tpgbEscHtml(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function tpgbEscAttr(v){return tpgbEscHtml(v);}
 document.addEventListener("DOMContentLoaded", (event) => {
 	tpcodeInit(document);
 });
@@ -20,18 +22,18 @@ function tpcodeInit(doc) {
 					copiedhtml = "";
 
 					if (data.copyicon != "") {
-						copyhtml = '<span class="code-copy-icon"><i class="' + data.copyicon + '"></i></span>';
+						copyhtml = '<span class="code-copy-icon"><i class="' + tpgbEscAttr(data.copyicon) + '"></i></span>';
 					}
 					if (data.copiedicon != "") {
-						copiedhtml = '<span class="code-copied-icon"><i class="' + data.copiedicon +'"></i></span>';
+						copiedhtml = '<span class="code-copied-icon"><i class="' + tpgbEscAttr(data.copiedicon) + '"></i></span>';
 					}
-					coDiv.innerHTML = "<span>" + data.copytext + "</span>" + copyhtml;
+					coDiv.innerHTML = "<span>" + tpgbEscHtml(data.copytext) + "</span>" + copyhtml;
 
 					coDiv.addEventListener("click", function () {
-						this.innerHTML = "<span>" + data.copiedText + "</span>" + copiedhtml;
+						this.innerHTML = "<span>" + tpgbEscHtml(data.copiedText) + "</span>" + copiedhtml;
 
 						setTimeout(() => {
-							this.innerHTML = "<span>" + data.copytext + "</span>" + copyhtml;
+							this.innerHTML = "<span>" + tpgbEscHtml(data.copytext) + "</span>" + copyhtml;
 						}, 1000);
 					});
 
@@ -39,7 +41,7 @@ function tpcodeInit(doc) {
 			}
 			if (data.downloadicon != "") {
 				setTimeout(function () {
-					el.querySelector(".toolbar-item a").innerHTML = data.downloadtext + '<span class="code-download-icon"><i class="' + data.downloadicon +'"></i></span>';
+					el.querySelector(".toolbar-item a").innerHTML = tpgbEscHtml(data.downloadtext) + '<span class="code-download-icon"><i class="' + tpgbEscAttr(data.downloadicon) + '"></i></span>';
 				}, 50);
 			}
 		});

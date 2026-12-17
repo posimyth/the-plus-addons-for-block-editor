@@ -52,7 +52,7 @@ function tpgb_tp_stylist_list_render_callback( $attributes, $content ) { // phpc
 	if ( $hover_inverse_effect ) {
 		$hover_invert_class .= ( 'global' === $effect_area ) ? ' hover-inverse-effect-global' : ' hover-inverse-effect';
 		$hover_invert_class .= ( 'global' === $effect_area && ! empty( $global_id ) ) ? ' hover-' . $global_id : '';
-		$inver_attr         .= ( 'global' === $effect_area && ! empty( $global_id ) ) ? 'data-hover-inverse = hover-' . esc_attr( $global_id ) . '' : '';
+		$inver_attr         .= ( 'global' === $effect_area && ! empty( $global_id ) ) ? 'data-hover-inverse="hover-' . esc_attr( $global_id ) . '"' : '';
 	}
 
 	$i = 0;

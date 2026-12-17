@@ -60,8 +60,10 @@ function tpgb_get_html_structure( $attr, $load = '' ) {
 		}
 	}
 
-	$tagname  = ( isset( $_POST['tagname'] ) && ! empty( $_POST['tagname'] ) ) ? map_deep( wp_unslash( $_POST['tagname'] ), 'sanitize_text_field' ) : $attr['cardList'];
-	$block_id = ( isset( $_POST['block_id'] ) && ! empty( $_POST['block_id'] ) ) ? sanitize_key( $_POST['block_id'] ) : $attr['block_id'];
+	// Only the nonce- and capability-checked AJAX branch may read request data; front-end rendering uses block attributes.
+	$is_ajax  = ( 'attr' !== $load );
+	$tagname  = ( $is_ajax && ! empty( $_POST['tagname'] ) ) ? map_deep( wp_unslash( $_POST['tagname'] ), 'sanitize_text_field' ) : $attr['cardList']; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified above for non-attr loads.
+	$block_id = ( $is_ajax && ! empty( $_POST['block_id'] ) ) ? sanitize_key( $_POST['block_id'] ) : $attr['block_id']; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified above for non-attr loads.
 
 	global $post;
 

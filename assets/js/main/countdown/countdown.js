@@ -6,7 +6,10 @@ document.addEventListener('DOMContentLoaded', (event) => {
     var allCount = doc.querySelectorAll('.tp-countdown');
     if(allCount){
       allCount.forEach( el => {
-          var countData = JSON.parse(el.dataset.countdata);
+          var countData;
+          try { countData = JSON.parse(el.dataset.countdata); } catch (e) { return; }
+          // Only start countdowns whose blockId is a well-formed block class (ignore look-alike markup).
+          if (!countData || typeof countData.blockId !== 'string' || !/^tpgb-block-[A-Za-z0-9_-]+$/.test(countData.blockId)) { return; }
   
           if (countData && countData.type && countData.type === 'normal') {
               if (countData.style && countData.style === 'style-1') {
@@ -170,8 +173,17 @@ document.addEventListener('DOMContentLoaded', (event) => {
           }
       
           if (exData.expiry && exData.expiry === 'redirect') {
-              var decodedUrl = decodeURIComponent(exData.redirect);
-              window.location.href = decodedUrl;
+              var decodedUrl = '';
+              try {
+                  var parsedUrl = new URL(decodeURIComponent(exData.redirect), window.location.href);
+                  // Allow only http(s) targets; blocks javascript:, data:, vbscript: etc.
+                  if (parsedUrl.protocol === 'http:' || parsedUrl.protocol === 'https:') {
+                      decodedUrl = parsedUrl.href;
+                  }
+              } catch (e) {}
+              if (decodedUrl) {
+                  window.location.href = decodedUrl;
+              }
           }
       }
   }

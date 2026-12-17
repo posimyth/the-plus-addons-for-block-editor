@@ -49,7 +49,7 @@ function tpgb_tp_heading_title_render_callback( $attributes, $content ) { // php
 	$sub_title_dots     = ( ! empty( $attributes['subTitleDots'] ) ) ? $attributes['subTitleDots'] : false;
 
 	$split_type       = ( ! empty( $attributes['splitType'] ) ) ? $attributes['splitType'] : 'words';
-	$ani_effect       = ( ! empty( $attributes['aniEffect'] ) ) ? $attributes['aniEffect'] : 'default';
+	$ani_effect       = ( ! empty( $attributes['aniEffect'] ) ) ? preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $attributes['aniEffect'] ) : 'default';
 	$ani_position     = ( ! empty( $attributes['aniPosition'] ) ) ? $attributes['aniPosition'] : array();
 	$animation_scale  = ( ! empty( $attributes['animationScale'] ) ) ? $attributes['animationScale'] : array();
 	$animation_rotate = ( ! empty( $attributes['animationRotate'] ) ) ? $attributes['animationRotate'] : array();
@@ -249,7 +249,7 @@ function tpgb_tp_heading_title_render_callback( $attributes, $content ) { // php
 				'speed'     => ( ! empty( $extr_opt ) && ! empty( $extr_opt['tpgbReset'] ) && ! empty( $extr_opt['animationSpeed'] ) ) ? (float) $extr_opt['animationSpeed'] : 1,
 				'delay'     => ( ! empty( $extr_opt ) && ! empty( $extr_opt['tpgbReset'] ) && ! empty( $extr_opt['animationDelay'] ) ) ? (float) $extr_opt['animationDelay'] : 0.02,
 			);
-			$htaattrbunch     = 'data-aniattrht = ' . wp_json_encode( $htaattr );
+			$htaattrbunch     = 'data-aniattrht="' . esc_attr( wp_json_encode( $htaattr ) ) . '"';
 			$output          .= '<' . Tp_Blocks_Helper::validate_html_tag( $title_type ) . ' class="sub-style ' . esc_attr( $split_class ) . '" ' . $annimtypedtaattr . ' ' . $htaattrbunch . '>';
 				$title        = ( class_exists( 'Tpgbp_Pro_Blocks_Helper' ) ) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_val( $title ) : $title;
 				$output      .= wp_kses_post( $title );
@@ -314,7 +314,7 @@ function tpgb_tp_heading_title_render_callback( $attributes, $content ) { // php
 			'speed'     => ( ! empty( $extr_opt ) && ! empty( $extr_opt['tpgbReset'] ) && ! empty( $extr_opt['animationSpeed'] ) ) ? (float) $extr_opt['animationSpeed'] : 1,
 			'delay'     => ( ! empty( $extr_opt ) && ! empty( $extr_opt['tpgbReset'] ) && ! empty( $extr_opt['animationDelay'] ) ) ? (float) $extr_opt['animationDelay'] : 0.02,
 		);
-		$htaattrbunch     = 'data-aniattrht = ' . wp_json_encode( $htaattr );
+		$htaattrbunch     = 'data-aniattrht="' . esc_attr( wp_json_encode( $htaattr ) ) . '"';
 		$output          .= '<' . Tp_Blocks_Helper::validate_html_tag( $title_type ) . ' class="sub-style ' . esc_attr( $split_class ) . '" ' . $annimtypedtaattr . ' ' . $htaattrbunch . '>';
 			$title        = ( class_exists( 'Tpgbp_Pro_Blocks_Helper' ) ) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_val( $title ) : $title;
 			$output      .= wp_kses_post( $title );

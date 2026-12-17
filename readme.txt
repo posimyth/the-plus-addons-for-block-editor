@@ -4,7 +4,7 @@ Donate link: https://nexterwp.com/nexter-blocks/
 Tags: gutenberg blocks, page builder, site builder, block editor, wordpress blocks
 Requires at least: 5.6
 Tested up to: 7.2
-Stable tag: 5.0.17
+Stable tag: 5.0.18
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -323,6 +323,15 @@ Nexter Blocks may connect to external services only when the related feature is 
 == Changelog ==
 
 ### View Complete Changelog at [changelog.nexterwp.com](https://roadmap.nexterwp.com/en/changelogs)
+
+= 5.0.18 = 17 Dec 2026
+- Security Fix: Countdown expiry redirect now only follows http/https URLs, and only countdowns rendered by the block are started.
+- Security Fix: Video – Vimeo ID and player color are now escaped and validated before output.
+- Security Fix: Stylist List and Heading Title – data attributes are now quoted and escaped, and Heading Title animation effect values are filtered.
+- Security Fix: Post Comments – shortcodes typed into a comment author name or body are no longer executed.
+- Security Fix: Code Highlighter – copy, copied and download button text and icon classes are now escaped before being shown.
+- Security Fix: Search Bar – the custom "nothing found" message is now escaped before it is shown.
+- Improvement: Security hardening across block output.
 
 = 5.0.17 = 15 Dec 2026
 - Security Fix: Pattern (reusable block) loading no longer returns password-protected patterns to visitors who cannot edit them.

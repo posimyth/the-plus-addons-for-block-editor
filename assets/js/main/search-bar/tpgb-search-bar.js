@@ -19,7 +19,7 @@ function searchbarInit() {
 				acfData = sb.dataset.acfdata ? JSON.parse(sb.dataset.acfdata) : [],
 				Generic = sb.dataset.genericfilter ? JSON.parse(sb.dataset.genericfilter) : [],
 				Rsetting = sb.dataset.resultSetting ? JSON.parse(sb.dataset.resultSetting) : [],
-				errorMessage = sb.dataset.errormsg ? sb.dataset.errormsg : "",
+				errorMessage = sb.dataset.errormsg ? String(sb.dataset.errormsg).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;") : "",
 				pagesetting = sb.dataset.paginationData ? JSON.parse(sb.dataset.paginationData) : [],
 				Defsetting = sb.dataset.defaultData ? JSON.parse(sb.dataset.defaultData) : [];
 
