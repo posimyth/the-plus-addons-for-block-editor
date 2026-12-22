@@ -55,7 +55,7 @@ function tpgb_tp_post_title_render_callback( $attr, $content ) { // phpcs:ignore
 					} elseif ( is_post_type_archive() ) {
 						$title = post_type_archive_title( '', false );
 					} elseif ( is_search() ) {
-						$title = str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), esc_html( get_search_query() ) );
+						$title = str_replace( array( '[', ']' ), array( '&#x5B;', '&#x5D;' ), esc_html( get_search_query() ) );
 					}
 					return $title;
 				}

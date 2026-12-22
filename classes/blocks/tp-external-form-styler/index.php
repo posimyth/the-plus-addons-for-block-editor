@@ -54,8 +54,20 @@ function tpgb_external_form_styler_render_callback( $attributes, $content ) { //
 
 		$shortcode_str = implode( '', $shortcode );
 
-		$output     .= '<div class="tpgb-' . esc_attr( $form_type ) . ' ' . esc_attr( $cf7class ) . '">';
-			$output .= do_shortcode( $shortcode_str );
+		$output   .= '<div class="tpgb-' . esc_attr( $form_type ) . ' ' . esc_attr( $cf7class ) . '">';
+		$form_html = do_shortcode( $shortcode_str );
+		// Neutralise brackets in the rendered form (e.g. refilled visitor input) so core do_shortcode() cannot run them later.
+		// Uses numeric hex entities (&#x5B; / &#x5D;), which core does not convert back. <script>/<style> blocks are left untouched.
+		$form_parts = preg_split( '#(<(script|style)\b[^>]*>.*?</\2>)#is', $form_html, -1, PREG_SPLIT_DELIM_CAPTURE );
+		$form_html  = '';
+		for ( $i = 0, $n = count( $form_parts ); $i < $n; $i++ ) {
+			if ( 0 === $i % 3 ) {
+				$form_html .= str_replace( array( '[', ']' ), array( '&#x5B;', '&#x5D;' ), $form_parts[ $i ] );
+			} elseif ( 1 === $i % 3 ) {
+				$form_html .= $form_parts[ $i ];
+			}
+		}
+			$output .= $form_html;
 		$output     .= '</div>';
 	}
 	$output .= '</div>';

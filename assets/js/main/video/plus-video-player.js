@@ -30,7 +30,7 @@ function tpvideoInit(doc){
     let getVdo = doc.querySelectorAll('.tp-video');
     getVdo.forEach((gv)=>{
         let getId = gv.getAttribute('data-id');
-        Fancybox.bind('[data-fancybox="'+getId+'"]')
+        Fancybox.bind('[data-fancybox="'+getId+'"]',{Hash:false})
     })
 }
 
@@ -92,6 +92,6 @@ function lazyloadVideos(doc) {
 	let getVdo = doc.querySelectorAll('.tp-video');
     getVdo.forEach((gv)=>{
         let getId = gv.getAttribute('data-id');
-        Fancybox.bind('[data-fancybox="'+getId+'"]')
+        Fancybox.bind('[data-fancybox="'+getId+'"]',{Hash:false})
     })
 }

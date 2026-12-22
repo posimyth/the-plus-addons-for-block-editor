@@ -47,7 +47,7 @@ function tpgb_tp_post_comment_render_callback( $attr, $content ) { // phpcs:igno
 			// Encode square brackets so shortcodes in comment author/body are not run by do_shortcode().
 			ob_start();
 			wp_list_comments( $list_args, $comment );
-			echo str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- already escaped by core comment callbacks.
+			echo str_replace( array( '[', ']' ), array( '&#x5B;', '&#x5D;' ), ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- already escaped by core comment callbacks.
 		echo '</ul>';
 	}
 			comment_form( $comment_args, $post_id );

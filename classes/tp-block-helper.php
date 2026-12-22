@@ -1023,12 +1023,12 @@ class Tp_Blocks_Helper {
 				if ( '0' !== $letter_limit_current ) {
 					$searchdata = mb_substr( $searchdata, 0, intval( $letter_limit_current ) );
 				}
-				$crumbs_output                  .= $before . sprintf( $text['search'], str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), esc_html( $searchdata ) ) ) . $after;
+				$crumbs_output                  .= $before . sprintf( $text['search'], str_replace( array( '[', ']' ), array( '&#x5B;', '&#x5D;' ), esc_html( $searchdata ) ) ) . $after;
 				$schema_arr['itemListElement'][] = array(
 					'@type'    => 'ListItem',
 					'position' => ++$breadposi,
 					'name'     => $text['search'],
-					'item'     => site_url() . '/' . get_search_query(),
+					'item'     => get_search_link( get_search_query() ),
 				);
 
 			} elseif ( is_singular( 'topic' ) ) {
@@ -1512,8 +1512,21 @@ class Tp_Blocks_Helper {
 			$crumbs_output .= '</nav>';
 		}
 
+		// Titles, term names and author names are plain text. WordPress runs do_shortcode() over the
+		// whole rendered page, so square brackets in text between tags would execute as shortcodes.
+		// Turn them into HTML entities (they still display as [ and ]).
+		$crumbs_output = preg_replace_callback(
+			'/>([^<]*)</',
+			static function ( $m ) {
+				return '>' . str_replace( array( '[', ']' ), array( '&#x5B;', '&#x5D;' ), $m[1] ) . '<';
+			},
+			$crumbs_output
+		);
+
 		if ( ! empty( $markup_sch ) ) {
-			$encoded_data   = wp_json_encode( $schema_arr );
+			$encoded_data = wp_json_encode( $schema_arr );
+			// Prevent live shortcodes in JSON-LD: brackets become JSON unicode escapes (still valid JSON).
+			$encoded_data   = str_replace( array( '[', ']' ), array( '\u005B', '\u005D' ), $encoded_data );
 			$crumbs_output .= '<script type="application/ld+json">' . $encoded_data . '</script>';
 		}
 
@@ -2294,8 +2307,8 @@ class Tp_Blocks_Helper {
 						continue;
 					}
 
-					// validation for email.
-					if ( ! empty( $value ) && is_string( $value ) && strpos( $value, '@' ) !== false && ! filter_var( $value, FILTER_VALIDATE_EMAIL ) ) {
+					// validation for email. Text with spaces is a sentence that mentions "@", not an address.
+					if ( ! empty( $value ) && is_string( $value ) && strpos( $value, '@' ) !== false && ! preg_match( '/\s/', trim( $value ) ) && ! filter_var( $value, FILTER_VALIDATE_EMAIL ) ) {
 						$field_label = esc_html( ucfirst( str_replace( array( '_', '-' ), ' ', $key ) ) );
 						$val_err_msg = isset( $action_option['valErrMsg'] ) && ! empty( $action_option['valErrMsg'] ) ? sanitize_text_field( $action_option['valErrMsg'] ) : 'Invalid email format in ' . $field_label . ' field. ';
 						$errors     .= $val_err_msg;
@@ -2398,11 +2411,14 @@ class Tp_Blocks_Helper {
 					$headers[] = "Bcc: $bcc";
 				}
 
-				$mail_sent                = wp_mail( $email_to, $subject, $full_message, $headers );
-				$actions_success['email'] = $mail_sent ? true : false;
-				if ( ! $mail_sent ) {
-					$fail_msg = isset( $action_option['failMsg'] ) && ! empty( $action_option['failMsg'] ) ? sanitize_textarea_field( $action_option['failMsg'] ) : __( 'Failed to send email.', 'the-plus-addons-for-block-editor' );
-					$errors  .= $fail_msg;
+				// Do not send when a field failed validation.
+				if ( empty( $errors ) ) {
+					$mail_sent                = wp_mail( $email_to, $subject, $full_message, $headers );
+					$actions_success['email'] = $mail_sent ? true : false;
+					if ( ! $mail_sent ) {
+						$fail_msg = isset( $action_option['failMsg'] ) && ! empty( $action_option['failMsg'] ) ? sanitize_textarea_field( $action_option['failMsg'] ) : __( 'Failed to send email.', 'the-plus-addons-for-block-editor' );
+						$errors  .= $fail_msg;
+					}
 				}
 			} else {
 				$errors                  .= __( 'Email address and Subject is required. ', 'the-plus-addons-for-block-editor' );

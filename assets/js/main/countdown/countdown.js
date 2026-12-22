@@ -127,10 +127,13 @@ document.addEventListener('DOMContentLoaded', (event) => {
                   textMin = tpgbEscLabel( textMin );
                   textSec = tpgbEscLabel( textSec );
       
+              // Only run the expiry action for a countdown that was still running when the page loaded.
+              var wasRunning = new Date(shortcode_date) - new Date() > 0;
+
               var countInterval = setInterval(function() {
                   var now = new Date();
                   var countTo = new Date(shortcode_date);
-                  var difference = countTo - now;
+                  var difference = Math.max(0, countTo - now);
       
                   var day = Math.floor(difference / (60 * 60 * 1000 * 24) * 1);
                   days.animate(day / (day + 5), function() {
@@ -152,8 +155,9 @@ document.addEventListener('DOMContentLoaded', (event) => {
                       seconds.setText("<span class=\"number\">" + second + "</span>" + "<span class=\"label\">" + textSec + "</span>");
                   });
       
-                  if (day + hour + minute + second == 0) {
-                      countdownExpiry(blockId);
+                  // A delayed tick (background tab, sleep) can jump past zero, so test the time left.
+                  if (difference < 1000) {
+                      if (wasRunning) { countdownExpiry(blockId); }
                       clearInterval(countInterval);
                   }
   

@@ -69,21 +69,37 @@ class Tpgb_Import_Images {
 		// Images only, and a bounded number per request.
 		$check = wp_check_filetype( $file_name );
 		if ( empty( $check['type'] ) || 0 !== strpos( $check['type'], 'image/' ) ) {
-			return false;
+			return $attachment;
 		}
 		static $imported = 0;
 		if ( ++$imported > 100 ) {
-			return false;
+			return $attachment;
 		}
 
-		$file_content = wp_remote_retrieve_body( wp_safe_remote_get( $attachment['url'], array( 'timeout' => 15 ) ) );
+		$response = wp_safe_remote_get( $attachment['url'], array( 'timeout' => 15 ) );
+
+		// Keep the original link when the download fails (error page, login wall, unreachable host).
+		if ( 200 !== wp_remote_retrieve_response_code( $response ) ) {
+			return $attachment;
+		}
+
+		$file_content = wp_remote_retrieve_body( $response );
 
 		// Empty or larger than 10 MB.
 		if ( empty( $file_content ) || strlen( $file_content ) > 10 * MB_IN_BYTES ) {
-			return false;
+			return $attachment;
 		}
 
 		$upload_data = wp_upload_bits( $file_name, null, $file_content );
+		if ( ! empty( $upload_data['error'] ) ) {
+			return $attachment;
+		}
+
+		// A 200 response can still be a web page, so check the file really is an image.
+		if ( 'image/svg+xml' !== $check['type'] && ! wp_get_image_mime( $upload_data['file'] ) ) {
+			wp_delete_file( $upload_data['file'] );
+			return $attachment;
+		}
 
 		$post_image = array(
 			'post_title' => $file_name,

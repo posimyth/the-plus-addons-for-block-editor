@@ -16,6 +16,7 @@ function tpsoIcon(doc){
                     if(settings.content != ''){
                         tippy( '#'+id , {
                             allowHTML : false,
+                            ignoreAttributes : true,
                             content: settings.content,
                             trigger : settings.trigger,
                             maxWidth : settings.MaxWidth,

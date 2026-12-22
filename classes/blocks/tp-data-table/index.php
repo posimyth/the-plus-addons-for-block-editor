@@ -58,7 +58,7 @@ function tpgb_tp_datatable_callback( $attributes, $content ) { // phpcs:ignore G
 				if ( ( ! empty( $item['thDRicon'] ) ) && 'icon' === $item['thDRicon'] && ! empty( $item['thicon'] ) ) {
 					$th_icon = '<span class="tpgb-align-icon--' . esc_attr( $icon_position ) . esc_attr( $check_text ) . '"><i class="' . esc_attr( $item['thicon'] ) . ' tableicon"></i></span>';
 				} elseif ( ! empty( $item['thDRicon'] ) && 'image' === $item['thDRicon'] && ! empty( $item['thDRimage'] ) ) {
-					$thimagesize = ( ! empty( $item['thimagesize'] ) ) ? $item['thimagesize'] : 'thumbnail';
+					$thimagesize = ( ! empty( $item['thimagesize'] ) && ( 'full' === $item['thimagesize'] || in_array( $item['thimagesize'], get_intermediate_image_sizes(), true ) ) ) ? $item['thimagesize'] : 'thumbnail';
 					$th_img_id   = ( isset( $item['thDRimage']['id'] ) ) ? $item['thDRimage']['id'] : '';
 					$th_imgurl   = wp_get_attachment_image( $th_img_id, $thimagesize, false, array( 'class' => 'tpgb-col-img--' . esc_attr( $icon_position ) . esc_attr( $check_text ) ) );
 					$th_img      = $th_imgurl;
@@ -128,7 +128,7 @@ function tpgb_tp_datatable_callback( $attributes, $content ) { // phpcs:ignore G
 					if ( ! empty( $item['trDricon'] ) && 'icon' === $item['trDricon'] && ! empty( $item['TrfaIcon'] ) ) {
 						$tr_icon = '<span class="tpgb-align-icon--' . esc_attr( $icon_position ) . $check_text . '"><i class="' . esc_attr( $item['TrfaIcon'] ) . ' tableicon"></i></span>';
 					} elseif ( ! empty( $item['trDricon'] ) && 'image' === $item['trDricon'] && ! empty( $item['trDrimage'] ) ) {
-						$t_rimagesize = ( ! empty( $item['trimagesize'] ) ) ? $item['trimagesize'] : 'thumbnail';
+						$t_rimagesize = ( ! empty( $item['trimagesize'] ) && ( 'full' === $item['trimagesize'] || in_array( $item['trimagesize'], get_intermediate_image_sizes(), true ) ) ) ? $item['trimagesize'] : 'thumbnail';
 						$tr_drimgid   = ( ! empty( $item['trDrimage']['id'] ) ) ? $item['trDrimage']['id'] : '';
 						$tr_imgurl    = wp_get_attachment_image( $tr_drimgid, $t_rimagesize, false, array( 'class' => 'tpgb-col-img--' . esc_attr( $icon_position ) . $check_text ) );
 						$tr_img       = $tr_imgurl;

@@ -603,10 +603,10 @@ function tpgb_registered_blocks() {
 		),
 		TPGB_CATEGORY . '/tp-form-block'              => array(
 			'css' => array(
-				$tpgb_free . 'assets/js/main/general/tpgb-ajax-load.min.js',
 				$tpgb_free . 'classes/blocks/tp-form-block/style.css',
 			),
 			'js'  => array(
+				$tpgb_free . 'assets/js/main/general/tpgb-ajax-load.min.js',
 				$tpgb_free . 'assets/js/main/form-block/tpgb-form-block.min.js',
 			),
 		),
@@ -3136,6 +3136,57 @@ class Tpgb_Library {
 	}
 
 	/**
+	 * Purge page caches of common caching plugins after asset files are removed.
+	 */
+	private function purge_third_party_caches() {
+		// Clear Litespeed cache.
+		if ( method_exists( 'LiteSpeed_Cache_API', 'purge_all' ) ) {
+			LiteSpeed_Cache_API::purge_all();
+		}
+
+		// berqCache All cache.
+		if ( class_exists( 'berqCache' ) && method_exists( 'berqCache', 'delete_cache_files' ) ) {
+			$berq_cache = new berqCache();
+			$berq_cache->delete_cache_files();
+		}
+
+		// W3 Total Cache.
+		if ( function_exists( 'w3tc_flush_all' ) ) {
+			w3tc_flush_all();
+		}
+
+		// WP Fastest Cache.
+		if ( ! empty( $GLOBALS['wp_fastest_cache'] ) && method_exists( $GLOBALS['wp_fastest_cache'], 'deleteCache' ) ) {
+			$GLOBALS['wp_fastest_cache']->deleteCache( true );
+		}
+
+		// WP Super Cache.
+		if ( function_exists( 'wp_cache_clean_cache' ) ) {
+			global $file_prefix;
+			wp_cache_clean_cache( $file_prefix, true );
+		}
+
+		$all_clear_cache = array(
+			'W3 Total Cache'    => 'w3tc_pgcache_flush',
+			'WP Fastest Cache'  => 'wpfc_clear_all_cache',
+			'WP Rocket'         => 'rocket_clean_domain',
+			'Cachify'           => 'cachify_flush_cache',
+			'Comet Cache'       => array( 'comet_cache', 'clear' ),
+			'SG Optimizer'      => 'sg_cachepress_purge_cache',
+			'Pantheon'          => 'pantheon_wp_clear_edge_all',
+			'Zen Cache'         => array( 'zencache', 'clear' ),
+			'Breeze'            => array( 'Breeze_PurgeCache', 'breeze_cache_flush' ),
+			'Swift Performance' => array( 'Swift_Performance_Cache', 'clear_all_cache' ),
+		);
+
+		foreach ( $all_clear_cache as $plugin => $method ) {
+			if ( is_callable( $method ) ) {
+				call_user_func( $method );
+			}
+		}
+	}
+
+	/**
 	 * Dynamic Style Forcely Remove In Version
 	 *
 	 * @since 1.1.3
@@ -3191,51 +3242,17 @@ class Tpgb_Library {
 				$this->update_save_updated_at();
 				update_option( $option_name, $versions );
 
-				// Clear Litespeed cache.
-				if ( method_exists( 'LiteSpeed_Cache_API', 'purge_all' ) ) {
-					LiteSpeed_Cache_API::purge_all();
-				}
+				$this->purge_third_party_caches();
+			}
 
-				// berqCache All cache.
-				if ( class_exists( 'berqCache' ) && method_exists( 'berqCache', 'delete_cache_files' ) ) {
-					$berq_cache = new berqCache();
-					$berq_cache->delete_cache_files();
-				}
-
-				// W3 Total Cache.
-				if ( function_exists( 'w3tc_flush_all' ) ) {
-					w3tc_flush_all();
-				}
-
-				// WP Fastest Cache.
-				if ( ! empty( $GLOBALS['wp_fastest_cache'] ) && method_exists( $GLOBALS['wp_fastest_cache'], 'deleteCache' ) ) {
-					$GLOBALS['wp_fastest_cache']->deleteCache( true );
-				}
-
-				// WP Super Cache.
-				if ( function_exists( 'wp_cache_clean_cache' ) ) {
-					global $file_prefix;
-					wp_cache_clean_cache( $file_prefix, true );
-				}
-
-				$all_clear_cache = array(
-					'W3 Total Cache'    => 'w3tc_pgcache_flush',
-					'WP Fastest Cache'  => 'wpfc_clear_all_cache',
-					'WP Rocket'         => 'rocket_clean_domain',
-					'Cachify'           => 'cachify_flush_cache',
-					'Comet Cache'       => array( 'comet_cache', 'clear' ),
-					'SG Optimizer'      => 'sg_cachepress_purge_cache',
-					'Pantheon'          => 'pantheon_wp_clear_edge_all',
-					'Zen Cache'         => array( 'zencache', 'clear' ),
-					'Breeze'            => array( 'Breeze_PurgeCache', 'breeze_cache_flush' ),
-					'Swift Performance' => array( 'Swift_Performance_Cache', 'clear_all_cache' ),
-				);
-
-				foreach ( $all_clear_cache as $plugin => $method ) {
-					if ( is_callable( $method ) ) {
-						call_user_func( $method );
-					}
-				}
+			// Ticket 23201: built page assets still list the Form block AJAX helper as CSS, so rebuild them once.
+			// A marker, not a version number, so it runs whatever this release is numbered.
+			if ( ! in_array( 'form-ajax-js', $get_version, true ) ) {
+				$this->remove_dir_files( TPGB_ASSET_PATH );
+				$this->update_save_updated_at();
+				$versions = array_unique( array_merge( $get_version, $versions, array( 'form-ajax-js' ) ) );
+				update_option( $option_name, $versions );
+				$this->purge_third_party_caches();
 			}
 		}
 	}
@@ -3704,7 +3721,7 @@ class Tpgb_Library {
 		if ( ! is_array( $blocks ) || ! $this->is_unlocked_password_post_with_blocks() ) {
 			return false;
 		}
-		$post = get_post( (int) self::$tpgb_post_id );
+		$post  = get_post( (int) self::$tpgb_post_id );
 		$stamp = (string) $post->post_modified_gmt;
 		if ( get_post_meta( $post->ID, '_tpgb_pw_heal', true ) === $stamp ) {
 			return false;

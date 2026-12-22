@@ -320,7 +320,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content ) { // phpcs:ignore
 		$sug_explod  = explode( '|', $suggest_text );
 		$suggest    .= '<datalist id="tpgb-input-suggestions">';
 		foreach ( $sug_explod as $two ) {
-			$suggest .= '<option value="' . ltrim( rtrim( $two ) ) . '">';
+			$suggest .= '<option value="' . esc_attr( trim( $two ) ) . '">';
 		}
 		$suggest .= '</datalist>';
 	}
@@ -356,7 +356,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content ) { // phpcs:ignore
 		Tpgb_Library()->plus_do_block( $attr['blockTemplate'] );
 	}
 
-	$output .= '<div class="tpgb-search-bar tpgb-relative-block tpgb-block-' . esc_attr( $block_id ) . ' ' . esc_attr( $block_class ) . ' ' . esc_attr( $dis_input_class ) . '" data-id="' . esc_attr( $block_id ) . '" data-ajax_search="' . $dataattr . '" data-result-setting="' . $result_on_off . '" data-genericfilter="' . esc_attr( $g_farray ) . '" data-pagination-data="' . esc_attr( $page_json ) . '" data-acfdata="' . esc_attr( $acf_data ) . '" data-default-data="' . esc_attr( $default_setting ) . '" data-errormsg="' . esc_attr( $error_message ) . '">';
+	$output .= '<div class="tpgb-search-bar tpgb-relative-block tpgb-block-' . esc_attr( $block_id ) . ' ' . esc_attr( $block_class ) . ' ' . esc_attr( $dis_input_class ) . '" data-id="' . esc_attr( $block_id ) . '" data-ajax_search="' . $dataattr . '" data-result-setting="' . esc_attr( $result_on_off ) . '" data-genericfilter="' . esc_attr( $g_farray ) . '" data-pagination-data="' . esc_attr( $page_json ) . '" data-acfdata="' . esc_attr( $acf_data ) . '" data-default-data="' . esc_attr( $default_setting ) . '" data-errormsg="' . esc_attr( $error_message ) . '">';
 
 	if ( ! empty( $overlay_tgl ) ) {
 		$output .= '<div class="tpgb-rental-overlay"></div>';

@@ -460,7 +460,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     let lnkNoFlw;
                     const showMessage = (message, isError) => {
                         const messageElement = formBlock.querySelector(
-                            ".nxt-success-message"
+                            ".nxt-success-message, .error-message"
                         );
                         if (messageElement) {
                             messageElement.textContent = message;
@@ -560,7 +560,7 @@ document.addEventListener("DOMContentLoaded", function () {
                                         const successMessage =
                                             formBlock
                                                 .querySelector(
-                                                    ".nxt-success-message"
+                                                    ".nxt-success-message, .error-message"
                                                 )
                                                 .getAttribute(
                                                     "data-success-message"
@@ -592,17 +592,17 @@ document.addEventListener("DOMContentLoaded", function () {
                                             ? (buttonSvg.style.opacity = "1")
                                             : "";
                                         buttonText
-                                            ? (buttonTextstyle.opacity = "1")
+                                            ? (buttonText.style.opacity = "1")
                                             : "";
                                     }
                                 },
                                 onError: (error) => {
                                     loaderSpan.style.opacity = "0";
                                     buttonSvg
-                                        ? (buttonSvgstyle.opacity = "1")
+                                        ? (buttonSvg.style.opacity = "1")
                                         : "";
                                     buttonText
-                                        ? (buttonTextstyle.opacity = "1")
+                                        ? (buttonText.style.opacity = "1")
                                         : "";
                                     showMessage(
                                         "An error occurred while sending the form data.",

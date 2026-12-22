@@ -4,7 +4,7 @@ Donate link: https://nexterwp.com/nexter-blocks/
 Tags: gutenberg blocks, page builder, site builder, block editor, wordpress blocks
 Requires at least: 5.6
 Tested up to: 7.2
-Stable tag: 5.0.18
+Stable tag: 5.0.19
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -324,6 +324,26 @@ Nexter Blocks may connect to external services only when the related feature is 
 
 ### View Complete Changelog at [changelog.nexterwp.com](https://roadmap.nexterwp.com/en/changelogs)
 
+= 5.0.19 = 22 Dec 2026
+- Security Fix: Search Bar – the custom suggestion text and the result settings data attributes are now escaped before output.
+- Security Fix: Breadcrumbs – a search term containing shortcode brackets is no longer executed, in the visible trail or in the structured data (JSON-LD).
+- Security Fix: Post Comments – shortcode brackets in comments stay as plain text after theme and page builder content filters run.
+- Security Fix: External Form Styler – shortcodes typed into form fields by visitors are no longer executed when the form is shown again.
+- Security Fix: Data Table – cell text, links, images and icon values are now escaped, both in the editor preview and on the front end.
+- Security Fix: Social Icons – tooltip text is shown as plain text and can no longer be changed through element attributes.
+- Security Fix: Video – the lightbox no longer reads or writes the URL hash.
+- Security Fix: Post Title and Post Excerpt – shortcodes written in a title or excerpt are shown as text and no longer executed.
+- Fix: Form Block – text that mentions "@" inside a sentence is no longer rejected as an invalid email address.
+- Fix: Form Block – the notification email is no longer sent when a field fails validation.
+- Fix: Form Block – the submit button text and icon are shown again after the form is submitted.
+- Fix: Form Block – an unneeded style request for the form script is removed, and page assets are rebuilt once after the update.
+- Fix: Countdown – timers that end while the tab is in the background or the device is asleep now finish correctly and no longer show negative values.
+- Fix: Live Copy Paste – blocks are still pasted when their images cannot be imported, and a notice tells you about it.
+- Fix: Media Import – the original image is kept when a download fails or the file is not a valid image.
+- Fix: Breadcrumbs – the search page link in the structured data now uses the WordPress search URL.
+- Improvement: Live Copy Paste now imports WebP and AVIF images.
+- Improvement: Security hardening across block output.
+
 = 5.0.18 = 17 Dec 2026
 - Security Fix: Countdown expiry redirect now only follows http/https URLs, and only countdowns rendered by the block are started.
 - Security Fix: Video – Vimeo ID and player color are now escaped and validated before output.
@@ -454,31 +474,5 @@ Nexter Blocks may connect to external services only when the related feature is 
 - Improvement : Dashboard : Plugin and theme installation now uses the native WordPress API for more reliable installs.
 - Improvement : Search : Custom search result templates now render published content only.
 - Improvement : Core : Introduced a unique per-site key for encoding configuration data and added direct-access protection to plugin files.Fix : Cache : Fixed and optimized the transient cache-clear query.
-
-= 5.0.4 = 14 Aug 2026
-- Added : MCP : "Get Site Fonts" ability — lists installed fonts and whether each will render on the front end.
-- Added : Global Block Style : Added an Edit option to load a saved style's values into the block so you can view and change them.
-- Added : Global Block Style : Added a Default option to set a style as the default for a block type — new blocks apply it automatically.
-- Improvement : MCP : Typography guide now resolves site/brand fonts via Get Site Fonts before building.
-- Update : Dashboard : Fresh design and new filters, browse ready-made website kits by category or AI Compatible right from the dashboard.
-- Improvement : right-to-left (RTL) support across every block, on both the front end and inside the Gutenberg editor.
-- Improvement : Global Block Style : Redesigned the panel and action buttons for a cleaner, clearer layout.
-- Improvement : Global Block Style : Refined the Sync popup and helper text so the options are easier to understand.
-- Fix : MCP : Installed fonts with no active variants are detected and reported instead of failing silently.
-
-= 5.0.3 = 07 Aug 2026
-– Fix : Minor Bugs and Improvements.
-
-= 5.0.2 = 27 July 2026
-– Security : Fixed Author+ Stored XSS via SVG upload (SVGs now restricted to trusted users and sanitized).
-– Security : Fixed Contributor+ Stored CSS Injection in the global CSS endpoint (now admin-only).
-– Fix : Minor Bugs and Improvements.
-
-= 5.0.1 = 20 July 2026
-– Update : Dashboard : WooCommerce Blocks Demo and Documentation URLs to the Dashboard Block List for easier access.
-– Fix : Minor Bugs and Improvements.
-
-= 5.0.0 = 13 July 2026
-– Fixed an authenticated (Subscriber+) path traversal vulnerability in the cache-clear handler that could delete arbitrary CSS/JS files.
 
 == Upgrade Notice ==
