@@ -7,6 +7,88 @@ document.addEventListener("DOMContentLoaded", function() {
 	lazyloadVideos(document);
 })
 
+/*
+ * Video lightbox. Fancybox.bind() turns every data-* attribute of a matching element into a
+ * slide option (data-type="html", data-src, data-caption), and post authors can write those.
+ * So build each slide here from the link address only.
+ */
+if (!window.tpvideoLightboxReady) {
+	window.tpvideoLightboxReady = true;
+	document.addEventListener('click', tpvideoLightbox, true);
+}
+
+function tpvideoSlide(link) {
+	let url;
+	try {
+		url = new URL(link.getAttribute('href') || '', window.location.href);
+	} catch (e) {
+		return null;
+	}
+	if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+		return null;
+	}
+
+	const slide = { src: url.href };
+	const players = ['www.youtube.com', 'youtube.com', 'www.youtube-nocookie.com', 'youtube-nocookie.com', 'player.vimeo.com'];
+	if (players.indexOf(url.hostname) === -1) {
+		// Anything else has to be a video file, and is only ever played in a <video> tag.
+		const file = url.pathname.match(/\.(mp4|mov|ogv|webm)$/i);
+		if (!file && link.getAttribute('type') !== 'video/mp4') {
+			return null;
+		}
+		const ext = file ? file[1].toLowerCase() : 'mp4';
+		slide.type = 'html5video';
+		slide.videoFormat = 'video/' + (ext === 'ogv' ? 'ogg' : ext);
+	}
+
+	if (url.hostname === 'player.vimeo.com') {
+		slide.type = 'iframe';
+	}
+
+	const img = link.querySelector('img:not([aria-hidden])');
+	const thumb = img ? img.currentSrc || img.src : '';
+	if (/^https?:/i.test(thumb)) {
+		slide.thumbEl = img;
+		slide.thumbSrc = thumb;
+	}
+	return slide;
+}
+
+function tpvideoLightbox(event) {
+	if (typeof Fancybox === 'undefined' || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey) {
+		return;
+	}
+	const link = event.target.closest ? event.target.closest('.tp-video a[data-fancybox]') : null;
+	if (!link) {
+		return;
+	}
+	const group = link.getAttribute('data-fancybox');
+	if (link.closest('.tp-video').getAttribute('data-id') !== group) {
+		return;
+	}
+
+	const slides = [];
+	let startIndex = -1;
+	document.querySelectorAll('.tp-video a[data-fancybox]').forEach((item) => {
+		if (item.getAttribute('data-fancybox') !== group) {
+			return;
+		}
+		const slide = tpvideoSlide(item);
+		if (slide) {
+			if (item === link) {
+				startIndex = slides.length;
+			}
+			slides.push(slide);
+		}
+	});
+	if (startIndex < 0) {
+		return;
+	}
+
+	event.preventDefault();
+	Fancybox.show(slides, { Hash: false, startIndex: startIndex });
+}
+
 function tpvideoInit(doc){
 	if (doc.querySelectorAll('iframe').length) {
 		doc.addEventListener('DOMContentLoaded', function() { initFluidVids(doc); });
@@ -25,13 +107,6 @@ function tpvideoInit(doc){
 			}
 		}
 	});
-
-
-    let getVdo = doc.querySelectorAll('.tp-video');
-    getVdo.forEach((gv)=>{
-        let getId = gv.getAttribute('data-id');
-        Fancybox.bind('[data-fancybox="'+getId+'"]',{Hash:false})
-    })
 }
 
 function initFluidVids(doc) {
@@ -89,9 +164,4 @@ function lazyloadVideos(doc) {
 			once: true
 		});
 	}
-	let getVdo = doc.querySelectorAll('.tp-video');
-    getVdo.forEach((gv)=>{
-        let getId = gv.getAttribute('data-id');
-        Fancybox.bind('[data-fancybox="'+getId+'"]',{Hash:false})
-    })
 }
