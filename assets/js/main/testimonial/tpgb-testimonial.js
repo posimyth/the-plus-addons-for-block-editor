@@ -2,6 +2,11 @@ document.addEventListener('DOMContentLoaded', (event) => {
     testimonialInit(document);
 });
 
+// Labels can hold entities such as &amp;. DOMParser decodes them without running or loading anything.
+function tpgbTestiLabel(html){
+  return new DOMParser().parseFromString(html || '', 'text/html').body.textContent;
+}
+
 function testimonialInit(doc){
   let testiDiv = doc.querySelectorAll('.tpgb-testimonials');
 
@@ -20,10 +25,10 @@ function testimonialInit(doc){
                       
                       if(moretxt.style.display != "none") {
                           moretxt.style.display = "none";
-                          current.innerHTML = buttonText.readMore
+                          current.textContent = tpgbTestiLabel(buttonText.readMore)
                       }else {
                           moretxt.style.display = "inline";
-                          current.innerHTML = buttonText.readLess
+                          current.textContent = tpgbTestiLabel(buttonText.readLess)
                       }
 
                       if(el.classList.contains('tpgb-isotope')){

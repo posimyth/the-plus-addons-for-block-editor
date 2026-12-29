@@ -23,7 +23,7 @@ if ( ! empty( $layout ) && 'metro' === $layout ) {
 
 	<?php if ( 'metro' === $layout ) { ?>
 		<div class="tpgb-post-featured-img tpgb-dynamic-tran <?php echo esc_attr( $image_hover_style ); ?>">
-			<a href="<?php echo esc_url( get_the_permalink() ); ?>" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
+			<a href="<?php echo esc_url( get_the_permalink() ); ?>" aria-label="<?php echo esc_attr( str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), get_the_title() ) ); ?>">
 				<?php echo '<div class="tpgb-blog-image-metro" ' . $bg_attr . ' ></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Output is escaped inside $bg_attr. ?>
 			</a>
 		</div>

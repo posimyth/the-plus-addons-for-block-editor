@@ -22,11 +22,11 @@ if ( ! empty( $image_url ) ) {
 	}
 } else {
 	$featured_image = Tp_Blocks_Helper::get_default_thumb();
-	$featured_image = '<img src="' . esc_url( $featured_image ) . '" alt="' . esc_attr( get_the_title() ) . '"  class="tpgb-d-block tpgb-post-img tpgb-dynamic-tran">';
+	$featured_image = '<img src="' . esc_url( $featured_image ) . '" alt="' . esc_attr( str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), get_the_title() ) ) . '"  class="tpgb-d-block tpgb-post-img tpgb-dynamic-tran">';
 }
 ?>
 	<div class="tpgb-post-featured-img tpgb-dynamic-tran <?php echo esc_attr( $image_hover_style ); ?>">
-		<a href="<?php echo esc_url( get_the_permalink() ); ?>" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
+		<a href="<?php echo esc_url( get_the_permalink() ); ?>" aria-label="<?php echo esc_attr( str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), get_the_title() ) ); ?>">
 			<?php echo $featured_image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Output is escaped inside $featured_image. ?>
 		</a>
 	</div>

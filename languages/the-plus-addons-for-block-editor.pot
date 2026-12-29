@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Nexter Blocks 5.0.19\n"
+"Project-Id-Version: Nexter Blocks 5.0.20\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/the-plus-addons-for-block-editor\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T05:20:41+00:00\n"
+"POT-Creation-Date: 2026-12-28T11:14:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: the-plus-addons-for-block-editor\n"
@@ -49,7 +49,7 @@ msgstr ""
 #: classes/blocks/tp-button/index.php:115
 #: classes/blocks/tp-button/index.php:330
 #: classes/blocks/tp-interactive-circle-info/index.php:98
-#: includes/plus-settings-options.php:1330
+#: includes/plus-settings-options.php:1367
 #: assets/js/admin/blocks-advanced.js:1
 #: assets/js/admin/blocks-builder.js:1
 #: assets/js/admin/blocks-creative.js:1
@@ -206,7 +206,7 @@ msgstr ""
 msgid "FlipBox"
 msgstr ""
 
-#: classes/blocks/tp-heading-title/index.php:154
+#: classes/blocks/tp-heading-title/index.php:159
 msgid "Image Separator"
 msgstr ""
 
@@ -247,7 +247,7 @@ msgid "Counter Number"
 msgstr ""
 
 #: classes/blocks/tp-number-counter/index.php:112
-#: includes/plus-settings-options.php:1672
+#: includes/plus-settings-options.php:1709
 #: assets/js/admin/blocks-essential.js:1
 msgid "Number Counter"
 msgstr ""
@@ -356,7 +356,7 @@ msgid "Price Icon"
 msgstr ""
 
 #: classes/blocks/tp-progress-bar/index.php:48
-#: includes/plus-settings-options.php:1816
+#: includes/plus-settings-options.php:1853
 #: assets/js/admin/blocks-creative.js:1
 #: assets/js/admin/blocks-essential.js:1
 msgid "Progress Bar"
@@ -397,7 +397,7 @@ msgstr ""
 #: classes/blocks/tp-site-logo/index.php:151
 #: classes/blocks/tp-site-logo/index.php:156
 #: classes/blocks/tp-site-logo/index.php:162
-#: includes/plus-settings-options.php:1843
+#: includes/plus-settings-options.php:1880
 #: assets/js/admin/blocks-builder.js:1
 msgid "Site Logo"
 msgstr ""
@@ -422,7 +422,7 @@ msgid "Social Youtube"
 msgstr ""
 
 #: classes/blocks/tp-social-embed/index.php:312
-#: includes/plus-settings-options.php:1510
+#: includes/plus-settings-options.php:1547
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks-social.js:1
 msgid "Google Map"
@@ -593,8 +593,9 @@ msgstr ""
 #: classes/tp-admin.php:269
 #: classes/tp-admin.php:293
 #: includes/plus-settings-options.php:831
-#: includes/plus-settings-options.php:2593
-#: includes/plus-settings-options.php:2814
+#: includes/plus-settings-options.php:862
+#: includes/plus-settings-options.php:2630
+#: includes/plus-settings-options.php:2885
 msgid "Insufficient permissions."
 msgstr ""
 
@@ -916,60 +917,64 @@ msgstr ""
 msgid "Product Data."
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:739
+#: classes/tp-core-init-blocks.php:742
 msgid "Settings parameter is missing!"
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:744
+#: classes/tp-core-init-blocks.php:747
 msgid "Nexter Global settings updated!"
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:907
-#: classes/tp-core-init-blocks.php:936
-#: classes/tp-core-init-blocks.php:1097
+#: classes/tp-core-init-blocks.php:886
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: classes/tp-core-init-blocks.php:915
+#: classes/tp-core-init-blocks.php:944
+#: classes/tp-core-init-blocks.php:1105
 msgid "CSS can not be load due to permission!!!"
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:1039
+#: classes/tp-core-init-blocks.php:1047
 msgid "Plus block css updated."
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:1044
+#: classes/tp-core-init-blocks.php:1052
 msgid "Plus block preview css updated."
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:1490
+#: classes/tp-core-init-blocks.php:1498
 msgid ", "
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:1657
+#: classes/tp-core-init-blocks.php:1665
 msgid "Sale"
 msgstr ""
 
-#: classes/tp-registered-blocks.php:2877
+#: classes/tp-registered-blocks.php:2907
 msgid "Nexter Performance"
 msgstr ""
 
-#: classes/tp-registered-blocks.php:2887
+#: classes/tp-registered-blocks.php:2917
 msgid "Purge All Pages"
 msgstr ""
 
-#: classes/tp-registered-blocks.php:2898
+#: classes/tp-registered-blocks.php:2928
 msgid "Purge Current Page"
 msgstr ""
 
-#: classes/tp-registered-blocks.php:2918
+#: classes/tp-registered-blocks.php:2948
 msgid "Edit Template"
 msgstr ""
 
-#: classes/tp-registered-blocks.php:2936
-#: classes/tp-registered-blocks.php:2955
-#: classes/tp-registered-blocks.php:2976
-#: classes/tp-registered-blocks.php:2994
+#: classes/tp-registered-blocks.php:2966
+#: classes/tp-registered-blocks.php:2985
+#: classes/tp-registered-blocks.php:3006
+#: classes/tp-registered-blocks.php:3024
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: classes/tp-registered-blocks.php:3003
+#: classes/tp-registered-blocks.php:3033
 msgid "Invalid cache identifier."
 msgstr ""
 
@@ -2083,28 +2088,30 @@ msgid "A valid http(s) URL is required."
 msgstr ""
 
 #: includes/abilities/inspect-page.php:158
+#: includes/abilities/inspect-page.php:277
 msgid "Internal / loopback URLs are not allowed."
 msgstr ""
 
-#: includes/abilities/inspect-page.php:199
+#: includes/abilities/inspect-page.php:191
 msgid "Refused to follow redirect to an internal / loopback host."
 msgstr ""
 
-#: includes/abilities/inspect-page.php:204
+#: includes/abilities/inspect-page.php:196
+#: includes/abilities/inspect-page.php:298
 msgid "Remote returned no response."
 msgstr ""
 
 #. translators: %d: HTTP status code returned by the remote server.
-#: includes/abilities/inspect-page.php:212
+#: includes/abilities/inspect-page.php:204
 #, php-format
 msgid "Remote returned HTTP %d."
 msgstr ""
 
-#: includes/abilities/inspect-page.php:225
+#: includes/abilities/inspect-page.php:217
 msgid "Remote response exceeds the 2 MB inspection limit."
 msgstr ""
 
-#: includes/abilities/inspect-page.php:228
+#: includes/abilities/inspect-page.php:220
 msgid "Remote returned an empty response."
 msgstr ""
 
@@ -2223,46 +2230,50 @@ msgstr ""
 msgid "Get Nexter Pro"
 msgstr ""
 
-#: includes/plus-settings-options.php:863
+#: includes/plus-settings-options.php:852
+msgid "This plugin cannot be installed from here."
+msgstr ""
+
+#: includes/plus-settings-options.php:885
 msgid "Failed to retrieve plugin information."
 msgstr ""
 
-#: includes/plus-settings-options.php:920
+#: includes/plus-settings-options.php:942
 msgid "You are not allowed to do this action"
 msgstr ""
 
-#: includes/plus-settings-options.php:1240
+#: includes/plus-settings-options.php:1277
 #: assets/js/admin/blocks-tabbed.js:1
 msgid "Accordion"
 msgstr ""
 
-#: includes/plus-settings-options.php:1245
-#: includes/plus-settings-options.php:1596
-#: includes/plus-settings-options.php:1956
-#: includes/plus-settings-options.php:1974
+#: includes/plus-settings-options.php:1282
+#: includes/plus-settings-options.php:1633
+#: includes/plus-settings-options.php:1993
+#: includes/plus-settings-options.php:2011
 #: dashboard/build/index.js:2
 msgid "Tabbed"
 msgstr ""
 
-#: includes/plus-settings-options.php:1249
+#: includes/plus-settings-options.php:1286
 #: assets/js/admin/blocks-pro.js:1
 msgid "Pro Buttons"
 msgstr ""
 
-#: includes/plus-settings-options.php:1254
-#: includes/plus-settings-options.php:1263
-#: includes/plus-settings-options.php:1272
-#: includes/plus-settings-options.php:1281
-#: includes/plus-settings-options.php:1326
-#: includes/plus-settings-options.php:1353
-#: includes/plus-settings-options.php:1380
-#: includes/plus-settings-options.php:1416
-#: includes/plus-settings-options.php:1452
-#: includes/plus-settings-options.php:1461
-#: includes/plus-settings-options.php:1542
-#: includes/plus-settings-options.php:1560
-#: includes/plus-settings-options.php:1605
-#: includes/plus-settings-options.php:1920
+#: includes/plus-settings-options.php:1291
+#: includes/plus-settings-options.php:1300
+#: includes/plus-settings-options.php:1309
+#: includes/plus-settings-options.php:1318
+#: includes/plus-settings-options.php:1363
+#: includes/plus-settings-options.php:1390
+#: includes/plus-settings-options.php:1417
+#: includes/plus-settings-options.php:1453
+#: includes/plus-settings-options.php:1489
+#: includes/plus-settings-options.php:1498
+#: includes/plus-settings-options.php:1579
+#: includes/plus-settings-options.php:1597
+#: includes/plus-settings-options.php:1642
+#: includes/plus-settings-options.php:1957
 #: assets/js/admin/blocks-advanced.js:1
 #: assets/js/admin/blocks-builder.js:1
 #: assets/js/admin/blocks-creative.js:1
@@ -2274,242 +2285,242 @@ msgstr ""
 msgid "Advanced"
 msgstr ""
 
-#: includes/plus-settings-options.php:1258
+#: includes/plus-settings-options.php:1295
 #: assets/js/admin/blocks-pro.js:1
 msgid "Advanced Chart"
 msgstr ""
 
-#: includes/plus-settings-options.php:1267
+#: includes/plus-settings-options.php:1304
 #: assets/js/admin/blocks-pro.js:1
 msgid "Advanced Typography"
 msgstr ""
 
-#: includes/plus-settings-options.php:1276
+#: includes/plus-settings-options.php:1313
 #: assets/js/admin/blocks-pro.js:1
 msgid "Animated Service Boxes"
 msgstr ""
 
-#: includes/plus-settings-options.php:1285
+#: includes/plus-settings-options.php:1322
 #: assets/js/admin/blocks-pro.js:1
 msgid "Audio Player"
 msgstr ""
 
-#: includes/plus-settings-options.php:1290
-#: includes/plus-settings-options.php:1299
-#: includes/plus-settings-options.php:1308
-#: includes/plus-settings-options.php:1362
-#: includes/plus-settings-options.php:1371
-#: includes/plus-settings-options.php:1407
-#: includes/plus-settings-options.php:1425
-#: includes/plus-settings-options.php:1443
-#: includes/plus-settings-options.php:1488
-#: includes/plus-settings-options.php:1497
-#: includes/plus-settings-options.php:1524
-#: includes/plus-settings-options.php:1551
-#: includes/plus-settings-options.php:1614
-#: includes/plus-settings-options.php:1623
-#: includes/plus-settings-options.php:1641
-#: includes/plus-settings-options.php:1659
-#: includes/plus-settings-options.php:1785
-#: includes/plus-settings-options.php:1803
-#: includes/plus-settings-options.php:1830
-#: includes/plus-settings-options.php:1866
-#: includes/plus-settings-options.php:1875
-#: includes/plus-settings-options.php:1938
-#: includes/plus-settings-options.php:1947
-#: includes/plus-settings-options.php:2010
-#: includes/plus-settings-options.php:2028
+#: includes/plus-settings-options.php:1327
+#: includes/plus-settings-options.php:1336
+#: includes/plus-settings-options.php:1345
+#: includes/plus-settings-options.php:1399
+#: includes/plus-settings-options.php:1408
+#: includes/plus-settings-options.php:1444
+#: includes/plus-settings-options.php:1462
+#: includes/plus-settings-options.php:1480
+#: includes/plus-settings-options.php:1525
+#: includes/plus-settings-options.php:1534
+#: includes/plus-settings-options.php:1561
+#: includes/plus-settings-options.php:1588
+#: includes/plus-settings-options.php:1651
+#: includes/plus-settings-options.php:1660
+#: includes/plus-settings-options.php:1678
+#: includes/plus-settings-options.php:1696
+#: includes/plus-settings-options.php:1822
+#: includes/plus-settings-options.php:1840
+#: includes/plus-settings-options.php:1867
+#: includes/plus-settings-options.php:1903
+#: includes/plus-settings-options.php:1912
+#: includes/plus-settings-options.php:1975
+#: includes/plus-settings-options.php:1984
+#: includes/plus-settings-options.php:2047
+#: includes/plus-settings-options.php:2065
 #: dashboard/build/index.js:2
 msgid "Creative"
 msgstr ""
 
-#: includes/plus-settings-options.php:1294
+#: includes/plus-settings-options.php:1331
 #: assets/js/admin/blocks-pro.js:1
 msgid "Before After"
 msgstr ""
 
-#: includes/plus-settings-options.php:1303
+#: includes/plus-settings-options.php:1340
 #: assets/js/admin/blocks-creative.js:1
 msgid "Blockquote"
 msgstr ""
 
-#: includes/plus-settings-options.php:1312
+#: includes/plus-settings-options.php:1349
 #: assets/js/admin/blocks-essential.js:1
 #: dashboard/build/index.js:2
 #: dashboard/theme-builder/build/index.js:1
 msgid "Breadcrumbs"
 msgstr ""
 
-#: includes/plus-settings-options.php:1317
-#: includes/plus-settings-options.php:1335
-#: includes/plus-settings-options.php:1344
-#: includes/plus-settings-options.php:1389
-#: includes/plus-settings-options.php:1398
-#: includes/plus-settings-options.php:1434
-#: includes/plus-settings-options.php:1470
-#: includes/plus-settings-options.php:1479
-#: includes/plus-settings-options.php:1515
-#: includes/plus-settings-options.php:1533
-#: includes/plus-settings-options.php:1569
-#: includes/plus-settings-options.php:1578
-#: includes/plus-settings-options.php:1587
-#: includes/plus-settings-options.php:1677
-#: includes/plus-settings-options.php:1767
-#: includes/plus-settings-options.php:1776
-#: includes/plus-settings-options.php:1794
-#: includes/plus-settings-options.php:1821
-#: includes/plus-settings-options.php:1857
-#: includes/plus-settings-options.php:1884
-#: includes/plus-settings-options.php:1893
-#: includes/plus-settings-options.php:1965
-#: includes/plus-settings-options.php:2019
+#: includes/plus-settings-options.php:1354
+#: includes/plus-settings-options.php:1372
+#: includes/plus-settings-options.php:1381
+#: includes/plus-settings-options.php:1426
+#: includes/plus-settings-options.php:1435
+#: includes/plus-settings-options.php:1471
+#: includes/plus-settings-options.php:1507
+#: includes/plus-settings-options.php:1516
+#: includes/plus-settings-options.php:1552
+#: includes/plus-settings-options.php:1570
+#: includes/plus-settings-options.php:1606
+#: includes/plus-settings-options.php:1615
+#: includes/plus-settings-options.php:1624
+#: includes/plus-settings-options.php:1714
+#: includes/plus-settings-options.php:1804
+#: includes/plus-settings-options.php:1813
+#: includes/plus-settings-options.php:1831
+#: includes/plus-settings-options.php:1858
+#: includes/plus-settings-options.php:1894
+#: includes/plus-settings-options.php:1921
+#: includes/plus-settings-options.php:1930
+#: includes/plus-settings-options.php:2002
+#: includes/plus-settings-options.php:2056
 #: dashboard/build/index.js:2
 msgid "Essential"
 msgstr ""
 
-#: includes/plus-settings-options.php:1321
+#: includes/plus-settings-options.php:1358
 #: assets/js/admin/blocks-advanced.js:1
 msgid "Advanced Button"
 msgstr ""
 
-#: includes/plus-settings-options.php:1339
+#: includes/plus-settings-options.php:1376
 msgid "Carousel Anything"
 msgstr ""
 
-#: includes/plus-settings-options.php:1348
+#: includes/plus-settings-options.php:1385
 #: assets/js/admin/blocks-pro.js:1
 msgid "Carousel Remote"
 msgstr ""
 
-#: includes/plus-settings-options.php:1357
+#: includes/plus-settings-options.php:1394
 #: assets/js/admin/blocks-pro.js:1
 msgid "Circle Menu"
 msgstr ""
 
-#: includes/plus-settings-options.php:1366
+#: includes/plus-settings-options.php:1403
 #: assets/js/admin/blocks-creative.js:1
 msgid "Code Highlighter"
 msgstr ""
 
-#: includes/plus-settings-options.php:1375
+#: includes/plus-settings-options.php:1412
 #: assets/js/admin/blocks-advanced.js:1
 msgid "Countdown"
 msgstr ""
 
-#: includes/plus-settings-options.php:1384
+#: includes/plus-settings-options.php:1421
 #: assets/js/admin/blocks.js:1
 msgid "Container"
 msgstr ""
 
-#: includes/plus-settings-options.php:1393
+#: includes/plus-settings-options.php:1430
 msgid "Cookie Consent"
 msgstr ""
 
-#: includes/plus-settings-options.php:1402
+#: includes/plus-settings-options.php:1439
 #: assets/js/admin/blocks-pro.js:1
 msgid "Coupon Code"
 msgstr ""
 
-#: includes/plus-settings-options.php:1411
+#: includes/plus-settings-options.php:1448
 #: assets/js/admin/blocks-advanced.js:1
 msgid "Advanced Image"
 msgstr ""
 
-#: includes/plus-settings-options.php:1420
+#: includes/plus-settings-options.php:1457
 #: assets/js/admin/blocks-pro.js:1
 msgid "CTA Banner"
 msgstr ""
 
-#: includes/plus-settings-options.php:1429
+#: includes/plus-settings-options.php:1466
 #: assets/js/admin/blocks-essential.js:1
 msgid "Data Table"
 msgstr ""
 
-#: includes/plus-settings-options.php:1438
+#: includes/plus-settings-options.php:1475
 #: assets/js/admin/blocks-creative.js:1
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks.js:1
 msgid "Dark Mode"
 msgstr ""
 
-#: includes/plus-settings-options.php:1447
+#: includes/plus-settings-options.php:1484
 #: assets/js/admin/blocks-advanced.js:1
 msgid "Draw SVG"
 msgstr ""
 
-#: includes/plus-settings-options.php:1456
+#: includes/plus-settings-options.php:1493
 #: assets/js/admin/blocks-pro.js:1
 msgid "Dynamic Device"
 msgstr ""
 
-#: includes/plus-settings-options.php:1465
+#: includes/plus-settings-options.php:1502
 msgid "Spacer"
 msgstr ""
 
-#: includes/plus-settings-options.php:1474
+#: includes/plus-settings-options.php:1511
 msgid "External Form Styler"
 msgstr ""
 
-#: includes/plus-settings-options.php:1483
+#: includes/plus-settings-options.php:1520
 #: assets/js/admin/blocks-advanced.js:1
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks-pro.js:1
 msgid "Expand"
 msgstr ""
 
-#: includes/plus-settings-options.php:1492
+#: includes/plus-settings-options.php:1529
 msgid "Flipbox"
 msgstr ""
 
-#: includes/plus-settings-options.php:1501
+#: includes/plus-settings-options.php:1538
 #: assets/js/admin/blocks-builder.js:1
 #: assets/js/admin/blocks-essential.js:1
 msgid "Form"
 msgstr ""
 
-#: includes/plus-settings-options.php:1506
-#: includes/plus-settings-options.php:1650
-#: includes/plus-settings-options.php:1668
-#: includes/plus-settings-options.php:1686
-#: includes/plus-settings-options.php:1695
-#: includes/plus-settings-options.php:1704
-#: includes/plus-settings-options.php:1713
-#: includes/plus-settings-options.php:1722
-#: includes/plus-settings-options.php:1740
-#: includes/plus-settings-options.php:1749
-#: includes/plus-settings-options.php:1758
-#: includes/plus-settings-options.php:1848
+#: includes/plus-settings-options.php:1543
+#: includes/plus-settings-options.php:1687
+#: includes/plus-settings-options.php:1705
+#: includes/plus-settings-options.php:1723
+#: includes/plus-settings-options.php:1732
+#: includes/plus-settings-options.php:1741
+#: includes/plus-settings-options.php:1750
+#: includes/plus-settings-options.php:1759
+#: includes/plus-settings-options.php:1777
+#: includes/plus-settings-options.php:1786
+#: includes/plus-settings-options.php:1795
+#: includes/plus-settings-options.php:1885
 #: dashboard/build/index.js:2
 msgid "Builder"
 msgstr ""
 
-#: includes/plus-settings-options.php:1519
+#: includes/plus-settings-options.php:1556
 #: assets/js/admin/blocks-pro.js:1
 msgid "Heading Animation"
 msgstr ""
 
-#: includes/plus-settings-options.php:1528
+#: includes/plus-settings-options.php:1565
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks.js:1
 msgid "Heading"
 msgstr ""
 
-#: includes/plus-settings-options.php:1537
+#: includes/plus-settings-options.php:1574
 #: assets/js/admin/blocks-advanced.js:1
 msgid "Advanced Heading"
 msgstr ""
 
-#: includes/plus-settings-options.php:1546
+#: includes/plus-settings-options.php:1583
 #: assets/js/admin/blocks-pro.js:1
 msgid "Hotspot"
 msgstr ""
 
-#: includes/plus-settings-options.php:1555
+#: includes/plus-settings-options.php:1592
 #: assets/js/admin/blocks-advanced.js:1
 msgid "Hover Card"
 msgstr ""
 
-#: includes/plus-settings-options.php:1564
+#: includes/plus-settings-options.php:1601
 #: assets/js/admin/blocks-advanced.js:1
 #: assets/js/admin/blocks-builder.js:1
 #: assets/js/admin/blocks-creative.js:1
@@ -2521,7 +2532,7 @@ msgstr ""
 msgid "Icon"
 msgstr ""
 
-#: includes/plus-settings-options.php:1573
+#: includes/plus-settings-options.php:1610
 #: assets/js/admin/blocks-advanced.js:1
 #: assets/js/admin/blocks-builder.js:1
 #: assets/js/admin/blocks-creative.js:1
@@ -2533,251 +2544,251 @@ msgstr ""
 msgid "Image"
 msgstr ""
 
-#: includes/plus-settings-options.php:1582
+#: includes/plus-settings-options.php:1619
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks.js:1
 msgid "Infobox"
 msgstr ""
 
-#: includes/plus-settings-options.php:1591
+#: includes/plus-settings-options.php:1628
 #: assets/js/admin/blocks-tabbed.js:1
 msgid "Interactive Circle Info"
 msgstr ""
 
-#: includes/plus-settings-options.php:1600
+#: includes/plus-settings-options.php:1637
 #: assets/js/admin/blocks-pro.js:1
 msgid "Login & Signup"
 msgstr ""
 
-#: includes/plus-settings-options.php:1609
+#: includes/plus-settings-options.php:1646
 msgid "LottieFiles Animation"
 msgstr ""
 
-#: includes/plus-settings-options.php:1618
+#: includes/plus-settings-options.php:1655
 #: assets/js/admin/blocks-pro.js:1
 msgid "Mailchimp"
 msgstr ""
 
-#: includes/plus-settings-options.php:1627
+#: includes/plus-settings-options.php:1664
 msgid "Media Listing"
 msgstr ""
 
-#: includes/plus-settings-options.php:1632
-#: includes/plus-settings-options.php:1731
-#: includes/plus-settings-options.php:1812
-#: includes/plus-settings-options.php:1839
-#: includes/plus-settings-options.php:1983
-#: includes/plus-settings-options.php:1992
-#: includes/plus-settings-options.php:2001
+#: includes/plus-settings-options.php:1669
+#: includes/plus-settings-options.php:1768
+#: includes/plus-settings-options.php:1849
+#: includes/plus-settings-options.php:1876
+#: includes/plus-settings-options.php:2020
+#: includes/plus-settings-options.php:2029
+#: includes/plus-settings-options.php:2038
 #: dashboard/build/index.js:2
 msgid "Listing"
 msgstr ""
 
-#: includes/plus-settings-options.php:1636
+#: includes/plus-settings-options.php:1673
 #: assets/js/admin/blocks-creative.js:1
 msgid "Message box"
 msgstr ""
 
-#: includes/plus-settings-options.php:1645
+#: includes/plus-settings-options.php:1682
 #: assets/js/admin/blocks-builder.js:1
 #: assets/js/admin/blocks-pro.js:1
 msgid "Mobile Menu"
 msgstr ""
 
-#: includes/plus-settings-options.php:1654
+#: includes/plus-settings-options.php:1691
 #: assets/js/admin/blocks-pro.js:1
 msgid "Mouse Cursor"
 msgstr ""
 
-#: includes/plus-settings-options.php:1663
+#: includes/plus-settings-options.php:1700
 msgid "Navigation Menu"
 msgstr ""
 
-#: includes/plus-settings-options.php:1681
+#: includes/plus-settings-options.php:1718
 #: assets/js/admin/blocks-pro.js:1
 msgid "Popup Builder"
 msgstr ""
 
-#: includes/plus-settings-options.php:1690
+#: includes/plus-settings-options.php:1727
 #: assets/js/admin/blocks-builder.js:1
 #: dashboard/build/index.js:6
 msgid "Post Author"
 msgstr ""
 
-#: includes/plus-settings-options.php:1699
+#: includes/plus-settings-options.php:1736
 #: assets/js/admin/blocks-builder.js:1
 msgid "Post Comments"
 msgstr ""
 
-#: includes/plus-settings-options.php:1708
+#: includes/plus-settings-options.php:1745
 #: assets/js/admin/blocks-builder.js:1
 msgid "Post Content"
 msgstr ""
 
-#: includes/plus-settings-options.php:1717
+#: includes/plus-settings-options.php:1754
 #: assets/js/admin/blocks-builder.js:1
 msgid "Post Image"
 msgstr ""
 
-#: includes/plus-settings-options.php:1726
+#: includes/plus-settings-options.php:1763
 #: assets/js/admin/blocks-listing.js:1
 msgid "Post Listing"
 msgstr ""
 
-#: includes/plus-settings-options.php:1735
+#: includes/plus-settings-options.php:1772
 #: assets/js/admin/blocks-builder.js:1
 msgid "Post Meta Info"
 msgstr ""
 
-#: includes/plus-settings-options.php:1744
+#: includes/plus-settings-options.php:1781
 #: assets/js/admin/blocks-pro.js:1
 msgid "Post Navigation"
 msgstr ""
 
-#: includes/plus-settings-options.php:1753
+#: includes/plus-settings-options.php:1790
 #: assets/js/admin/blocks-builder.js:1
 #: assets/js/admin/blocks-listing.js:1
 msgid "Post Title"
 msgstr ""
 
-#: includes/plus-settings-options.php:1762
+#: includes/plus-settings-options.php:1799
 #: assets/js/admin/blocks-essential.js:1
 msgid "Pricing List"
 msgstr ""
 
-#: includes/plus-settings-options.php:1771
+#: includes/plus-settings-options.php:1808
 #: assets/js/admin/blocks-essential.js:1
 msgid "Pricing Table"
 msgstr ""
 
-#: includes/plus-settings-options.php:1780
+#: includes/plus-settings-options.php:1817
 #: assets/js/admin/blocks-pro.js:1
 msgid "Pre Loader"
 msgstr ""
 
-#: includes/plus-settings-options.php:1789
+#: includes/plus-settings-options.php:1826
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks.js:1
 msgid "Paragraph"
 msgstr ""
 
-#: includes/plus-settings-options.php:1798
+#: includes/plus-settings-options.php:1835
 #: assets/js/admin/blocks-pro.js:1
 msgid "Process Steps"
 msgstr ""
 
-#: includes/plus-settings-options.php:1807
+#: includes/plus-settings-options.php:1844
 msgid "Product Listing"
 msgstr ""
 
-#: includes/plus-settings-options.php:1825
+#: includes/plus-settings-options.php:1862
 msgid "Progress Tracker"
 msgstr ""
 
-#: includes/plus-settings-options.php:1834
+#: includes/plus-settings-options.php:1871
 #: assets/js/admin/blocks-pro.js:1
 #: assets/js/admin/blocks.js:1
 msgid "Repeater"
 msgstr ""
 
-#: includes/plus-settings-options.php:1852
+#: includes/plus-settings-options.php:1889
 #: assets/js/admin/blocks-essential.js:1
 msgid "Stylish List"
 msgstr ""
 
-#: includes/plus-settings-options.php:1861
+#: includes/plus-settings-options.php:1898
 #: assets/js/admin/blocks-pro.js:1
 msgid "Scroll Navigation"
 msgstr ""
 
-#: includes/plus-settings-options.php:1870
+#: includes/plus-settings-options.php:1907
 #: assets/js/admin/blocks-pro.js:1
 msgid "Scroll Sequence"
 msgstr ""
 
-#: includes/plus-settings-options.php:1879
+#: includes/plus-settings-options.php:1916
 #: assets/js/admin/blocks-essential.js:1
 msgid "Search Bar"
 msgstr ""
 
-#: includes/plus-settings-options.php:1888
+#: includes/plus-settings-options.php:1925
 #: assets/js/admin/blocks-listing.js:1
 msgid "Social Icon"
 msgstr ""
 
-#: includes/plus-settings-options.php:1897
+#: includes/plus-settings-options.php:1934
 msgid "Social Embed"
 msgstr ""
 
-#: includes/plus-settings-options.php:1902
-#: includes/plus-settings-options.php:1911
-#: includes/plus-settings-options.php:1929
+#: includes/plus-settings-options.php:1939
+#: includes/plus-settings-options.php:1948
+#: includes/plus-settings-options.php:1966
 #: assets/js/admin/blocks-social.js:1
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:5
 msgid "Social"
 msgstr ""
 
-#: includes/plus-settings-options.php:1906
+#: includes/plus-settings-options.php:1943
 #: includes/social-feed/fancybox-feed-post.php:36
 msgid "Social Feed"
 msgstr ""
 
-#: includes/plus-settings-options.php:1915
+#: includes/plus-settings-options.php:1952
 #: assets/js/admin/blocks-pro.js:1
 msgid "Social Sharing"
 msgstr ""
 
-#: includes/plus-settings-options.php:1924
+#: includes/plus-settings-options.php:1961
 msgid "Social Reviews"
 msgstr ""
 
-#: includes/plus-settings-options.php:1933
+#: includes/plus-settings-options.php:1970
 #: assets/js/admin/blocks-pro.js:1
 msgid "Spline 3D Viewer"
 msgstr ""
 
-#: includes/plus-settings-options.php:1942
+#: includes/plus-settings-options.php:1979
 msgid "Smooth Scroll"
 msgstr ""
 
-#: includes/plus-settings-options.php:1951
+#: includes/plus-settings-options.php:1988
 #: assets/js/admin/blocks-creative.js:1
 msgid "Switcher"
 msgstr ""
 
-#: includes/plus-settings-options.php:1960
+#: includes/plus-settings-options.php:1997
 #: assets/js/admin/blocks-pro.js:1
 msgid "Table of Contents"
 msgstr ""
 
-#: includes/plus-settings-options.php:1969
+#: includes/plus-settings-options.php:2006
 #: assets/js/admin/blocks-tabbed.js:1
 msgid "Tabs Tours"
 msgstr ""
 
-#: includes/plus-settings-options.php:1978
+#: includes/plus-settings-options.php:2015
 #: assets/js/admin/blocks-pro.js:1
 msgid "Taxonomy Listing"
 msgstr ""
 
-#: includes/plus-settings-options.php:1987
+#: includes/plus-settings-options.php:2024
 #: assets/js/admin/blocks-listing.js:1
 msgid "Team Member"
 msgstr ""
 
-#: includes/plus-settings-options.php:1996
+#: includes/plus-settings-options.php:2033
 #: assets/js/admin/blocks-listing.js:1
 msgid "Testimonials"
 msgstr ""
 
-#: includes/plus-settings-options.php:2005
+#: includes/plus-settings-options.php:2042
 #: assets/js/admin/blocks-pro.js:1
 #: assets/js/admin/blocks-social.js:1
 msgid "Timeline"
 msgstr ""
 
-#: includes/plus-settings-options.php:2014
+#: includes/plus-settings-options.php:2051
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks-social.js:1
 #: assets/js/admin/blocks.js:1
@@ -2786,408 +2797,412 @@ msgstr ""
 msgid "Video"
 msgstr ""
 
-#: includes/plus-settings-options.php:2023
+#: includes/plus-settings-options.php:2060
 msgid "Search Filter"
 msgstr ""
 
-#: includes/plus-settings-options.php:2032
+#: includes/plus-settings-options.php:2069
 msgid "Single Product Pricing"
 msgstr ""
 
-#: includes/plus-settings-options.php:2037
-#: includes/plus-settings-options.php:2046
-#: includes/plus-settings-options.php:2055
-#: includes/plus-settings-options.php:2064
-#: includes/plus-settings-options.php:2073
-#: includes/plus-settings-options.php:2082
-#: includes/plus-settings-options.php:2091
-#: includes/plus-settings-options.php:2100
-#: includes/plus-settings-options.php:2109
-#: includes/plus-settings-options.php:2118
-#: includes/plus-settings-options.php:2127
-#: includes/plus-settings-options.php:2136
-#: includes/plus-settings-options.php:2145
-#: includes/plus-settings-options.php:2154
-#: includes/plus-settings-options.php:2163
-#: includes/plus-settings-options.php:2172
-#: includes/plus-settings-options.php:2181
-#: includes/plus-settings-options.php:2190
-#: includes/plus-settings-options.php:2199
-#: includes/plus-settings-options.php:2208
-#: includes/plus-settings-options.php:2217
-#: includes/plus-settings-options.php:2226
-#: includes/plus-settings-options.php:2235
-#: includes/plus-settings-options.php:2244
-#: includes/plus-settings-options.php:2253
-#: includes/plus-settings-options.php:2262
-#: includes/plus-settings-options.php:2271
+#: includes/plus-settings-options.php:2074
+#: includes/plus-settings-options.php:2083
+#: includes/plus-settings-options.php:2092
+#: includes/plus-settings-options.php:2101
+#: includes/plus-settings-options.php:2110
+#: includes/plus-settings-options.php:2119
+#: includes/plus-settings-options.php:2128
+#: includes/plus-settings-options.php:2137
+#: includes/plus-settings-options.php:2146
+#: includes/plus-settings-options.php:2155
+#: includes/plus-settings-options.php:2164
+#: includes/plus-settings-options.php:2173
+#: includes/plus-settings-options.php:2182
+#: includes/plus-settings-options.php:2191
+#: includes/plus-settings-options.php:2200
+#: includes/plus-settings-options.php:2209
+#: includes/plus-settings-options.php:2218
+#: includes/plus-settings-options.php:2227
+#: includes/plus-settings-options.php:2236
+#: includes/plus-settings-options.php:2245
+#: includes/plus-settings-options.php:2254
+#: includes/plus-settings-options.php:2263
+#: includes/plus-settings-options.php:2272
+#: includes/plus-settings-options.php:2281
+#: includes/plus-settings-options.php:2290
+#: includes/plus-settings-options.php:2299
+#: includes/plus-settings-options.php:2308
 #: dashboard/build/index.js:2
 #: dashboard/build/index.js:10
 msgid "WooCommerce"
 msgstr ""
 
-#: includes/plus-settings-options.php:2041
+#: includes/plus-settings-options.php:2078
 msgid "Single Product Meta"
 msgstr ""
 
-#: includes/plus-settings-options.php:2050
+#: includes/plus-settings-options.php:2087
 msgid "Single Product Stock"
 msgstr ""
 
-#: includes/plus-settings-options.php:2059
+#: includes/plus-settings-options.php:2096
 msgid "Single Product Image"
 msgstr ""
 
-#: includes/plus-settings-options.php:2068
+#: includes/plus-settings-options.php:2105
 msgid "Single Product Rating"
 msgstr ""
 
-#: includes/plus-settings-options.php:2077
+#: includes/plus-settings-options.php:2114
 msgid "Product Add to Cart"
 msgstr ""
 
-#: includes/plus-settings-options.php:2086
+#: includes/plus-settings-options.php:2123
 msgid "Single Product Review"
 msgstr ""
 
-#: includes/plus-settings-options.php:2095
+#: includes/plus-settings-options.php:2132
 msgid "Single Product tab"
 msgstr ""
 
-#: includes/plus-settings-options.php:2104
+#: includes/plus-settings-options.php:2141
 msgid "Cart Table"
 msgstr ""
 
-#: includes/plus-settings-options.php:2113
+#: includes/plus-settings-options.php:2150
 msgid "Cart Total"
 msgstr ""
 
-#: includes/plus-settings-options.php:2122
+#: includes/plus-settings-options.php:2159
 msgid "Checkout Login"
 msgstr ""
 
-#: includes/plus-settings-options.php:2131
+#: includes/plus-settings-options.php:2168
 msgid "Billing Address"
 msgstr ""
 
-#: includes/plus-settings-options.php:2140
+#: includes/plus-settings-options.php:2177
 msgid "Shipping Address"
 msgstr ""
 
-#: includes/plus-settings-options.php:2149
+#: includes/plus-settings-options.php:2186
 msgid "Additional Information"
 msgstr ""
 
-#: includes/plus-settings-options.php:2158
+#: includes/plus-settings-options.php:2195
 msgid "Apply Coupon"
 msgstr ""
 
-#: includes/plus-settings-options.php:2167
+#: includes/plus-settings-options.php:2204
 msgid "Free Shipping Progress Bar"
 msgstr ""
 
-#: includes/plus-settings-options.php:2176
+#: includes/plus-settings-options.php:2213
 msgid "Payment Method"
 msgstr ""
 
-#: includes/plus-settings-options.php:2185
+#: includes/plus-settings-options.php:2222
 msgid "Order Review"
 msgstr ""
 
-#: includes/plus-settings-options.php:2194
+#: includes/plus-settings-options.php:2231
 msgid "Thank You Address"
 msgstr ""
 
-#: includes/plus-settings-options.php:2203
+#: includes/plus-settings-options.php:2240
 msgid "Order Confirmation"
 msgstr ""
 
-#: includes/plus-settings-options.php:2212
+#: includes/plus-settings-options.php:2249
 msgid "Order Payment"
 msgstr ""
 
-#: includes/plus-settings-options.php:2221
+#: includes/plus-settings-options.php:2258
 msgid "Thank You Order Details"
 msgstr ""
 
-#: includes/plus-settings-options.php:2230
+#: includes/plus-settings-options.php:2267
 msgid "My Account"
 msgstr ""
 
-#: includes/plus-settings-options.php:2239
+#: includes/plus-settings-options.php:2276
 msgid "Product Compare"
 msgstr ""
 
-#: includes/plus-settings-options.php:2248
+#: includes/plus-settings-options.php:2285
 msgid "Product Quick View"
 msgstr ""
 
-#: includes/plus-settings-options.php:2257
+#: includes/plus-settings-options.php:2294
 msgid "Product Wishlist"
 msgstr ""
 
-#: includes/plus-settings-options.php:2266
+#: includes/plus-settings-options.php:2303
 msgid "Mini Cart"
 msgstr ""
 
-#: includes/plus-settings-options.php:2278
+#: includes/plus-settings-options.php:2315
 #: assets/js/admin/blocks-essential.js:1
 #: assets/js/admin/blocks.js:1
 msgid "Global Block Style"
 msgstr ""
 
-#: includes/plus-settings-options.php:2282
-#: includes/plus-settings-options.php:2289
-#: includes/plus-settings-options.php:2296
-#: includes/plus-settings-options.php:2303
-#: includes/plus-settings-options.php:2311
 #: includes/plus-settings-options.php:2319
 #: includes/plus-settings-options.php:2326
 #: includes/plus-settings-options.php:2333
 #: includes/plus-settings-options.php:2340
-#: includes/plus-settings-options.php:2347
-#: includes/plus-settings-options.php:2354
-#: includes/plus-settings-options.php:2361
+#: includes/plus-settings-options.php:2348
+#: includes/plus-settings-options.php:2356
+#: includes/plus-settings-options.php:2363
+#: includes/plus-settings-options.php:2370
+#: includes/plus-settings-options.php:2377
+#: includes/plus-settings-options.php:2384
+#: includes/plus-settings-options.php:2391
+#: includes/plus-settings-options.php:2398
 #: dashboard/build/index.js:2
 msgid "Extras"
 msgstr ""
 
-#: includes/plus-settings-options.php:2285
+#: includes/plus-settings-options.php:2322
 msgid "Advanced Border Radius"
 msgstr ""
 
-#: includes/plus-settings-options.php:2292
+#: includes/plus-settings-options.php:2329
 #: assets/js/admin/blocks-essential.js:1
 msgid "Content Hover Effect"
 msgstr ""
 
-#: includes/plus-settings-options.php:2299
+#: includes/plus-settings-options.php:2336
 #: assets/js/admin/blocks-essential.js:1
 msgid "Continuous Animation"
 msgstr ""
 
-#: includes/plus-settings-options.php:2306
+#: includes/plus-settings-options.php:2343
 #: assets/js/admin/blocks.js:1
 msgid "Display Rules"
 msgstr ""
 
-#: includes/plus-settings-options.php:2314
+#: includes/plus-settings-options.php:2351
 msgid "Equal Column Height"
 msgstr ""
 
-#: includes/plus-settings-options.php:2322
+#: includes/plus-settings-options.php:2359
 msgid "Global Tooltip"
 msgstr ""
 
-#: includes/plus-settings-options.php:2329
+#: includes/plus-settings-options.php:2366
 msgid "Magic Scroll"
 msgstr ""
 
-#: includes/plus-settings-options.php:2336
+#: includes/plus-settings-options.php:2373
 msgid "Mouse Parallax"
 msgstr ""
 
-#: includes/plus-settings-options.php:2343
+#: includes/plus-settings-options.php:2380
 #: assets/js/admin/blocks.js:1
 msgid "On Scroll Animation"
 msgstr ""
 
-#: includes/plus-settings-options.php:2350
+#: includes/plus-settings-options.php:2387
 msgid "3D Tilt"
 msgstr ""
 
-#: includes/plus-settings-options.php:2357
+#: includes/plus-settings-options.php:2394
 msgid "GSAP Animation"
 msgstr ""
 
-#: includes/plus-settings-options.php:2826
+#: includes/plus-settings-options.php:2638
+msgid "Security check failed. Reload the page and try again."
+msgstr ""
+
+#: includes/plus-settings-options.php:2897
 msgid "Invalid HTTP method."
 msgstr ""
 
-#: includes/plus-settings-options.php:2839
+#: includes/plus-settings-options.php:2910
 msgid "Request blocked: destination URL is not in the permitted allowlist."
 msgstr ""
 
-#: includes/plus-settings-options.php:2981
+#: includes/plus-settings-options.php:3052
 msgid "Connect Google Maps API Key"
 msgstr ""
 
-#: includes/plus-settings-options.php:2982
+#: includes/plus-settings-options.php:3053
 msgid "To integrate Google Maps with your Maps Block, please enable the API, paste your Google Maps API key by clicking on the settings gear, and then save the changes."
 msgstr ""
 
-#: includes/plus-settings-options.php:2983
+#: includes/plus-settings-options.php:3054
 msgid "Paste your <a href = \"https://developers.google.com/maps/documentation/embed/get-api-key\" target=\"_blank\" rel=\"noopener noreferrer\"> Google Maps API Key </a>"
 msgstr ""
 
-#: includes/plus-settings-options.php:2984
-#: includes/plus-settings-options.php:3060
+#: includes/plus-settings-options.php:3055
+#: includes/plus-settings-options.php:3131
 #: dashboard/build/index.js:5
 #: dashboard/build/index.js:8
 #: dashboard/build/index.js:10
 msgid "Enter API Key"
 msgstr ""
 
-#: includes/plus-settings-options.php:2989
+#: includes/plus-settings-options.php:3060
 msgid "Enable Google Fonts"
 msgstr ""
 
-#: includes/plus-settings-options.php:2990
+#: includes/plus-settings-options.php:3061
 msgid "To disable Google Fonts, toggle this off. It will prevent any Google Fonts from loading and instead use the system font. If you want to avoid any Google Font requests, simply disable this option."
 msgstr ""
 
-#: includes/plus-settings-options.php:2994
+#: includes/plus-settings-options.php:3065
 msgid "Enable Nexter Global CSS"
 msgstr ""
 
-#: includes/plus-settings-options.php:2995
+#: includes/plus-settings-options.php:3066
 msgid "If you do not plan to use Global CSS from Nexter Blocks and prefer to load it from your theme, you can disable it. It reduces extra CSS & JS loading on your site, ensuring faster performance and complete control over design."
 msgstr ""
 
-#: includes/plus-settings-options.php:2999
+#: includes/plus-settings-options.php:3070
 msgid "Show Nexter Performance in Admin Bar"
 msgstr ""
 
-#: includes/plus-settings-options.php:3000
+#: includes/plus-settings-options.php:3071
 msgid "This option adds the Nexter Performance menu to the WordPress top admin bar, allowing you to purge assets for individual pages or all pages directly from any screen."
 msgstr ""
 
-#: includes/plus-settings-options.php:3007
+#: includes/plus-settings-options.php:3078
 msgid "Load Font Awesome PRO Icons"
 msgstr ""
 
-#: includes/plus-settings-options.php:3008
+#: includes/plus-settings-options.php:3079
 msgid "Connect Font Awesome PRO icons by adding your Font awesome API key in the settings for access to more premium icons for your website."
 msgstr ""
 
-#: includes/plus-settings-options.php:3012
+#: includes/plus-settings-options.php:3083
 #: dashboard/build/index.js:10
 msgid "Paste your Font Awesome PRO Kit ID below <a href = 'https://fontawesome.com/license' target='_blank' rel='noopener noreferrer'> Get ID </a>"
 msgstr ""
 
-#: includes/plus-settings-options.php:3013
+#: includes/plus-settings-options.php:3084
 #: dashboard/build/index.js:10
 msgid "FontAwesome Pro Kit"
 msgstr ""
 
-#: includes/plus-settings-options.php:3021
+#: includes/plus-settings-options.php:3092
 msgid " Enable Ajax Templates"
 msgstr ""
 
-#: includes/plus-settings-options.php:3022
+#: includes/plus-settings-options.php:3093
 msgid "Load templates using Ajax mode for optimal performance. This file will load after the page finishes loading and will dynamically request content as you scroll."
 msgstr ""
 
-#: includes/plus-settings-options.php:3027
+#: includes/plus-settings-options.php:3098
 msgid "Lazy Rendering (SEO Friendly)"
 msgstr ""
 
-#: includes/plus-settings-options.php:3028
+#: includes/plus-settings-options.php:3099
 msgid "If enabled, you can start using the class <b>nxt-lazy-load</b> in places where you want to lazy load content in an SEO-friendly way."
 msgstr ""
 
-#: includes/plus-settings-options.php:3033
+#: includes/plus-settings-options.php:3104
 #: dashboard/build/index.js:10
 msgid "Disable Dashicons"
 msgstr ""
 
-#: includes/plus-settings-options.php:3034
+#: includes/plus-settings-options.php:3105
 msgid "If you don't need Dashicons from Nexter Blocks, you can disable them to reduce unnecessary CSS loading and improve your site's performance."
 msgstr ""
 
-#: includes/plus-settings-options.php:3038
+#: includes/plus-settings-options.php:3109
 msgid "Disable Template Button"
 msgstr ""
 
-#: includes/plus-settings-options.php:3039
+#: includes/plus-settings-options.php:3110
 msgid "Turn off the template import option in the Gutenberg Editor if you’re not planning to use it."
 msgstr ""
 
-#: includes/plus-settings-options.php:3043
+#: includes/plus-settings-options.php:3114
 msgid "Disable Quick Action Bar"
 msgstr ""
 
-#: includes/plus-settings-options.php:3044
+#: includes/plus-settings-options.php:3115
 msgid "Turn off the Quick Action Bar in the Gutenberg editor if you don’t plan to use it."
 msgstr ""
 
-#: includes/plus-settings-options.php:3048
+#: includes/plus-settings-options.php:3119
 msgid "Enable MCP Abilities"
 msgstr ""
 
-#: includes/plus-settings-options.php:3049
+#: includes/plus-settings-options.php:3120
 msgid "If enabled, you can utilize MCP capabilities to enhance automation, streamline workflows, and enable smarter interactions across supported features."
 msgstr ""
 
-#: includes/plus-settings-options.php:3056
+#: includes/plus-settings-options.php:3127
 msgid "Connect Mailchimp CRM"
 msgstr ""
 
-#: includes/plus-settings-options.php:3057
+#: includes/plus-settings-options.php:3128
 msgid " Add your Mailchimp API key to connect with our Mailchimp form block and send emails directly to your CRM."
 msgstr ""
 
-#: includes/plus-settings-options.php:3058
+#: includes/plus-settings-options.php:3129
 msgid "Paste your your <a href = \"https://mailchimp.com/help/about-api-keys/\" target=\"_blank\" rel=\"noopener noreferrer\"> Mailchimp API Key </a> & <a href = \"https://mailchimp.com/help/find-audience-id/\" target=\"_blank\" rel=\"noopener noreferrer\">  List ID </a>"
 msgstr ""
 
-#: includes/plus-settings-options.php:3061
+#: includes/plus-settings-options.php:3132
 msgid "Enter Audience / List ID"
 msgstr ""
 
-#: includes/plus-settings-options.php:3066
+#: includes/plus-settings-options.php:3137
 msgid "Connect Google reCAPTCHA"
 msgstr ""
 
-#: includes/plus-settings-options.php:3067
+#: includes/plus-settings-options.php:3138
 msgid " Add your Google reCAPTCHA Site Key and Secret Key to enable spam protection with our form blocks and secure your site."
 msgstr ""
 
-#: includes/plus-settings-options.php:3068
+#: includes/plus-settings-options.php:3139
 msgid "Place your <a href = \"https://www.google.com/recaptcha/about/\" target=\"_blank\" rel=\"noopener noreferrer\"> Google reCAPTCHA </a> Site Key & Secret Key"
 msgstr ""
 
-#: includes/plus-settings-options.php:3070
+#: includes/plus-settings-options.php:3141
 msgid "Site Key reCAPTCHA v3"
 msgstr ""
 
-#: includes/plus-settings-options.php:3071
+#: includes/plus-settings-options.php:3142
 msgid "Secret Key reCAPTCHA v3"
 msgstr ""
 
-#: includes/plus-settings-options.php:3076
+#: includes/plus-settings-options.php:3147
 msgid " Add Event Tracking ID"
 msgstr ""
 
-#: includes/plus-settings-options.php:3077
+#: includes/plus-settings-options.php:3148
 msgid "Add your Facebook Pixel ID and GA4 ID here to enable event tracking for your clicks. This will allow you to track events directly from WordPress for your ads and GA4 analytics."
 msgstr ""
 
-#: includes/plus-settings-options.php:3078
+#: includes/plus-settings-options.php:3149
 msgid "Paste your your <a href = \"https://support.google.com/analytics/answer/12270356\" target=\"_blank\" rel=\"noopener noreferrer\">  GA4 Measurement ID </a> & <a href = \"https://www.facebook.com/business/help/952192354843755?id=1205376682832142\" target=\"_blank\" rel=\"noopener noreferrer\">  Facebook Pixel </a>"
 msgstr ""
 
-#: includes/plus-settings-options.php:3080
+#: includes/plus-settings-options.php:3151
 msgid "GA4 ID"
 msgstr ""
 
-#: includes/plus-settings-options.php:3081
+#: includes/plus-settings-options.php:3152
 msgid "Facebook Pixel ID"
 msgstr ""
 
-#: includes/plus-settings-options.php:3087
+#: includes/plus-settings-options.php:3158
 msgid "Enable Form Submission Menu"
 msgstr ""
 
-#: includes/plus-settings-options.php:3088
+#: includes/plus-settings-options.php:3159
 msgid "Keep the Form Submission menu visible in the WordPress admin to view, manage, and export entries collected from Nexter form blocks."
 msgstr ""
 
-#: includes/plus-settings-options.php:3092
+#: includes/plus-settings-options.php:3163
 msgid "Enable WooCommerce Swatches"
 msgstr ""
 
-#: includes/plus-settings-options.php:3093
+#: includes/plus-settings-options.php:3164
 msgid "If you need WooCommerce Swatches from Nexter Blocks, you can enable them to add swatches to your WooCommerce products."
 msgstr ""
 

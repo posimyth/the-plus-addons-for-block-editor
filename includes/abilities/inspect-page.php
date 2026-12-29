@@ -166,15 +166,7 @@ function tpgb_mcp_inspect_page( array $input ) {
 	$current_url = $url;
 	$response    = null;
 	for ( $hop = 0; $hop < 5; $hop++ ) {
-		$response = wp_remote_get(
-			$current_url,
-			array(
-				'timeout'     => 12,
-				'redirection' => 0,
-				'user-agent'  => 'NexterBlocks-MCP-Inspector/1.0',
-				'headers'     => array( 'Accept' => 'text/html,application/xhtml+xml' ),
-			)
-		);
+		$response = tpgb_mcp_inspect_pinned_get( $current_url );
 		if ( is_wp_error( $response ) ) {
 			return $response;
 		}
@@ -269,6 +261,46 @@ function tpgb_mcp_inspect_page( array $input ) {
 }
 
 /**
+ * Fetch one URL, connecting only to an address that has just passed the
+ * public-address check. Without this, DNS can answer differently between the
+ * check and the request (DNS rebinding).
+ *
+ * @param string $url URL to fetch.
+ * @return array|WP_Error Response, or WP_Error when the address cannot be pinned.
+ */
+function tpgb_mcp_inspect_pinned_get( string $url ) {
+	$parts = wp_parse_url( $url );
+	$host  = isset( $parts['host'] ) ? trim( $parts['host'], '[]' ) : '';
+	$port  = isset( $parts['port'] ) ? (int) $parts['port'] : ( isset( $parts['scheme'] ) && 'https' === strtolower( $parts['scheme'] ) ? 443 : 80 );
+	$ips   = tpgb_mcp_inspect_resolve_public_ips( $host );
+	if ( empty( $ips ) || ! function_exists( 'curl_init' ) ) {
+		return new WP_Error( 'blocked_host', __( 'Internal / loopback URLs are not allowed.', 'the-plus-addons-for-block-editor' ) );
+	}
+
+	$pinned = false;
+	$pin    = static function ( $handle ) use ( $host, $port, $ips, &$pinned ) {
+		$pinned = curl_setopt( $handle, CURLOPT_RESOLVE, array( $host . ':' . $port . ':' . $ips[0] ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt -- No HTTP API equivalent for pinning the resolved address.
+	};
+	add_action( 'http_api_curl', $pin );
+	$response = wp_remote_get(
+		$url,
+		array(
+			'timeout'     => 12,
+			'redirection' => 0,
+			'user-agent'  => 'NexterBlocks-MCP-Inspector/1.0',
+			'headers'     => array( 'Accept' => 'text/html,application/xhtml+xml' ),
+		)
+	);
+	remove_action( 'http_api_curl', $pin );
+
+	// Another transport would have resolved the name again, so drop its answer.
+	if ( ! $pinned && ! is_wp_error( $response ) ) {
+		return new WP_Error( 'fetch_failed', __( 'Remote returned no response.', 'the-plus-addons-for-block-editor' ) );
+	}
+	return $response;
+}
+
+/**
  * Reject hosts that point at private, loopback, link-local, or otherwise
  * non-public IPs. Resolves DNS and checks every A/AAAA record so a name that
  * resolves to an internal IP (DNS-rebinding-style) is also blocked.
@@ -280,18 +312,29 @@ function tpgb_mcp_inspect_page( array $input ) {
  * @return bool True when the host must not be fetched.
  */
 function tpgb_mcp_inspect_is_blocked_host( string $host ): bool {
+	return empty( tpgb_mcp_inspect_resolve_public_ips( $host ) );
+}
+
+/**
+ * Resolve a host and return its addresses only when every one of them is public.
+ *
+ * @param string $host Host portion of the URL (may include IPv6 brackets).
+ * @return string[] Public addresses, IPv4 first. Empty when the host is blocked.
+ */
+function tpgb_mcp_inspect_resolve_public_ips( string $host ): array {
 	$host = trim( $host );
 	if ( '' === $host ) {
-		return true;
+		return array();
 	}
 	$host = trim( $host, '[]' );
 
+	$host  = tpgb_mcp_inspect_normalize_host( $host );
 	$lower = strtolower( $host );
 	if ( in_array( $lower, array( 'localhost', 'localhost.localdomain', 'ip6-localhost', 'ip6-loopback', 'broadcasthost' ), true ) ) {
-		return true;
+		return array();
 	}
 	if ( substr( $lower, -6 ) === '.local' || substr( $lower, -10 ) === '.localhost' || substr( $lower, -8 ) === '.lan' ) {
-		return true;
+		return array();
 	}
 
 	$ips = array();
@@ -317,16 +360,38 @@ function tpgb_mcp_inspect_is_blocked_host( string $host ): bool {
 		}
 		// Fail closed: unresolved hostnames are treated as suspect.
 		if ( empty( $ips ) ) {
-			return true;
+			return array();
 		}
 	}
 
 	foreach ( $ips as $ip ) {
 		if ( tpgb_mcp_inspect_is_private_ip( (string) $ip ) ) {
-			return true;
+			return array();
 		}
 	}
-	return false;
+	return array_values( $ips );
+}
+
+/**
+ * Map host spellings that the HTTP client may read as an IP address, or decode
+ * into another name, to 'localhost' so that the caller blocks them. The DNS
+ * check cannot judge these: the client never looks the name up.
+ *
+ * Covers decimal, octal, hex and shortened IPv4 (a last label that starts with
+ * a digit and is a number), a trailing dot, percent-encoding and non-ASCII
+ * characters. International domains still work in their xn-- form.
+ *
+ * @param string $host Host without IPv6 brackets.
+ * @return string The same host, or 'localhost' when it is ambiguous.
+ */
+function tpgb_mcp_inspect_normalize_host( string $host ): string {
+	if ( filter_var( $host, FILTER_VALIDATE_IP ) ) {
+		return $host;
+	}
+	if ( ! preg_match( '/^[a-z0-9._-]*[a-z0-9_-]$/iD', $host ) || preg_match( '/(?:^|\.)(?:[0-9]+|0x[0-9a-f]*)$/iD', $host ) ) {
+		return 'localhost';
+	}
+	return $host;
 }
 
 /**

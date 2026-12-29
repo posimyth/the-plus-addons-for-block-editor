@@ -512,8 +512,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     }
                     const isValidURL = (string) => {
                         try {
-                            new URL(string);
-                            return true;
+                            return !/^(?:javascript|data|vbscript):$/.test(
+                                new URL(string).protocol
+                            );
                         } catch (_) {
                             return false;
                         }

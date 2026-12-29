@@ -275,8 +275,14 @@ function tpgb_post_query( $attr ) {
 	$include_posts = ( $attr['includePosts'] ) ? explode( ',', $attr['includePosts'] ) : '';
 	$exclude_posts = ( $attr['excludePosts'] ) ? explode( ',', $attr['excludePosts'] ) : '';
 
+	// Only list public post types, the same rule the editor uses. A block saved with another
+	// type (saved settings, orders, form entries) shows no posts.
+	$post_type        = ( ! empty( $attr['postType'] ) && is_string( $attr['postType'] ) ) ? $attr['postType'] : 'post';
+	$post_type_object = get_post_type_object( $post_type );
+	$is_public_type   = $post_type_object && ( $post_type_object->public || is_post_type_viewable( $post_type_object ) );
+
 	$query_args = array(
-		'post_type'           => $attr['postType'],
+		'post_type'           => $post_type,
 		'post_status'         => 'publish',
 		'ignore_sticky_posts' => true,
 		'posts_per_page'      => ( $attr['displayPosts'] ) ? intval( $attr['displayPosts'] ) : -1,
@@ -447,6 +453,10 @@ function tpgb_post_query( $attr ) {
 		}
 	}
 
+	if ( ! $is_public_type ) {
+		$query_args['post__in'] = array( 0 );
+	}
+
 	return $query_args;
 }
 
@@ -563,6 +573,8 @@ function tpgb_pagination( $pages = '', $range = 2, $page_var = '' ) {
 		}
 
 		$paginate .= "</div>\n";
-		return $paginate;
+		// Page links are built from the request URL. Encode the brackets so a
+		// shortcode in the query string cannot run when the content is parsed.
+		return str_replace( array( '[', ']' ), array( '&#x5B;', '&#x5D;' ), $paginate );
 	}
 }

@@ -4,7 +4,7 @@ Donate link: https://nexterwp.com/nexter-blocks/
 Tags: gutenberg blocks, page builder, site builder, block editor, wordpress blocks
 Requires at least: 5.6
 Tested up to: 7.2
-Stable tag: 5.0.19
+Stable tag: 5.0.20
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -323,6 +323,12 @@ Nexter Blocks may connect to external services only when the related feature is 
 == Changelog ==
 
 ### View Complete Changelog at [changelog.nexterwp.com](https://roadmap.nexterwp.com/en/changelogs)
+
+= 5.0.20 = 30 Dec 2026
+- Improved : Security hardening for block output, including Heading Title, Testimonials, Creative Image, Video and Blog layouts.
+- Improved : Security hardening for Post Listing, links, smooth scroll, forms and saved block styles.
+- Improved : Security hardening for content requests, template loading and AI page inspection.
+- update   : Post Listing now shows results only for public or viewable post types.
 
 = 5.0.19 = 22 Dec 2026
 - Security Fix: Search Bar – the custom suggestion text and the result settings data attributes are now escaped before output.

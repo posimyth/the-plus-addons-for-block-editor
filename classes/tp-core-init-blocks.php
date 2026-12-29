@@ -363,7 +363,7 @@ class Tpgb_Core_Init_Blocks {
 			'userData'               => array(
 				'userName'    => $users ? esc_html( $users->display_name ) : '',
 				'profileLink' => $users ? esc_url( get_avatar_url( $users->ID ) ) : '',
-				'userEmail'   => $users ? get_option( 'admin_email' ) : '',
+				'userEmail'   => $users ? sanitize_email( $users->user_email ) : '',
 			),
 			'activeTheme'            => esc_html( get_template() ),
 			'category'               => TPGB_CATEGORY,
@@ -692,6 +692,9 @@ class Tpgb_Core_Init_Blocks {
 				$post_data = get_post( $params['post_id'] );
 				if ( ! $post_data || 'publish' !== $post_data->post_status || post_password_required( $post_data ) ) {
 					$content = '';
+				} elseif ( ! Tpgb_Library()->tpgb_can_render_template( $post_data ) && ! current_user_can( 'edit_post', $post_data->ID ) ) {
+					// Published posts of a private post type (e.g. stored form submissions) are not public content.
+					$content = '';
 				} elseif ( $post_data && get_post_status( $post_data ) === 'publish' ) {
 					$content = isset( $post_data->post_content ) ? $post_data->post_content : '';
 				}
@@ -876,7 +879,12 @@ class Tpgb_Core_Init_Blocks {
 			$is_preview = isset( $params['is_preview'] ) ? $params['is_preview'] : false;
 			// post_id / is_global / is_block / block_css were read bare: a client that omitted one (a broken integration, a
 			// probe) got an "Undefined array key" warning per key on PHP 8.
-			$post_id = isset( $params['post_id'] ) ? (int) sanitize_text_field( $params['post_id'] ) : 0;
+			$post_id = isset( $params['post_id'] ) ? absint( $params['post_id'] ) : 0;
+
+			// Same parser as the permission callback, and checked again here, so both always mean the same post.
+			if ( $post_id > 0 && ! current_user_can( 'edit_post', $post_id ) ) {
+				return new WP_Error( 'rest_forbidden', __( 'Sorry, you are not allowed to do that.', 'the-plus-addons-for-block-editor' ), array( 'status' => 403 ) );
+			}
 
 			if ( ! empty( $params['is_global'] ) ) {
 				$global_css     = ( ! empty( $params['global_css'] ) ) ? $params['global_css'] : '';

@@ -33,8 +33,8 @@ function tpgb_tp_testimonials_render_callback( $attributes, $content ) { // phpc
 	$cntscroll_on  = ( ! empty( $attributes['cntscrollOn'] ) ) ? $attributes['cntscrollOn'] : '';
 	$caro_byheight = ( ! empty( $attributes['caroByheight'] ) ) ? $attributes['caroByheight'] : '';
 
-	$redmor_txt = ( ! empty( $attributes['redmorTxt'] ) ) ? $attributes['redmorTxt'] : '';
-	$redles_txt = ( ! empty( $attributes['redlesTxt'] ) ) ? $attributes['redlesTxt'] : '';
+	$redmor_txt = ( ! empty( $attributes['redmorTxt'] ) ) ? sanitize_text_field( $attributes['redmorTxt'] ) : '';
+	$redles_txt = ( ! empty( $attributes['redlesTxt'] ) ) ? sanitize_text_field( $attributes['redlesTxt'] ) : '';
 
 	$style3_layout = '';
 	if ( 'style-3' === $style && ! empty( $style_layout ) ) {

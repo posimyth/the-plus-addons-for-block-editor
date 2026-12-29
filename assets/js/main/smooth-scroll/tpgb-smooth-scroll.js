@@ -18,6 +18,23 @@ const easings = {
 	"ease-out-quint": (t) => 1 - Math.pow(1 - t, 5),
 };
 
+// Everything a custom easing formula may contain: numbers, t, operators and Math functions.
+const EASING_TOKENS =
+	/\d+(?:\.\d*)?|\.\d+|\bt\b|\bMath\.(?:abs|acos|asin|atan|atan2|cbrt|ceil|cos|cosh|exp|floor|hypot|log|log10|log2|max|min|pow|round|sign|sin|sinh|sqrt|tan|tanh|trunc|E|LN2|LN10|PI|SQRT1_2|SQRT2)\b|[-+*\/%(),?:]|[<>]=?|[=!]==?|&&|\|\||\s+/g;
+
+// Turn a custom formula such as 1-(1-t)*(1-t) into a function. Anything else falls back to linear.
+function getCustomEasing(formula) {
+	const code = String(formula || "").replace(/;\s*$/, "").trim();
+	if (!code || code.length > 500 || code.replace(EASING_TOKENS, "") !== "") {
+		return easings.linear;
+	}
+	try {
+		return new Function("t", "return (" + code + ")");
+	} catch (e) {
+		return easings.linear;
+	}
+}
+
 function initializeScrollSystem() {
 	if (isInitialized) return;
 	if (window.tpgbPrefersReducedMotion()) return;
@@ -56,7 +73,7 @@ function initLenis() {
 				: 1.2,
 			easing:
 				config.easing === "custom"
-					? new Function("t", "return " + config.customEasing)
+					? getCustomEasing(config.customEasing)
 					: easings[config.easing] || ((t) => t),
 			direction: "vertical",
 			gestureDirection: "vertical",

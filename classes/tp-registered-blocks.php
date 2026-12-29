@@ -1686,6 +1686,11 @@ class Tpgb_Library {
 			$output = preg_replace( '/ (,|;|\{|})/', '$1', $output );
 			$output = preg_replace( '/(:| )0\.([0-9]+)(%|em|ex|px|in|cm|mm|pt|pc)/i', '${1}.${2}${3}', $output );
 		}
+		// A library that opens with "use strict" (Popper) would put the whole merged file in strict mode and
+		// stop scripts that need sloppy mode (GSAP DrawSVG). A leading ";" turns that line into a plain string.
+		if ( 'js' === $type && ! empty( $output ) ) {
+			$output = ';' . $output;
+		}
 		if ( ! empty( $output ) ) {
 			return file_put_contents( $this->secure_path_url( TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . $file ), $output ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 		}
@@ -1795,6 +1800,37 @@ class Tpgb_Library {
 		}
 	}
 
+	/**
+	 * Cache key for the loaded-templates list.
+	 *
+	 * Normally this is simply the queried object id. On a multilingual site the
+	 * queried object id is not unique per language for the blog index, the search
+	 * page and 404 (it is 0 / 'search' / '404' in every language), so every
+	 * language would share one cached list and the wrong translation's CSS would
+	 * be enqueued. Appending the current language keeps those buckets apart.
+	 * Monolingual sites keep the exact same key as before.
+	 *
+	 * @since 10.0.1
+	 * @return mixed The cache key.
+	 */
+	public function get_templates_cache_key() {
+		if ( empty( self::$tpgb_post_type ) ) {
+			$this->get_post_type_post_id();
+		}
+
+		$lang = apply_filters( 'wpml_current_language', null );
+
+		if ( empty( $lang ) && function_exists( 'pll_current_language' ) ) {
+			$lang = pll_current_language();
+		}
+
+		if ( ! empty( $lang ) && is_string( $lang ) ) {
+			return self::$tpgb_post_id . '_' . $lang;
+		}
+
+		return self::$tpgb_post_id;
+	}
+
 	/** // phpcs:ignore Squiz.Commenting.FunctionComment, Generic.Commenting.DocComment.ShortNotCapital,Generic.Commenting.DocComment.LongNotCapital,Generic.Commenting.DocComment.MissingShort
 	 * Save Load Template Post Id And Dynamic Enqueue Css
 	 *
@@ -1809,20 +1845,22 @@ class Tpgb_Library {
 			$this->get_post_type_post_id();
 		}
 
+		$cache_key = $this->get_templates_cache_key();
+
 		if ( ! empty( $in_footer ) ) {
 			if ( false === $get_opt ) {
-				add_option( $option_name, array( self::$tpgb_post_id => $template_post_ids ) );
+				add_option( $option_name, array( $cache_key => $template_post_ids ) );
 			} elseif ( false !== $get_opt && ! empty( $get_opt ) ) {
-				if ( ! isset( $get_opt[ self::$tpgb_post_id ] ) ) {
-					$get_opt[ self::$tpgb_post_id ] = $template_post_ids;
+				if ( ! isset( $get_opt[ $cache_key ] ) ) {
+					$get_opt[ $cache_key ] = $template_post_ids;
 					update_option( $option_name, $get_opt, false );
-				} elseif ( $get_opt[ self::$tpgb_post_id ] !== $template_post_ids ) {
-						$get_opt[ self::$tpgb_post_id ] = $template_post_ids;
+				} elseif ( $get_opt[ $cache_key ] !== $template_post_ids ) {
+						$get_opt[ $cache_key ] = $template_post_ids;
 						update_option( $option_name, $get_opt, false );
 				}
 			}
-		} elseif ( ! empty( $get_opt ) && isset( $get_opt[ self::$tpgb_post_id ] ) && ! empty( $get_opt[ self::$tpgb_post_id ] ) ) {
-			$template_post_ids = $get_opt[ self::$tpgb_post_id ];
+		} elseif ( ! empty( $get_opt ) && isset( $get_opt[ $cache_key ] ) && ! empty( $get_opt[ $cache_key ] ) ) {
+			$template_post_ids = $get_opt[ $cache_key ];
 		}
 
 		if ( ! empty( $template_post_ids ) ) {
@@ -2358,16 +2396,19 @@ class Tpgb_Library {
 			if ( empty( self::$tpgb_post_type ) ) {
 				$this->get_post_type_post_id();
 			}
-			if ( ! empty( $get_opt ) && isset( $get_opt[ self::$tpgb_post_id ] ) && $post_id !== self::$tpgb_post_id ) {
-				if ( ! in_array( $post_id, $get_opt[ self::$tpgb_post_id ], true ) ) {
-					$get_opt[ self::$tpgb_post_id ] = array_merge( $get_opt[ self::$tpgb_post_id ], array( $post_id ) );
-					$this->requires_update          = $this->requires_update();
+
+			$cache_key = $this->get_templates_cache_key();
+
+			if ( ! empty( $get_opt ) && isset( $get_opt[ $cache_key ] ) && $post_id !== self::$tpgb_post_id ) {
+				if ( ! in_array( $post_id, $get_opt[ $cache_key ], true ) ) {
+					$get_opt[ $cache_key ] = array_merge( $get_opt[ $cache_key ], array( $post_id ) );
+					$this->requires_update = $this->requires_update();
 					update_option( $option_name, $get_opt, false );
 					$this->update_save_updated_at();
 				}
-			} elseif ( ( empty( $get_opt ) || ! isset( $get_opt[ self::$tpgb_post_id ] ) ) && $post_id !== self::$tpgb_post_id ) {
-				$get_opt[ self::$tpgb_post_id ] = array( $post_id );
-				$this->requires_update          = $this->requires_update();
+			} elseif ( ( empty( $get_opt ) || ! isset( $get_opt[ $cache_key ] ) ) && $post_id !== self::$tpgb_post_id ) {
+				$get_opt[ $cache_key ] = array( $post_id );
+				$this->requires_update = $this->requires_update();
 				update_option( $option_name, $get_opt, false );
 				$this->update_save_updated_at();
 			}
@@ -2521,6 +2562,8 @@ class Tpgb_Library {
 			// if no cache files, generate new.
 			if ( ! $this->check_cache_files( self::$tpgb_post_type, self::$tpgb_post_id ) && $this->get_caching_option() === false ) {
 				$this->plus_generate_scripts( $elements, 'theplus-' . self::$tpgb_post_type . '-' . self::$tpgb_post_id );
+				// New files need a new version, or browsers and CDNs keep the old copy on this first view.
+				$this->update_posts_metadata( self::$tpgb_post_id, '_block_css', 'version', time() );
 			}
 
 			// First time load footer css and js.
@@ -2730,13 +2773,7 @@ class Tpgb_Library {
 		$fontawesome_pro    = Tp_Blocks_Helper::get_extra_option( 'fontawesome_pro_kit' );
 		$global_block_style = Tp_Blocks_Helper::get_extra_opt_enabled();
 		if ( ( empty( $fontawesome_load ) || 'enable' === $fontawesome_load || empty( $fontawesome_pro ) || ! defined( 'TPGBP_VERSION' ) ) && 'disable' !== $fontawesome_load ) {
-			// Core (solid + regular) always loads -- narrowing that set isn't safe, see
-			// Tp_Blocks_Helper::tpgb_needs_fontawesome_brands(). Only the separate brands
-			// family is gated on whether this page actually uses a brand icon.
-			wp_enqueue_style( 'tpgb-fontawesome', TPGB_URL . 'assets/css/extra/fontawesome-core.min.css', array(), TPGB_VERSION );
-			if ( Tp_Blocks_Helper::tpgb_needs_fontawesome_brands( self::$tpgb_post_id ) ) {
-				wp_enqueue_style( 'tpgb-fontawesome-brands', TPGB_URL . 'assets/css/extra/fontawesome-brands.min.css', array( 'tpgb-fontawesome' ), TPGB_VERSION );
-			}
+			wp_enqueue_style( 'tpgb-fontawesome', TPGB_URL . 'assets/css/extra/fontawesome.min.css', array(), TPGB_VERSION );
 		}
 
 		$check_gfontandcss_load = get_option( 'tpgb_connection_data' );
@@ -3245,12 +3282,30 @@ class Tpgb_Library {
 				$this->purge_third_party_caches();
 			}
 
+			// Built page scripts still hold the earlier smooth scroll and link code, so rebuild them once.
+			if ( ! in_array( 'custom-easing-js', $get_version, true ) ) {
+				$this->remove_dir_files( TPGB_ASSET_PATH );
+				$this->update_save_updated_at();
+				$get_version = array_unique( array_merge( $get_version, $versions, array( 'custom-easing-js' ) ) );
+				update_option( $option_name, $get_version );
+				$this->purge_third_party_caches();
+			}
+
 			// Ticket 23201: built page assets still list the Form block AJAX helper as CSS, so rebuild them once.
 			// A marker, not a version number, so it runs whatever this release is numbered.
 			if ( ! in_array( 'form-ajax-js', $get_version, true ) ) {
 				$this->remove_dir_files( TPGB_ASSET_PATH );
 				$this->update_save_updated_at();
 				$versions = array_unique( array_merge( $get_version, $versions, array( 'form-ajax-js' ) ) );
+				update_option( $option_name, $versions );
+				$this->purge_third_party_caches();
+			}
+
+			// Ticket 23150: merged JS files built before the strict mode fix stay broken until rebuilt, so rebuild them once.
+			if ( ! in_array( 'js-strict-mode', $get_version, true ) ) {
+				$this->remove_dir_files( TPGB_ASSET_PATH );
+				$this->update_save_updated_at();
+				$versions = array_unique( array_merge( $get_version, $versions, array( 'js-strict-mode' ) ) );
 				update_option( $option_name, $versions );
 				$this->purge_third_party_caches();
 			}
@@ -3304,8 +3359,9 @@ class Tpgb_Library {
 	}
 
 	/**
-	 * Apply Display Rules before a non-Nexter block renders, so the block and
-	 * all its inner blocks are skipped when the rule fails (any context).
+	 * Apply Display Rules before a block renders, so the block and all its inner
+	 * blocks are skipped when the rule fails (any context). Nexter blocks are
+	 * included, because several of them have no rule check in their own render code.
 	 *
 	 * @since 5.0.14
 	 * @param string|null $pre_render  Short-circuit value.
@@ -3313,7 +3369,7 @@ class Tpgb_Library {
 	 * @return string|null
 	 */
 	public function tpgb_pre_render_display_rules( $pre_render, $parsed_block ) {
-		if ( null !== $pre_render || empty( $parsed_block['blockName'] ) || 0 === strpos( $parsed_block['blockName'], 'tpgb/' ) ) {
+		if ( null !== $pre_render || empty( $parsed_block['blockName'] ) ) {
 			return $pre_render;
 		}
 		if ( $this->tpgb_is_editor_rest_request() ) {
@@ -3383,6 +3439,56 @@ class Tpgb_Library {
 		$clone->post_content = serialize_blocks( $this->tpgb_prune_rule_hidden_blocks( parse_blocks( $post->post_content ) ) );
 		$clone->filter       = 'raw';
 		return wp_trim_excerpt( '', $clone );
+	}
+
+	/**
+	 * Get the attributes of the first registered shortcode in a block's HTML.
+	 *
+	 * Only opening tags are read. get_shortcode_regex() also looks for the closing
+	 * tag, which gets very slow on content with many unclosed shortcodes.
+	 *
+	 * @since 5.0.20
+	 * @param string $content Rendered block HTML.
+	 * @return array Shortcode attributes, empty when there are none.
+	 */
+	private function tpgb_first_shortcode_atts( $content ) {
+		if ( false === strpos( $content, '[' ) || ! preg_match_all( '/\[([^<>&\/\[\]\x00-\x20=]++)([^\[\]]*+)\]/', $content, $matches ) ) {
+			return array();
+		}
+
+		foreach ( $matches[1] as $index => $tag ) {
+			if ( shortcode_exists( $tag ) ) {
+				$attrs = shortcode_parse_atts( $matches[2][ $index ] );
+				return is_array( $attrs ) ? $attrs : array();
+			}
+		}
+
+		return array();
+	}
+
+	/**
+	 * Get the template IDs that a block's HTML loads over AJAX.
+	 *
+	 * Each class attribute is read once, so the run time grows with the content size only.
+	 *
+	 * @since 5.0.20
+	 * @param string $content Rendered block HTML.
+	 * @return array Template IDs.
+	 */
+	private function tpgb_ajax_template_ids( $content ) {
+		$ids = array();
+		if ( false === strpos( $content, 'tpgb-load-template-' ) || ! preg_match_all( '/class="([^"]*+)"/', $content, $matches ) ) {
+			return $ids;
+		}
+
+		foreach ( $matches[1] as $classes ) {
+			$trigger = strstr( $classes, 'tpgb-load-template-' );
+			if ( false !== $trigger && preg_match( '/ tpgb-load-(\d+)/', $trigger, $id ) ) {
+				$ids[] = $id[1];
+			}
+		}
+
+		return $ids;
 	}
 
 	/**
@@ -3510,15 +3616,13 @@ class Tpgb_Library {
 			}
 
 			// check content shortcode.
-			if ( ! empty( $block_content ) && preg_match_all( '/' . get_shortcode_regex() . '/s', $block_content, $matches ) ) {
-				if ( ! empty( $matches ) && array_key_exists( 2, $matches ) && has_shortcode( $block_content, $matches[2][0] ) ) {
-					$attrs = shortcode_parse_atts( $matches[3][0] );
-					if ( ! empty( $attrs ) && isset( $attrs['id'] ) && ! empty( $attrs['id'] ) ) {
-						if ( class_exists( 'Tpgb_Core_Init_Blocks' ) ) {
-							$css_file = Tpgb_Core_Init_Blocks::get_instance();
-							if ( ! empty( $css_file ) && is_callable( array( $css_file, 'enqueue_post_css' ) ) ) {
-								$css_file->enqueue_post_css( $attrs['id'] );
-							}
+			if ( ! empty( $block_content ) ) {
+				$attrs = $this->tpgb_first_shortcode_atts( $block_content );
+				if ( ! empty( $attrs['id'] ) && ctype_digit( (string) $attrs['id'] ) ) {
+					if ( class_exists( 'Tpgb_Core_Init_Blocks' ) ) {
+						$css_file = Tpgb_Core_Init_Blocks::get_instance();
+						if ( ! empty( $css_file ) && is_callable( array( $css_file, 'enqueue_post_css' ) ) ) {
+							$css_file->enqueue_post_css( $attrs['id'] );
 						}
 					}
 				}
@@ -3558,20 +3662,18 @@ class Tpgb_Library {
 				}
 
 				// ajax pattern match.
-				if ( preg_match_all( '/class="[^"]*tpgb-load-template-[^"]* tpgb-load-(\d+)[^"]*"/', $block_content, $matches1 ) ) {
-					foreach ( $matches1[1] as $match ) {
+				foreach ( $this->tpgb_ajax_template_ids( $block_content ) as $match ) {
 
-						if ( isset( $match ) && ! empty( $match ) && is_numeric( $match ) ) {
-							$ref_id = $match;
-							if ( ! in_array( $ref_id, $this->plus_template_blocks, true ) ) {
-								$this->plus_template_blocks[] = $ref_id;
-								$this->plus_do_block( $ref_id );
+					if ( isset( $match ) && ! empty( $match ) && is_numeric( $match ) ) {
+						$ref_id = $match;
+						if ( ! in_array( $ref_id, $this->plus_template_blocks, true ) ) {
+							$this->plus_template_blocks[] = $ref_id;
+							$this->plus_do_block( $ref_id );
 
-								if ( class_exists( 'Tpgb_Core_Init_Blocks' ) ) {
-									$css_file = Tpgb_Core_Init_Blocks::get_instance();
-									if ( ! empty( $css_file ) && is_callable( array( $css_file, 'enqueue_post_css' ) ) ) {
-										$css_file->enqueue_post_css( $ref_id );
-									}
+							if ( class_exists( 'Tpgb_Core_Init_Blocks' ) ) {
+								$css_file = Tpgb_Core_Init_Blocks::get_instance();
+								if ( ! empty( $css_file ) && is_callable( array( $css_file, 'enqueue_post_css' ) ) ) {
+									$css_file->enqueue_post_css( $ref_id );
 								}
 							}
 						}
@@ -3879,6 +3981,7 @@ class Tpgb_Library {
 
 		add_action( 'save_post', array( $this, 'plus_post_save_transient' ), 10, 3 );
 		add_action( 'delete_post', array( $this, 'plus_delete_post_css_cache' ) );
+
 		if ( ! is_admin() ) {
 			add_action( 'wp', array( $this, 'init_post_request_data' ) );
 		}

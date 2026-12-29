@@ -82,6 +82,7 @@ function tpgb_tp_heading_title_render_callback( $attributes, $content ) { // php
 	if ( 'style-1' === $style && 'beforeTitle' === $et_position ) {
 		$get_title .= $get_extra_title;
 	}
+	$title_start = strlen( $get_title );
 	if ( ! empty( $limit_tgl ) && ! empty( $title_limit ) ) {
 
 		if ( class_exists( 'Tpgbp_Pro_Blocks_Helper' ) ) {
@@ -120,18 +121,22 @@ function tpgb_tp_heading_title_render_callback( $attributes, $content ) { // php
 		}
 
 		if ( 'char' === $title_limit_on ) {
-			$get_title .= substr( $title, 0, $title_count );
+			$get_title .= wp_kses_post( substr( $title, 0, $title_count ) );
 			if ( ! empty( $title_dots ) && strlen( $title ) > $title_count ) {
 				$get_title .= '...';
 			}
 		} elseif ( 'word' === $title_limit_on ) {
-			$get_title .= tpgb_limit_words( $title, $title_count );
+			$get_title .= wp_kses_post( tpgb_limit_words( $title, $title_count ) );
 			if ( ! empty( $title_dots ) && str_word_count( $title ) > $title_count ) {
 				$get_title .= '...';
 			}
 		}
 	} else {
 		$get_title .= wp_kses_post( $title );
+	}
+	if ( 'page' === $heading_type ) {
+		// A page title is plain text: brackets become entities, so a shortcode in it does not run.
+		$get_title = substr( $get_title, 0, $title_start ) . str_replace( array( '[', ']' ), array( '&#x5B;', '&#x5D;' ), substr( $get_title, $title_start ) );
 	}
 	if ( 'style-1' === $style && 'afterTitle' === $et_position ) {
 		$get_title .= $get_extra_title;
@@ -171,12 +176,12 @@ function tpgb_tp_heading_title_render_callback( $attributes, $content ) { // php
 		if ( ! empty( $limit_tgl ) && ! empty( $sub_title_limit ) ) {
 			$sub_title = ( class_exists( 'Tpgbp_Pro_Blocks_Helper' ) ) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_val( $sub_title ) : $sub_title;
 			if ( 'char' === $sub_title_limit_on ) {
-				$get_sub_title .= substr( $sub_title, 0, $sub_title_count );
+				$get_sub_title .= wp_kses_post( substr( $sub_title, 0, $sub_title_count ) );
 				if ( ! empty( $sub_title_dots ) && strlen( $sub_title ) > $sub_title_count ) {
 					$get_sub_title .= '...';
 				}
 			} elseif ( 'word' === $sub_title_limit_on ) {
-				$get_sub_title .= tpgb_limit_words( $sub_title, $sub_title_count );
+				$get_sub_title .= wp_kses_post( tpgb_limit_words( $sub_title, $sub_title_count ) );
 				if ( ! empty( $sub_title_dots ) && str_word_count( $sub_title ) > $sub_title_count ) {
 					$get_sub_title .= '...';
 				}

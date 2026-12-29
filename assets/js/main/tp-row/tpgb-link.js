@@ -1,3 +1,15 @@
+// Open a row or column link, but never a script or data address.
+function tpgbOpenLink(url, target) {
+    try {
+        if (/^(?:javascript|data|vbscript):$/.test(new URL(url, document.baseURI).protocol)) {
+            return;
+        }
+    } catch (e) {
+        return;
+    }
+    window.open(url, target);
+}
+
 document.addEventListener('DOMContentLoaded', (event) => {
     rowInit(document);
   });
@@ -13,7 +25,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
     
                 obj.addEventListener('click', function() {
                     if(url){
-                        window.open( url , target );
+                        tpgbOpenLink( url , target );
                     }
                 })
             }
@@ -30,7 +42,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
                     
                     col.addEventListener('click', function() {
                     if(colurl){
-                        window.open( colurl , coTarget );
+                        tpgbOpenLink( colurl , coTarget );
                     }
                 })
             }

@@ -497,7 +497,7 @@ if ( ! class_exists( 'Tpgb_Admin' ) ) {
 		public function Tp_f_delete_transient() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid,WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid
 			$result = array();
 			check_ajax_referer( 'tpgb-addons', 'tpgb_nonce' );
-			if ( ! current_user_can( 'edit_posts' ) ) {
+			if ( ! current_user_can( 'manage_options' ) ) {
 				wp_die( 'You can not Permission.' );
 			}
 			global $wpdb;
@@ -579,8 +579,10 @@ if ( ! class_exists( 'Tpgb_Admin' ) ) {
 			if ( ! empty( $transient ) ) {
 				$like_clauses = array();
 				foreach ( $transient as $second ) {
-					$like_value     = '%' . $wpdb->esc_like( $second ) . '%';
-					$like_clauses[] = $wpdb->prepare( 'option_name LIKE %s', $like_value );
+					// Match only this cache's own transients, not any option that contains the text.
+					foreach ( array( '_transient_', '_transient_timeout_' ) as $start ) {
+						$like_clauses[] = $wpdb->prepare( 'option_name LIKE %s', $wpdb->esc_like( $start . $second ) . '%' );
+					}
 				}
 				$where     = implode( ' OR ', $like_clauses );
 				$query     = "SELECT option_name FROM {$wpdb->options} WHERE {$where}";
@@ -590,7 +592,7 @@ if ( ! class_exists( 'Tpgb_Admin' ) ) {
 				if ( ! empty( $transient ) ) {
 					foreach ( $transient as $second ) {
 						$find_transient = ! empty( $first->option_name ) ? strpos( $first->option_name, $second ) : '';
-						if ( ! empty( $find_transient ) ) {
+						if ( false !== $find_transient && '' !== $find_transient ) {
 							$wpdb->delete( $wpdb->options, array( 'option_name' => $first->option_name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.SlowDBQuery.slow_db_query_tax_query
 						}
 					}

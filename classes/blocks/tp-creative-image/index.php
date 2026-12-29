@@ -145,7 +145,7 @@ function tpgb_loading_image_grid( $postid = '', $type = '' ) {
 	$content_image = '';
 	if ( 'background' !== $type ) {
 		$image_url     = TPGB_ASSETS_URL . 'assets/images/tpgb-placeholder.jpg';
-		$content_image = '<img src="' . esc_url( $image_url ) . '" alt="' . esc_attr( get_the_title() ) . '"/>';
+		$content_image = '<img src="' . esc_url( $image_url ) . '" alt="' . str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), esc_attr( get_the_title() ) ) . '"/>';
 		return $content_image;
 	} elseif ( 'background' === $type ) {
 		$image_url = TPGB_ASSETS_URL . 'assets/images/tpgb-placeholder.jpg';

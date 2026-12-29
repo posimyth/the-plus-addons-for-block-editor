@@ -20,13 +20,13 @@ if ( ! empty( $featured_image ) && ! empty( $layout ) && 'metro' === $layout ) {
 <div class="dynamic-list-content tpgb-dynamic-tran">
 
 	<div class="tpgb-post-featured-img tpgb-dynamic-tran <?php echo esc_attr( $image_hover_style ); ?>">
-		<a href="<?php echo esc_url( get_the_permalink() ); ?>" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
+		<a href="<?php echo esc_url( get_the_permalink() ); ?>" aria-label="<?php echo esc_attr( str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), get_the_title() ) ); ?>">
 
 			<?php if ( ! empty( $layout ) && 'metro' === $layout ) { ?>
 				<div class="tpgb-blog-image-metro" <?php echo $bg_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Output is escaped inside $bg_attr. ?>></div>
 			<?php } else { ?>
 				<?php if ( ! empty( $featured_image ) ) { ?>
-					<img class="tpgb-blog-image" src="<?php echo esc_url( $featured_image ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" loading="lazy" />
+					<img class="tpgb-blog-image" src="<?php echo esc_url( $featured_image ); ?>" alt="<?php echo esc_attr( str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), get_the_title() ) ); ?>" loading="lazy" />
 				<?php } ?>
 			<?php } ?>
 

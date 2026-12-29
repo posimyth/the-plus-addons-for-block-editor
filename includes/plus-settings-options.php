@@ -838,7 +838,29 @@ class Tpgb_Gutenberg_Settings_Options {
 			$php_file_name = 'theplus_elementor_addon';
 		}
 
+		// Only the plugins the dashboard itself offers may be installed or activated.
+		$allowed_plugins = array(
+			'the-plus-addons-for-block-editor',
+			'the-plus-addons-for-elementor-page-builder',
+			'nexter-extension',
+			'wdesignkit',
+			'uichemy',
+			'sticky-header-effects-for-elementor',
+		);
+
+		if ( ! in_array( $plu_slug, $allowed_plugins, true ) ) {
+			wp_send_json_error( array( 'content' => __( 'This plugin cannot be installed from here.', 'the-plus-addons-for-block-editor' ) ) );
+		}
+
 		$installed_plugins = get_plugins();
+		$plugin_basename   = $plu_slug . '/' . $php_file_name . '.php';
+
+		// On multisite, a site administrator has manage_options but not these.
+		if ( ! current_user_can( 'activate_plugins' )
+			|| ! current_user_can( 'activate_plugin', $plugin_basename )
+			|| ( ! isset( $installed_plugins[ $plugin_basename ] ) && ! current_user_can( 'install_plugins' ) ) ) {
+			wp_send_json_error( array( 'content' => __( 'Insufficient permissions.', 'the-plus-addons-for-block-editor' ) ) );
+		}
 
 		include_once ABSPATH . 'wp-admin/includes/file.php';
 		include_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
@@ -916,11 +938,12 @@ class Tpgb_Gutenberg_Settings_Options {
 	public function nexter_ext_theme_install_ajax() {
 		check_ajax_referer( 'nexter_admin_nonce', 'nexter_nonce' );
 
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'install_themes' ) ) {
 			wp_send_json_error( __( 'You are not allowed to do this action', 'the-plus-addons-for-block-editor' ) );
 		}
 
-		$theme_slug = ( ! empty( $_POST['slug'] ) ) ? sanitize_key( wp_unslash( $_POST['slug'] ) ) : 'nexter';
+		// The dashboard only ever installs the Nexter theme.
+		$theme_slug = 'nexter';
 		// Use the core themes_api() helper. It performs the api.wordpress.org
 		// request through WordPress' controlled path and returns a sanitized
 		// object, so the response body is never passed to unserialize() (which
@@ -1218,6 +1241,20 @@ class Tpgb_Gutenberg_Settings_Options {
 
 				$get_arr['tpgb_custom_js_editor']  = isset( $get_arr['tpgb_custom_js_editor'] ) ? stripslashes( $get_arr['tpgb_custom_js_editor'] ) : '';
 				$get_arr['tpgb_custom_css_editor'] = isset( $get_arr['tpgb_custom_css_editor'] ) ? stripslashes( $get_arr['tpgb_custom_css_editor'] ) : '';
+
+				// Without unfiltered_html (a sub-site admin on multisite) scripts and markup may be kept, not added or changed.
+				if ( ! current_user_can( 'unfiltered_html' ) ) {
+					$saved   = get_option( $action_page );
+					$old_js  = isset( $saved['tpgb_custom_js_editor'] ) ? $saved['tpgb_custom_js_editor'] : '';
+					$old_css = isset( $saved['tpgb_custom_css_editor'] ) ? $saved['tpgb_custom_css_editor'] : '';
+
+					$js_changed = $get_arr['tpgb_custom_js_editor'] !== $old_js;
+					$css_markup = $get_arr['tpgb_custom_css_editor'] !== $old_css && preg_match( '#</?\w+#', $get_arr['tpgb_custom_css_editor'] );
+					if ( $js_changed || $css_markup ) {
+						wp_send_json( array( 'Success' => false ) );
+					}
+				}
+
 				if ( false === get_option( $action_page ) ) {
 					add_option( $action_page, $get_arr );
 					wp_send_json( array( 'Success' => true ) );
@@ -2593,6 +2630,14 @@ class Tpgb_Gutenberg_Settings_Options {
 			wp_send_json_error( array( 'content' => __( 'Insufficient permissions.', 'the-plus-addons-for-block-editor' ) ), 403 );
 		}
 
+		// This call rewrites a widget file, so it must come from our own screen. Nexter Extension draws that screen
+		// when it is active and its older builds send no nonce: without one, the browser must say same-origin.
+		if ( isset( $_POST['nexter_nonce'] ) ) {
+			check_ajax_referer( 'nexter_admin_nonce', 'nexter_nonce' );
+		} elseif ( ! $this->nxt_is_same_origin_request() ) {
+			wp_send_json_error( array( 'content' => __( 'Security check failed. Reload the page and try again.', 'the-plus-addons-for-block-editor' ) ), 403 );
+		}
+
 		if ( ! class_exists( 'nxt_Wdk_Widget_Api' ) ) {
 			require_once TPGB_PATH . 'classes/extras/tpgb-wdk-widgets-api.php'; // Adjust this path/constant to match where this file actually lives in your plugin.
 		}
@@ -2601,6 +2646,32 @@ class Tpgb_Gutenberg_Settings_Options {
 
 		wp_send_json( $response );
 		wp_die();
+	}
+
+	/**
+	 * Whether the browser says this request was sent by a page on the admin's own origin.
+	 * Another site cannot set either header from a visitor's browser.
+	 *
+	 * @return bool
+	 */
+	private function nxt_is_same_origin_request() {
+		if ( ! empty( $_SERVER['HTTP_SEC_FETCH_SITE'] ) ) {
+			return 'same-origin' === sanitize_key( wp_unslash( $_SERVER['HTTP_SEC_FETCH_SITE'] ) );
+		}
+
+		// Plain http sites get no Sec-Fetch-Site, so compare Origin with the admin URL.
+		if ( empty( $_SERVER['HTTP_ORIGIN'] ) ) {
+			return false;
+		}
+		$origin = wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['HTTP_ORIGIN'] ) ) );
+		$admin  = wp_parse_url( admin_url() );
+
+		foreach ( array( 'scheme', 'host', 'port' ) as $part ) {
+			if ( strtolower( (string) ( $origin[ $part ] ?? '' ) ) !== strtolower( (string) ( $admin[ $part ] ?? '' ) ) ) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/**
