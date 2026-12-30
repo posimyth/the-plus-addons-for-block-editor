@@ -214,9 +214,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content ) { // phpcs:ignore
 	$error_message = ! empty( $post_n_fmessage ) ? wp_strip_all_tags( $post_n_fmessage ) : 'Sorry, But Nothing Matched Your Search Terms.';
 
 	$lresult_setting = $result_on_off;
-	if ( ! empty( $result_on_off ) ) {
-		$result_on_off = htmlspecialchars( wp_json_encode( $result_on_off ), ENT_QUOTES, 'UTF-8' );
-	}
+	$result_on_off   = htmlspecialchars( wp_json_encode( $result_on_off ), ENT_QUOTES, 'UTF-8' );
 
 	$acf_data  = array(
 		'ACFEnable' => ! empty( $acf_filter ) ? 1 : 0,

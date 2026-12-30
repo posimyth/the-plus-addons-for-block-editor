@@ -328,6 +328,7 @@ Nexter Blocks may connect to external services only when the related feature is 
 - Improved : Security hardening for block output, including Heading Title, Testimonials, Creative Image, Video and Blog layouts.
 - Improved : Security hardening for Post Listing, links, smooth scroll, forms and saved block styles.
 - Improved : Security hardening for content requests, template loading and AI page inspection.
+- Fix: GSAP DrawSVG animations now play on pages that also use a tooltip.
 - update   : Post Listing now shows results only for public or viewable post types.
 
 = 5.0.19 = 22 Dec 2026

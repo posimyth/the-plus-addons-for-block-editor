@@ -321,25 +321,37 @@ function tpgb_mega_menu( $attributes, $att = '' ) {
 						$mega_menu_class .= ' tpgb-dropdown-' . esc_attr( $next_menu['megaMType'] );
 					}
 					if ( isset( $next_menu['megaMType'] ) && 'default' === $next_menu['megaMType'] ) {
+						// These values are printed inside a <style> tag, so keep only safe characters.
+						$item_key = isset( $item['_key'] ) ? preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $item['_key'] ) : '';
+						foreach ( array( 'md', 'sm', 'xs' ) as $size ) {
+							if ( isset( $next_menu['megaMwid'][ $size ] ) && ! is_numeric( $next_menu['megaMwid'][ $size ] ) ) {
+								$next_menu['megaMwid'][ $size ] = '';
+							}
+						}
+						foreach ( array( 'unit', 'unitsm', 'unitxs' ) as $unit_key ) {
+							if ( isset( $next_menu['megaMwid'][ $unit_key ] ) && ! in_array( $next_menu['megaMwid'][ $unit_key ], array( 'px', '%', 'em', 'rem', 'vw', 'vh' ), true ) ) {
+								$next_menu['megaMwid'][ $unit_key ] = '';
+							}
+						}
 						// Desktop.
 						if ( isset( $next_menu['megaMwid']['md'] ) && ! empty( $next_menu['megaMwid']['md'] ) ) {
 
 							$unit = isset( $next_menu['megaMwid']['unit'] ) && ! empty( $next_menu['megaMwid']['unit'] ) ? $next_menu['megaMwid']['unit'] : 'px';
 
-							$stylecss .= '@media (min-width: 1024px) { .tpgb-block-' . esc_attr( $attributes['block_id'] ) . ' .tpgb-nav-wrap .tpgb-nav-inner .navbar-nav>li.tp-repeater-item-' . $item['_key'] . '.tpgb-dropdown-default>ul.dropdown-menu{ max-width: ' . $next_menu['megaMwid']['md'] . $unit . ' !important; min-width: ' . $next_menu['megaMwid']['md'] . $unit . '!important; ' . ( isset( $next_menu['megaMAlign'] ) && 'default' === $next_menu['megaMAlign'] ? 'right: auto;' : '' ) . '} } ';
+							$stylecss .= '@media (min-width: 1024px) { .tpgb-block-' . esc_attr( $attributes['block_id'] ) . ' .tpgb-nav-wrap .tpgb-nav-inner .navbar-nav>li.tp-repeater-item-' . $item_key . '.tpgb-dropdown-default>ul.dropdown-menu{ max-width: ' . $next_menu['megaMwid']['md'] . $unit . ' !important; min-width: ' . $next_menu['megaMwid']['md'] . $unit . '!important; ' . ( isset( $next_menu['megaMAlign'] ) && 'default' === $next_menu['megaMAlign'] ? 'right: auto;' : '' ) . '} } ';
 						}
 
 						// Tablet.
 						if ( isset( $next_menu['megaMwid']['sm'] ) && ! empty( $next_menu['megaMwid']['sm'] ) ) {
 
-							$unittab = isset( $next_menu['megaMwid']['unitsm'] ) && ! empty( $next_menu['megaMwid']['unitsm'] ) ? $next_menu['megaMwid']['unitsm'] : $next_menu['megaMwid']['unit'];
+							$unittab = isset( $next_menu['megaMwid']['unitsm'] ) && ! empty( $next_menu['megaMwid']['unitsm'] ) ? $next_menu['megaMwid']['unitsm'] : ( ! empty( $next_menu['megaMwid']['unit'] ) ? $next_menu['megaMwid']['unit'] : 'px' );
 
-							$stylecss .= '@media (max-width: 1024px) and (min-width:768px){ .tpgb-block-' . esc_attr( $attributes['block_id'] ) . ' .tpgb-nav-wrap .tpgb-nav-inner .navbar-nav>li.tp-repeater-item-' . $item['_key'] . '.tpgb-dropdown-default>ul.dropdown-menu{ max-width: ' . $next_menu['megaMwid']['sm'] . $unittab . ' !important; min-width: ' . $next_menu['megaMwid']['sm'] . $unittab . ' !important; ' . ( isset( $next_menu['megaMAlign'] ) && 'default' === $next_menu['megaMAlign'] ? 'right: auto;' : '' ) . '} } ';
+							$stylecss .= '@media (max-width: 1024px) and (min-width:768px){ .tpgb-block-' . esc_attr( $attributes['block_id'] ) . ' .tpgb-nav-wrap .tpgb-nav-inner .navbar-nav>li.tp-repeater-item-' . $item_key . '.tpgb-dropdown-default>ul.dropdown-menu{ max-width: ' . $next_menu['megaMwid']['sm'] . $unittab . ' !important; min-width: ' . $next_menu['megaMwid']['sm'] . $unittab . ' !important; ' . ( isset( $next_menu['megaMAlign'] ) && 'default' === $next_menu['megaMAlign'] ? 'right: auto;' : '' ) . '} } ';
 						} elseif ( isset( $next_menu['megaMwid']['md'] ) && ! empty( $next_menu['megaMwid']['md'] ) ) {
 
 							$unit = isset( $next_menu['megaMwid']['unit'] ) && ! empty( $next_menu['megaMwid']['unit'] ) ? $next_menu['megaMwid']['unit'] : 'px';
 
-							$stylecss .= '@media (max-width: 1024px) and (min-width:768px){ .tpgb-block-' . esc_attr( $attributes['block_id'] ) . ' .tpgb-nav-wrap .tpgb-nav-inner .navbar-nav>li.tp-repeater-item-' . $item['_key'] . '.tpgb-dropdown-default>ul.dropdown-menu{ max-width: ' . $next_menu['megaMwid']['md'] . $unit . ' !important; min-width: ' . $next_menu['megaMwid']['md'] . $unit . ' !important; ' . ( isset( $next_menu['megaMAlign'] ) && 'default' === $next_menu['megaMAlign'] ? 'right: auto;' : '' ) . '} } ';
+							$stylecss .= '@media (max-width: 1024px) and (min-width:768px){ .tpgb-block-' . esc_attr( $attributes['block_id'] ) . ' .tpgb-nav-wrap .tpgb-nav-inner .navbar-nav>li.tp-repeater-item-' . $item_key . '.tpgb-dropdown-default>ul.dropdown-menu{ max-width: ' . $next_menu['megaMwid']['md'] . $unit . ' !important; min-width: ' . $next_menu['megaMwid']['md'] . $unit . ' !important; ' . ( isset( $next_menu['megaMAlign'] ) && 'default' === $next_menu['megaMAlign'] ? 'right: auto;' : '' ) . '} } ';
 						}
 
 						// Mobile.
@@ -353,17 +365,17 @@ function tpgb_mega_menu( $attributes, $att = '' ) {
 								$unitmob = isset( $next_menu['megaMwid']['unit'] ) && ! empty( $next_menu['megaMwid']['unit'] ) ? $next_menu['megaMwid']['unit'] : 'px';
 							}
 
-							$stylecss .= '@media (max-width: 767px) { .tpgb-block-' . esc_attr( $attributes['block_id'] ) . ' .tpgb-nav-wrap .tpgb-nav-inner .navbar-nav>li.tp-repeater-item-' . $item['_key'] . '.tpgb-dropdown-default>ul.dropdown-menu{ max-width: ' . $next_menu['megaMwid']['xs'] . $unitmob . ' !important; min-width: ' . $next_menu['megaMwid']['xs'] . $unitmob . ' !important; ' . ( isset( $next_menu['megaMAlign'] ) && 'default' === $next_menu['megaMAlign'] ? 'right: auto;' : '' ) . '} } ';
+							$stylecss .= '@media (max-width: 767px) { .tpgb-block-' . esc_attr( $attributes['block_id'] ) . ' .tpgb-nav-wrap .tpgb-nav-inner .navbar-nav>li.tp-repeater-item-' . $item_key . '.tpgb-dropdown-default>ul.dropdown-menu{ max-width: ' . $next_menu['megaMwid']['xs'] . $unitmob . ' !important; min-width: ' . $next_menu['megaMwid']['xs'] . $unitmob . ' !important; ' . ( isset( $next_menu['megaMAlign'] ) && 'default' === $next_menu['megaMAlign'] ? 'right: auto;' : '' ) . '} } ';
 						} elseif ( isset( $next_menu['megaMwid']['sm'] ) && ! empty( $next_menu['megaMwid']['sm'] ) ) {
 
-							$unittab = isset( $next_menu['megaMwid']['unitsm'] ) && ! empty( $next_menu['megaMwid']['unitsm'] ) ? $next_menu['megaMwid']['unitsm'] : $next_menu['megaMwid']['unit'];
+							$unittab = isset( $next_menu['megaMwid']['unitsm'] ) && ! empty( $next_menu['megaMwid']['unitsm'] ) ? $next_menu['megaMwid']['unitsm'] : ( ! empty( $next_menu['megaMwid']['unit'] ) ? $next_menu['megaMwid']['unit'] : 'px' );
 
-							$stylecss .= '@media (max-width: 767px) { .tpgb-block-' . esc_attr( $attributes['block_id'] ) . ' .tpgb-nav-wrap .tpgb-nav-inner .navbar-nav>li.tp-repeater-item-' . $item['_key'] . '.tpgb-dropdown-default>ul.dropdown-menu{ max-width: ' . $next_menu['megaMwid']['sm'] . $unittab . ' !important; min-width: ' . $next_menu['megaMwid']['sm'] . $unittab . ' !important; ' . ( isset( $next_menu['megaMAlign'] ) && 'default' === $next_menu['megaMAlign'] ? 'right: auto;' : '' ) . '} } ';
+							$stylecss .= '@media (max-width: 767px) { .tpgb-block-' . esc_attr( $attributes['block_id'] ) . ' .tpgb-nav-wrap .tpgb-nav-inner .navbar-nav>li.tp-repeater-item-' . $item_key . '.tpgb-dropdown-default>ul.dropdown-menu{ max-width: ' . $next_menu['megaMwid']['sm'] . $unittab . ' !important; min-width: ' . $next_menu['megaMwid']['sm'] . $unittab . ' !important; ' . ( isset( $next_menu['megaMAlign'] ) && 'default' === $next_menu['megaMAlign'] ? 'right: auto;' : '' ) . '} } ';
 						} elseif ( isset( $next_menu['megaMwid']['md'] ) && ! empty( $next_menu['megaMwid']['md'] ) ) {
 
 							$unit = isset( $next_menu['megaMwid']['unit'] ) && ! empty( $next_menu['megaMwid']['unit'] ) ? $next_menu['megaMwid']['unit'] : 'px';
 
-							$stylecss .= '@media (max-width: 767px) { .tpgb-block-' . esc_attr( $attributes['block_id'] ) . ' .tpgb-nav-wrap .tpgb-nav-inner .navbar-nav>li.tp-repeater-item-' . $item['_key'] . '.tpgb-dropdown-default>ul.dropdown-menu{ max-width: ' . $next_menu['megaMwid']['md'] . $unit . ' !important; min-width: ' . $next_menu['megaMwid']['md'] . $unit . ' !important; ' . ( isset( $next_menu['megaMAlign'] ) && 'default' === $next_menu['megaMAlign'] ? 'right: auto;' : '' ) . '} } ';
+							$stylecss .= '@media (max-width: 767px) { .tpgb-block-' . esc_attr( $attributes['block_id'] ) . ' .tpgb-nav-wrap .tpgb-nav-inner .navbar-nav>li.tp-repeater-item-' . $item_key . '.tpgb-dropdown-default>ul.dropdown-menu{ max-width: ' . $next_menu['megaMwid']['md'] . $unit . ' !important; min-width: ' . $next_menu['megaMwid']['md'] . $unit . ' !important; ' . ( isset( $next_menu['megaMAlign'] ) && 'default' === $next_menu['megaMAlign'] ? 'right: auto;' : '' ) . '} } ';
 						}
 					}
 				}
